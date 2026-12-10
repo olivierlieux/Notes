@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Notes</title>
+<meta name="theme-color" content="#1A1A1A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon-maskable-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1A1A1A;
+    --ink-soft:#242424;
+    --ink-softer:#2E2E2E;
+    --paper:#F6F1E4;
+    --paper-line:#E2D9C0;
+    --text-ink:#2B241C;
+    --text-onDark:#EDEDEC;
+    --muted:#8C8571;
+    --muted-onDark:#999999;
+    --accent:#E8871E;
+    --accent-ink:#2A1706;
+    --accent-2:#3DA35D;
+    --danger:#C0392B;
+    --radius:10px;
+    --serif:'Fraunces', Georgia, 'Times New Roman', serif;
+    --sans:'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    box-sizing:border-box;
+    padding-top:env(safe-area-inset-top,0px);
+    padding-bottom:env(safe-area-inset-bottom,0px);
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){ --ink:#1A1A1A; --ink-soft:#242424; }
+  }
+  :root[data-theme="dark"]{ --ink:#1A1A1A; --ink-soft:#242424; }
+  *{ box-sizing:border-box; }
+  html,body{ height:100%; margin:0; }
+  html{ scroll-padding-top:env(safe-area-inset-top,0px); }
+  body{
+    background:var(--ink);
+    color:var(--text-onDark);
+    font-family:var(--sans);
+    overflow:hidden;
+    height:100%;
+  }
+  #app{
+    display:flex;
+    height:100%;
+    width:100%;
+  }
+
+  /* ---------- Folders pane ---------- */
+  .pane-folders{
+    width:250px;
+    flex:0 0 250px;
+    background:var(--ink);
+    border-right:1px solid rgba(255,255,255,.06);
+    display:flex;
+    flex-direction:column;
+    padding:18px 14px;
+    gap:8px;
+    overflow-y:auto;
+  }
+  .folders-header{
+    display:flex; align-items:center; gap:8px; margin-bottom:2px;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-size:19px;
+    font-weight:600;
+    color:var(--text-onDark);
+    letter-spacing:.2px;
+    padding-left:10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex:1;
+    min-width:0;
+  }
+  .brand svg{ flex:0 0 auto; color:var(--accent); }
+  .folders-header .new-note-btn{ flex:0 0 auto; }
+  .folder-list{ display:flex; flex-direction:column; gap:2px; }
+  .folder-item{
+    display:flex; align-items:center; gap:10px;
+    padding:9px 10px; border-radius:8px; cursor:pointer;
+    color:var(--muted-onDark); font-size:14.5px;
+    position:relative;
+  }
+  .folder-item:hover{ background:rgba(255,255,255,.05); color:var(--text-onDark); }
+  .folder-item.active{ background:rgba(232,135,30,.14); color:var(--text-onDark); }
+  .folder-dot{ width:9px; height:9px; border-radius:50%; flex:0 0 9px; }
+  .folder-icon{ width:16px; height:16px; flex:0 0 16px; display:flex; align-items:center; justify-content:center; color:var(--muted-onDark); }
+  .folder-item:hover .folder-icon, .folder-item.active .folder-icon{ color:var(--text-onDark); }
+  .folder-name{ flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .folder-count{ font-size:12px; color:var(--muted); }
+  .manage-folders-row{ color:var(--muted-onDark); }
+  .manage-folders-row .folder-name{ color:inherit; }
+  .folder-actions{ display:none; gap:4px; }
+  .folder-item:hover .folder-actions{ display:flex; }
+  .icon-btn{
+    background:none; border:none; color:var(--muted-onDark); cursor:pointer;
+    padding:3px; border-radius:5px; display:flex; align-items:center; justify-content:center;
+  }
+  .icon-btn:hover{ background:rgba(255,255,255,.1); color:var(--text-onDark); }
+  .new-folder-row{ margin-top:6px; }
+  .new-folder-input{
+    width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
+    color:var(--text-onDark); border-radius:8px; padding:8px 10px; font-size:13.5px; font-family:var(--sans);
+  }
+  .new-folder-input::placeholder{ color:var(--muted); }
+  .ghost-btn{
+    background:none; border:1px dashed rgba(255,255,255,.18); color:var(--muted-onDark);
+    border-radius:8px; padding:8px 10px; font-size:13.5px; cursor:pointer; text-align:left; font-family:var(--sans);
+  }
+  .ghost-btn:hover{ border-color:rgba(255,255,255,.35); color:var(--text-onDark); }
+  .folders-spacer{ flex:1; }
+
+  /* ---------- Sync status & controls ---------- */
+  .sync-dot{
+    width:8px; height:8px; border-radius:50%; flex:0 0 8px;
+    background:var(--muted);
+    transition:background .2s ease;
+  }
+  .sync-dot.synced{ background:var(--accent-2); }
+  .sync-dot.syncing{ background:var(--accent); animation:sync-pulse 1s ease-in-out infinite; }
+  .sync-dot.error{ background:var(--danger); }
+  .sync-dot.offline{ background:var(--muted-onDark); }
+  @keyframes sync-pulse{
+    0%, 100%{ opacity:1; transform:scale(1); }
+    50%{ opacity:.45; transform:scale(.85); }
+  }
+  .storage-note{
+    font-size:11.5px; color:var(--muted); line-height:1.5; padding:6px 8px;
+    border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:8px;
+    transition:background .15s ease, color .15s ease;
+  }
+  .storage-note:hover{ background:rgba(255,255,255,.05); color:var(--text-onDark); }
+  .storage-note-text{ flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .install-row{ color:var(--accent); }
+  .install-row .folder-icon{ color:var(--accent); }
+
+  .sync-box{ max-width:420px; padding:0; }
+  .sync-body{ padding:14px 16px 18px; display:flex; flex-direction:column; gap:12px; }
+  .sync-field{ display:flex; flex-direction:column; gap:5px; }
+  .sync-label{ font-size:12px; font-weight:500; color:var(--muted-onDark); }
+  .sync-input-wrap{ display:flex; gap:6px; align-items:center; }
+  .sync-input{
+    width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+    color:var(--text-onDark); border-radius:8px; padding:9px 10px; font-size:13.5px; font-family:var(--sans);
+  }
+  .sync-input:focus{ outline:none; border-color:var(--accent); }
+  .sync-input::placeholder{ color:var(--muted); }
+  .sync-toggle-btn{
+    flex:0 0 auto; height:36px; padding:0 10px; border-radius:8px;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.1);
+    color:var(--muted-onDark); cursor:pointer; font-size:12px; font-family:var(--sans);
+  }
+  .sync-toggle-btn:hover{ color:var(--text-onDark); background:rgba(255,255,255,.12); }
+  .sync-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:4px; }
+  .sync-btn-primary{
+    flex:1; min-width:160px; background:var(--accent); color:var(--accent-ink); border:none;
+    border-radius:8px; padding:10px 14px; font-size:13.5px; font-weight:600; cursor:pointer; font-family:var(--sans);
+  }
+  .sync-btn-primary:hover{ filter:brightness(1.06); }
+  .sync-btn-primary:disabled{ opacity:.5; cursor:default; }
+  .sync-btn-secondary{
+    background:rgba(255,255,255,.08); color:var(--text-onDark); border:none;
+    border-radius:8px; padding:10px 12px; font-size:13.5px; cursor:pointer; font-family:var(--sans);
+  }
+  .sync-btn-secondary:hover{ background:rgba(255,255,255,.14); }
+  .sync-btn-secondary:disabled{ opacity:.5; cursor:default; }
+  .sync-btn-danger{
+    background:rgba(192,57,43,.16); color:#FF8A7A; border:1px solid rgba(192,57,43,.35);
+    border-radius:8px; padding:9px 12px; font-size:13px; cursor:pointer; font-family:var(--sans);
+  }
+  .sync-btn-danger:hover{ background:rgba(192,57,43,.28); }
+  .sync-status-msg{ font-size:12.5px; line-height:1.45; color:var(--muted-onDark); min-height:18px; }
+  .sync-status-msg.ok{ color:var(--accent-2); }
+  .sync-status-msg.error{ color:#FF8A7A; }
+
+  /* ---------- Notes list pane ---------- */
+  .pane-list{
+    width:300px; flex:0 0 300px;
+    background:var(--ink);
+    border-right:1px solid rgba(255,255,255,.06);
+    display:flex; flex-direction:column;
+  }
+  .list-header{ padding:16px 16px 10px; display:flex; flex-direction:column; gap:26px; }
+  .list-title-row{ display:flex; align-items:center; gap:8px; min-height:34px; }
+  .back-btn{ display:none; align-items:center; justify-content:center; flex:0 0 auto; width:32px; height:32px; margin-left:-6px; background:none; border:none; color:var(--text-onDark); cursor:pointer; padding:0; -webkit-tap-highlight-color:transparent; }
+  .back-btn svg{ width:22px; height:22px; display:block; }
+  .list-title{ font-family:var(--serif); font-size:19px; font-weight:600; flex:1; line-height:1; }
+  .new-note-btn{
+    background:var(--accent); color:var(--accent-ink); border:none; border-radius:8px;
+    padding:8px 12px; font-size:13.5px; font-weight:600; cursor:pointer; font-family:var(--sans);
+    display:flex; align-items:center; gap:6px; height:34px;
+  }
+  .new-note-btn:hover{ filter:brightness(1.06); }
+  .search-input{
+    width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+    color:var(--text-onDark); border-radius:8px; padding:8px 10px; font-size:13.5px; font-family:var(--sans);
+  }
+  .search-input::placeholder{ color:var(--muted); }
+  .note-items{ flex:1; overflow-y:auto; padding:4px 16px 16px; }
+  .note-card{
+    padding:11px 12px; border-radius:9px; cursor:pointer; margin-bottom:3px;
+    border-left:3px solid transparent;
+  }
+  .note-card:hover{ background:rgba(255,255,255,.045); }
+  .note-card.active{ background:rgba(232,135,30,.14); }
+  .note-card-top{ display:flex; align-items:center; gap:6px; }
+  .note-card-title{ font-family:var(--serif); font-size:15.5px; font-weight:600; color:var(--text-onDark); flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .note-card-pin{ font-size:11px; color:var(--accent); }
+  .note-card-snippet{ font-size:12.5px; color:var(--muted-onDark); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .note-card-meta{ font-size:11px; color:var(--muted); margin-top:4px; display:flex; gap:6px; align-items:center; }
+  .note-card-folder-badge{ font-size:11px; color:var(--muted); }
+  .empty-hint{ padding:24px 16px; color:var(--muted); font-size:13.5px; line-height:1.6; }
+
+  /* ---------- Editor pane ---------- */
+  .pane-editor{
+    flex:1; background:var(--ink); display:flex; flex-direction:column; min-width:0;
+  }
+  .editor-header{
+    display:flex; align-items:center; gap:10px; padding:16px 22px 12px; min-height:62px;
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .editor-header select{
+    background:rgba(255,255,255,.06); color:var(--text-onDark); border:1px solid rgba(255,255,255,.1);
+    border-radius:8px; padding:0 8px; height:34px; font-size:13.5px; font-family:var(--sans); color-scheme:dark;
+  }
+  .editor-header select option, .sort-select option{ background:#242424; color:#EDEDEC; }
+  .editor-header .spacer{ flex:1; }
+  .updated-label{ font-size:11.5px; color:var(--muted); }
+  .page-wrap{ flex:1; overflow-y:auto; display:flex; justify-content:center; align-items:flex-start; padding:28px 24px 60px; }
+  .page{
+    background:transparent; color:var(--text-onDark); width:100%; max-width:680px;
+    padding:34px 40px 60px;
+    min-height:520px;
+  }
+  .title-input{
+    font-family:var(--serif); font-size:28px; font-weight:600; color:var(--text-onDark);
+    border:none; outline:none; width:100%; background:transparent; margin:0 0 4px; padding:0;
+    -webkit-appearance:none; appearance:none;
+  }
+  .title-input::placeholder{ color:var(--muted); }
+  .toolbar{ display:flex; gap:4px; position:sticky; top:0; z-index:10; background:var(--ink); margin:8px 0 14px -7px; padding:6px 0 12px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .tb-btn{
+    background:none; border:1px solid transparent; color:var(--text-onDark); width:40px; height:38px;
+    border-radius:6px; cursor:pointer; font-family:var(--sans); display:flex; align-items:center; justify-content:center;
+  }
+  .tb-btn:hover{ background:rgba(255,255,255,.08); }
+  .tb-btn.is-active{ background:var(--accent); color:var(--accent-ink); }
+  .tb-btn svg{ width:22px; height:22px; }
+  .tb-sep{ width:1px; height:20px; background:rgba(255,255,255,.12); margin:0 4px; align-self:center; }
+  .editor{
+    font-size:16px; line-height:1.7; color:var(--text-onDark); outline:none; min-height:300px;
+  }
+  .editor p, .editor div{ margin:0 0 10px; }
+  .editor ul{ margin:0 0 10px; padding-left:0; list-style:none; }
+  .editor li{ position:relative; padding-left:26px; margin-bottom:6px; }
+  .editor li::before{
+    content:''; position:absolute; left:5.5px; top:13.6px; transform:translateY(-50%);
+    width:6px; height:6px; border-radius:50%; background:var(--text-onDark);
+  }
+  .editor a{ color:var(--accent-2); }
+  .check-item{ display:flex; align-items:center; gap:9px; margin-bottom:8px; min-height:22px; }
+  .check-box{
+    width:17px; height:17px; border:1.5px solid var(--muted-onDark); border-radius:5px; flex:0 0 17px;
+    cursor:pointer; position:relative;
+  }
+  .check-item[data-checked="true"] .check-box{ background:var(--accent-2); border-color:var(--accent-2); }
+  .check-item[data-checked="true"] .check-box::after{
+    content:''; position:absolute; left:5px; top:2px; width:4px; height:8px;
+    border:solid white; border-width:0 2px 2px 0; transform:rotate(40deg);
+  }
+  .check-text{ flex:1; outline:none; line-height:1; }
+  .check-item[data-checked="true"] .check-text{ text-decoration:line-through; color:var(--muted); }
+  .editor:empty::before{ content:attr(data-placeholder); color:var(--muted); }
+  .empty-editor-state{ flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:14.5px; text-align:center; padding:40px; }
+  .banner{
+    background:#3A2E1C; color:#E9C98C; font-size:12.5px; padding:8px 16px; text-align:center;
+  }
+  .modal-backdrop{
+    position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center;
+    justify-content:center; z-index:80; padding:20px;
+  }
+  .modal-box{
+    background:var(--ink-soft); color:var(--text-onDark); border-radius:12px; padding:20px;
+    max-width:320px; width:100%; box-shadow:0 20px 50px rgba(0,0,0,.4);
+  }
+  .modal-box p{ margin:0 0 18px; font-size:14.5px; line-height:1.5; }
+  .modal-actions{ display:flex; justify-content:flex-end; gap:8px; }
+  .modal-btn{
+    padding:8px 14px; border-radius:7px; font-size:13.5px; font-family:var(--sans);
+    cursor:pointer; border:none;
+  }
+  .modal-btn.cancel{ background:rgba(255,255,255,.08); color:var(--text-onDark); }
+  .modal-btn.danger{ background:var(--danger); color:#fff; font-weight:600; }
+  .folder-name-input{
+    flex:1; min-width:0; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
+    color:var(--text-onDark); border-radius:6px; padding:3px 7px; font-size:14.5px; font-family:var(--sans);
+  }
+  .manage-box{ max-width:380px; padding:0; max-height:80vh; display:flex; flex-direction:column; }
+  .manage-header{
+    display:flex; align-items:center; justify-content:space-between; padding:16px 16px 12px;
+    font-weight:600; font-size:15.5px; border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .manage-list{ overflow-y:auto; padding:12px 16px 16px; display:flex; flex-direction:column; gap:8px; }
+  .manage-empty{ padding:20px 6px; color:var(--muted); font-size:13.5px; }
+  .manage-row{
+    padding:10px 11px; border-radius:10px; background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .manage-row-main{ display:flex; align-items:center; gap:8px; }
+  .reorder-btns{ display:flex; flex-direction:column; gap:0; }
+  .reorder-btns button{
+    background:none; border:none; color:var(--muted-onDark); cursor:pointer; font-size:9px;
+    line-height:1; padding:2px 3px;
+  }
+  .reorder-btns button:hover{ color:var(--text-onDark); }
+  .reorder-btns button:disabled{ opacity:.25; cursor:default; }
+  .manage-color-dot{
+    width:18px; height:18px; border-radius:50%; border:1.5px solid rgba(255,255,255,.25);
+    cursor:pointer; flex:0 0 18px; padding:0;
+  }
+  .manage-name-input{
+    flex:1; min-width:0; background:none; border:none; color:var(--text-onDark);
+    font-size:14.5px; font-family:var(--sans); padding:4px 2px;
+  }
+  .manage-name-input:focus{ outline:none; border-bottom:1px solid var(--accent); }
+  .color-palette{ display:flex; flex-wrap:wrap; gap:8px; padding:8px 4px 0 41px; }
+  .color-swatch{
+    width:22px; height:22px; border-radius:50%; border:1.5px solid rgba(255,255,255,.2); cursor:pointer; padding:0;
+  }
+  .backup-row{ margin-bottom:8px; padding-bottom:19px; border-bottom:1px solid rgba(255,255,255,.06); }
+  .backup-box{ max-width:380px; padding:0; }
+  .backup-body{ padding:12px 16px 16px; display:flex; flex-direction:column; gap:10px; }
+  .backup-desc{ margin:0 0 2px; font-size:12.5px; line-height:1.5; color:var(--muted-onDark); }
+  .backup-action-btn{
+    display:flex; align-items:center; gap:12px; width:100%; text-align:left;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); color:var(--text-onDark);
+    border-radius:10px; padding:11px 12px; cursor:pointer; font-family:var(--sans);
+  }
+  .backup-action-btn:hover{ background:rgba(255,255,255,.09); border-color:rgba(255,255,255,.18); }
+  .backup-action-btn:disabled{ opacity:.5; cursor:default; }
+  .backup-action-icon{
+    width:34px; height:34px; flex:0 0 34px; border-radius:9px; background:rgba(255,255,255,.07);
+    display:flex; align-items:center; justify-content:center; color:var(--accent-2);
+  }
+  .backup-action-text{ display:flex; flex-direction:column; gap:1px; min-width:0; }
+  .backup-action-title{ font-size:14px; font-weight:600; }
+  .backup-action-sub{ font-size:12px; color:var(--muted-onDark); }
+  .backup-status{ font-size:12px; color:var(--muted-onDark); min-height:16px; }
+  .backup-status.error{ color:var(--danger); }
+
+  /* ---------- Recherche / tri ---------- */
+  .search-row{ display:flex; gap:8px; }
+  .search-row .search-input{ flex:1; min-width:0; height:34px; }
+  .sort-wrap{ position:relative; display:flex; align-items:center; flex:0 0 auto; }
+  .sort-select{
+    appearance:none; -webkit-appearance:none; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+    color:var(--text-onDark); border-radius:8px; padding:8px 10px 8px 30px; font-size:13.5px; font-family:var(--sans); height:100%; color-scheme:dark;
+  }
+  .sort-select option{ background:#242424; color:#EDEDEC; }
+  mark{ background:rgba(232,135,30,.38); color:inherit; border-radius:3px; padding:0 1px; }
+  .note-card{ -webkit-touch-callout:none; -webkit-user-select:none; user-select:none; }
+  .note-card-snippet.wrap{ white-space:normal; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; }
+  .note-card-more{
+    background:none; border:none; color:var(--muted-onDark); cursor:pointer; flex:0 0 auto;
+    width:28px; height:28px; margin:-4px -6px -4px 0; border-radius:7px; display:flex; align-items:center; justify-content:center; padding:0;
+  }
+  .note-card-more:hover{ background:rgba(255,255,255,.1); color:var(--text-onDark); }
+  .note-card-more svg{ width:18px; height:18px; }
+  .check-badge{ display:inline-flex; align-items:center; gap:4px; color:var(--muted-onDark); }
+  .check-badge svg{ width:11px; height:11px; }
+  .check-badge.done{ color:var(--accent-2); }
+
+  /* ---------- Barre des cases à cocher ---------- */
+  .check-bar{ display:none; align-items:center; justify-content:space-between; gap:10px; margin:-4px 0 14px; font-size:12.5px; color:var(--muted-onDark); }
+  .check-bar.show{ display:flex; }
+  .chip-btn{
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:var(--text-onDark);
+    border-radius:999px; padding:6px 12px; font-size:12.5px; font-family:var(--sans); cursor:pointer; flex:0 0 auto;
+  }
+  .chip-btn:hover{ background:rgba(255,255,255,.1); }
+  .chip-btn.is-on{ background:rgba(232,135,30,.18); border-color:rgba(232,135,30,.5); }
+  .editor.hide-checked .check-item[data-checked="true"]{ display:none; }
+
+  /* ---------- Menu d'une note ---------- */
+  .note-menu-box{ max-width:360px; padding:0; overflow:hidden; }
+  .menu-head{ padding:14px 16px 8px; display:flex; flex-direction:column; gap:2px; }
+  .menu-head-title{ font-family:var(--serif); font-weight:600; font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .menu-label{ padding:8px 16px 4px; font-size:11.5px; letter-spacing:.4px; text-transform:uppercase; color:var(--muted); }
+  .menu-list{ max-height:50vh; overflow-y:auto; }
+  .menu-item{
+    display:flex; align-items:center; gap:12px; width:100%; background:none; border:none; color:var(--text-onDark);
+    padding:12px 16px; font-size:14.5px; font-family:var(--sans); text-align:left; cursor:pointer;
+  }
+  .menu-item:hover{ background:rgba(255,255,255,.06); }
+  .menu-item .menu-check{ margin-left:auto; color:var(--accent-2); }
+  .menu-item.danger{ color:#FF8A7A; }
+  .menu-dot{ width:10px; height:10px; border-radius:50%; flex:0 0 10px; }
+  .menu-ico{ width:16px; height:16px; flex:0 0 16px; display:flex; align-items:center; justify-content:center; color:var(--muted-onDark); }
+  .menu-sep{ height:1px; background:rgba(255,255,255,.08); margin:6px 0; }
+
+  /* ---------- Listes déroulantes personnalisées ---------- */
+  .dd{ position:relative; display:inline-flex; flex:0 0 auto; }
+  .dd-native{ display:none !important; }
+  .dd-btn{
+    display:inline-flex; align-items:center; gap:8px; height:34px; padding:0 10px; max-width:230px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); color:var(--text-onDark);
+    border-radius:8px; font-size:13.5px; font-family:var(--sans); cursor:pointer; white-space:nowrap;
+  }
+  .dd-btn:hover{ background:rgba(255,255,255,.1); }
+  .dd-btn[aria-expanded="true"]{ border-color:rgba(232,135,30,.6); background:rgba(232,135,30,.12); }
+  .dd-btn .dd-ico{ width:15px; height:15px; flex:0 0 15px; color:var(--muted-onDark); }
+  .dd-btn .dd-chev{ width:14px; height:14px; flex:0 0 14px; color:var(--muted-onDark); transition:transform .15s ease; }
+  .dd-btn[aria-expanded="true"] .dd-chev{ transform:rotate(180deg); }
+  .dd-label{ overflow:hidden; text-overflow:ellipsis; }
+  .dd-dot{ width:9px; height:9px; border-radius:50%; flex:0 0 9px; }
+  .dd-dot.none{ background:transparent !important; border:1.5px solid var(--muted-onDark); }
+  .dd-pop{
+    position:fixed; z-index:95; background:var(--ink-soft); border:1px solid rgba(255,255,255,.1);
+    border-radius:14px; box-shadow:0 18px 44px rgba(0,0,0,.5); padding:6px; overflow-y:auto;
+    animation:dd-in .12s ease-out; transform-origin:top left;
+  }
+  @keyframes dd-in{ from{ opacity:0; transform:translateY(-4px) scale(.98); } to{ opacity:1; transform:none; } }
+  .dd-opt{
+    display:flex; align-items:center; gap:10px; width:100%; background:none; border:none; color:var(--text-onDark);
+    padding:9px 10px; border-radius:9px; font-size:14px; font-family:var(--sans); text-align:left; cursor:pointer; white-space:nowrap;
+  }
+  .dd-opt:hover, .dd-opt:focus-visible{ background:rgba(255,255,255,.08); outline:none; }
+  .dd-opt.selected{ background:rgba(232,135,30,.14); }
+  .dd-opt .dd-check{ margin-left:auto; padding-left:14px; width:30px; height:16px; color:var(--accent-2); flex:0 0 auto; }
+  .note-menu-box{ border-radius:20px !important; }
+
+  @media (max-width: 899px){
+    .pane-folders, .pane-list, .pane-editor{ position:absolute; inset:0; width:100%; flex:none; }
+    #app{ position:relative; }
+    .pane-folders{ z-index:1; }
+    .pane-list{ z-index:2; transform:translateX(100%); transition:transform .18s ease; }
+    .pane-editor{ z-index:3; transform:translateX(100%); transition:transform .18s ease; }
+    body[data-screen="notes"] .pane-list{ transform:translateX(0); }
+    body[data-screen="notes"] .pane-editor{ transform:translateX(100%); }
+    body[data-screen="editor"] .pane-editor{ transform:translateX(0); }
+    .back-btn{ display:inline-flex; }
+    .page{ padding:26px 22px 60px 34px; border-radius:0; max-width:none; min-height:100%; }
+    .page-wrap{ padding:0; }
+    .modal-backdrop.sheet{ align-items:flex-end; padding:0; }
+    .modal-backdrop.sheet .modal-box{ max-width:none; border-radius:16px 16px 0 0; padding-bottom:env(safe-area-inset-bottom,0px); }
+  }
+  /* téléphone : de la place sous le texte pour pouvoir remonter la ligne en cours au-dessus du clavier */
+  @media (pointer: coarse) and (max-width: 899px){
+    .page{ padding-bottom:55vh; }
+  }
+  /* barres de défilement discrètes */
+  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list{ color-scheme:dark; }
+  @supports not selector(::-webkit-scrollbar){
+    .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.22) transparent; }
+  }
+  .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
+  .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar{ width:10px; height:10px; }
+  .page-wrap::-webkit-scrollbar-track, .note-items::-webkit-scrollbar-track, .pane-folders::-webkit-scrollbar-track,
+  .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track{ background:transparent; }
+  .page-wrap::-webkit-scrollbar-thumb, .note-items::-webkit-scrollbar-thumb, .pane-folders::-webkit-scrollbar-thumb,
+  .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb{
+    background:rgba(255,255,255,.18); border-radius:999px; border:3px solid transparent; background-clip:content-box;
+  }
+  .page-wrap::-webkit-scrollbar-thumb:hover, .note-items::-webkit-scrollbar-thumb:hover, .pane-folders::-webkit-scrollbar-thumb:hover,
+  .menu-list::-webkit-scrollbar-thumb:hover, .dd-pop::-webkit-scrollbar-thumb:hover, .manage-list::-webkit-scrollbar-thumb:hover{
+    background:rgba(232,135,30,.7); background-clip:content-box;
+  }
+</style>
+</head>
+<body data-screen="folders">
+<div id="app">
+
+  <div class="pane-folders">
+    <div class="folders-header">
+      <div class="brand">Notes</div>
+      <button class="new-note-btn" id="newFolderBtn">+ Dossier</button>
+    </div>
+    <div class="new-folder-row" id="newFolderRow"></div>
+    <div class="folder-list" id="folderList"></div>
+    <div class="folders-spacer"></div>
+    <div class="storage-note" id="storageNote" title="Cliquer pour synchroniser ou configurer Google Drive"></div>
+  </div>
+
+  <div class="pane-list">
+    <div class="list-header">
+      <div class="list-title-row">
+        <button class="back-btn" id="backToFolders" aria-label="Retour aux dossiers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="list-title" id="listTitle">Toutes les notes</div>
+        <button class="new-note-btn" id="newNoteBtn">+ Note</button>
+        <button class="new-note-btn" id="emptyTrashBtn" style="display:none; background:var(--danger); color:#fff;">Vider</button>
+      </div>
+      <div class="search-row" id="searchRow"><input class="search-input" id="searchInput" placeholder="Rechercher…"><div class="sort-wrap"><select class="sort-select" id="sortSelect" aria-label="Trier les notes"><option value="updated">Modifiées</option><option value="created">Créées</option><option value="az">A → Z</option><option value="za">Z → A</option></select></div></div>
+    </div>
+    <div class="note-items" id="noteItems"></div>
+  </div>
+
+  <div class="pane-editor" id="paneEditor">
+    <div class="empty-editor-state" id="emptyEditorState">Sélectionne une note à gauche, ou crée-en une nouvelle.</div>
+    <div id="editorContent" style="display:none; flex:1; flex-direction:column; min-height:0;">
+      <div class="editor-header">
+        <button class="back-btn" id="backToList" aria-label="Retour à la liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <select id="folderSelect"></select>
+        <div class="spacer"></div>
+        <div class="updated-label" id="updatedLabel"></div>
+      </div>
+      <div class="page-wrap">
+        <div class="page">
+          <input class="title-input" id="titleInput" placeholder="Titre de la note">
+          <div class="toolbar">
+            <button class="tb-btn" data-cmd="bold" title="Gras"><svg viewBox="0 0 24 24"><text x="12" y="12.5" dominant-baseline="central" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="21" fill="currentColor">G</text></svg></button>
+            <button class="tb-btn" data-cmd="italic" title="Italique"><svg viewBox="0 0 24 24"><text x="12" y="12.5" dominant-baseline="central" text-anchor="middle" font-family="Georgia, serif" font-style="italic" font-size="21" fill="currentColor">I</text></svg></button>
+            <button class="tb-btn" data-cmd="underline" title="Souligné"><svg viewBox="0 0 24 24"><text x="12" y="11.5" dominant-baseline="central" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="currentColor">S</text><line x1="6" y1="19" x2="18" y2="19" stroke="currentColor" stroke-width="1.6"/></svg></button>
+            <button class="tb-btn" data-cmd="insertUnorderedList" title="Liste à puces"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.5" cy="6" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.4" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.4" fill="currentColor" stroke="none"/><path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/></svg></button>
+            <button class="tb-btn" id="checklistBtn" title="Liste de cases à cocher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg></button>
+            <span class="tb-sep"></span>
+            <button class="tb-btn" id="pinBtn" title="Épingler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 16.9 6.4 20l1.4-6.2-4.8-4.3 6.4-.6z"/></svg></button>
+            <button class="tb-btn" id="deleteBtn" title="Supprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path d="M6.5 7l.8 12.5a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+          </div>
+          <div class="check-bar" id="checkBar"><span id="checkProgress"></span><button class="chip-btn" id="hideCheckedBtn" type="button">Masquer les cochées</button></div>
+          <div class="editor" id="editor" contenteditable="true" data-placeholder="Écris ici…"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  const FOLDER_COLORS = ['#C98A3B','#4C7A72','#8B5E83','#6B7F3B','#A6552F','#3E6C8E','#B5563C','#7A8C4C'];
+  const LS_KEY = 'carnet-data-v1';
+  const SYNC_CFG_KEY = 'notes-sync-config-v1';
+  const TOMBSTONE_TTL_MS = 90 * 24 * 60 * 60 * 1000;
+
+  let folders = [];   // {id, name, color, order, createdAt, updatedAt, syncAt}
+  let notes = [];     // {id, title, content, folderId, pinned, trashed, trashedAt, hideChecked, createdAt, updatedAt, syncAt}
+  let deletedIds = { folders: {}, notes: {} };
+  let currentFolderId = 'all'; // 'all' | 'none' | 'favorites' | 'trash' | <folderId>
+  let selectedNoteId = null;
+  let saveTimer = null;
+  let localRevision = 0;
+
+  // État synchronisation Google Drive (via Google Apps Script)
+  let syncConfig = loadSyncConfig();
+  let syncState = 'local'; // 'local' | 'synced' | 'syncing' | 'error' | 'offline'
+  let syncErrorMsg = '';
+  let syncInFlight = false;
+  let syncQueued = false;
+  let syncTimer = null;
+  let deferredInstallPrompt = null;
+
+  const el = (id) => document.getElementById(id);
+  const folderListEl = el('folderList');
+  const noteItemsEl = el('noteItems');
+  const listTitleEl = el('listTitle');
+  const searchInput = el('searchInput');
+  const titleInput = el('titleInput');
+  const editor = el('editor');
+  const folderSelect = el('folderSelect');
+  const emptyEditorState = el('emptyEditorState');
+  const editorContent = el('editorContent');
+  const updatedLabel = el('updatedLabel');
+  const pinBtn = el('pinBtn');
+  const newNoteBtnEl = el('newNoteBtn');
+  const emptyTrashBtnEl = el('emptyTrashBtn');
+  const storageNote = el('storageNote');
+  const searchRow = el('searchRow');
+  const sortSelect = el('sortSelect');
+  const checkBar = el('checkBar');
+  const checkProgress = el('checkProgress');
+  const hideCheckedBtn = el('hideCheckedBtn');
+  const paneEditor = el('paneEditor');
+  const paneList = document.querySelector('.pane-list');
+
+  /* tri (mémorisé sur cet appareil) */
+  let sortMode = 'updated';
+  try{ const sv = localStorage.getItem('carnet-sort'); if(['updated','created','az','za'].includes(sv)) sortMode = sv; }catch(e){}
+  sortSelect.value = sortMode;
+
+  function uid(){ return 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
+
+  function showConfirm(message, confirmLabel, onConfirm){
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    backdrop.innerHTML = `<div class="modal-box"><p></p><div class="modal-actions">
+      <button class="modal-btn cancel">Annuler</button>
+      <button class="modal-btn danger"></button>
+    </div></div>`;
+    backdrop.querySelector('p').textContent = message;
+    backdrop.querySelector('.danger').textContent = confirmLabel;
+    document.body.appendChild(backdrop);
+    function close(){ backdrop.remove(); }
+    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) close(); });
+    backdrop.querySelector('.cancel').addEventListener('click', close);
+    backdrop.querySelector('.danger').addEventListener('click', () => { close(); onConfirm(); });
+  }
+
+  let expandedColorFolderId = null;
+
+  function openManageFoldersModal(){
+    if(document.getElementById('manageFoldersModal')) return;
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    backdrop.id = 'manageFoldersModal';
+    backdrop.innerHTML = `
+      <div class="modal-box manage-box">
+        <div class="manage-header">
+          <span>Gérer les dossiers</span>
+          <button class="icon-btn" id="closeManageBtn">✕</button>
+        </div>
+        <div class="manage-list" id="manageList"></div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeManageModal(); });
+    document.getElementById('closeManageBtn').addEventListener('click', closeManageModal);
+    renderManageList();
+  }
+
+  function closeManageModal(){
+    const m = document.getElementById('manageFoldersModal');
+    if(m) m.remove();
+    expandedColorFolderId = null;
+  }
+
+  /* ---------------- synchronisation Google Drive (Apps Script) ---------------- */
+  function loadSyncConfig(){
+    try{
+      const raw = localStorage.getItem(SYNC_CFG_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        if(parsed && typeof parsed === 'object'){
+          return {
+            scriptUrl: (parsed.scriptUrl || '').trim(),
+            secretKey: (parsed.secretKey || '').trim(),
+            lastSyncAt: Number(parsed.lastSyncAt) || 0
+          };
+        }
+      }
+    }catch(e){}
+    return { scriptUrl:'', secretKey:'', lastSyncAt:0 };
+  }
+
+  function saveSyncConfig(){
+    try{ localStorage.setItem(SYNC_CFG_KEY, JSON.stringify(syncConfig)); }catch(e){}
+  }
+
+  function isSyncConfigured(){
+    return !!(syncConfig.scriptUrl && syncConfig.secretKey);
+  }
+
+  function itemTimestamp(item){
+    if(!item) return 0;
+    return Math.max(
+      Number(item.syncAt) || 0,
+      Number(item.updatedAt) || 0,
+      Number(item.trashedAt) || 0,
+      Number(item.createdAt) || 0
+    );
+  }
+
+  function mergeMaps(a, b, now){
+    const out = {};
+    const keys = Object.keys(a || {}).concat(Object.keys(b || {}));
+    keys.forEach((k) => {
+      const ts = Math.max(Number((a && a[k]) || 0), Number((b && b[k]) || 0));
+      if(ts > 0 && (now - ts) < TOMBSTONE_TTL_MS) out[k] = ts;
+    });
+    return out;
+  }
+
+  function mergeCollection(remoteList, localList, deletedMap){
+    const byId = {};
+    (remoteList || []).forEach((item) => { if(item && item.id) byId[item.id] = item; });
+    (localList || []).forEach((item) => {
+      if(!item || !item.id) return;
+      const prev = byId[item.id];
+      if(!prev || itemTimestamp(item) >= itemTimestamp(prev)){
+        byId[item.id] = item;
+      }
+    });
+    const result = [];
+    Object.keys(byId).forEach((id) => {
+      const item = byId[id];
+      const delTs = Number((deletedMap && deletedMap[id]) || 0);
+      if(delTs > 0 && delTs >= itemTimestamp(item)) return;
+      result.push(item);
+    });
+    return result;
+  }
+
+  function buildPayload(){
+    return {
+      app: 'Notes',
+      version: 2,
+      updatedAt: Date.now(),
+      folders: folders.map(f => ({
+        id: f.id, name: f.name, color: f.color, icon: f.icon, order: f.order,
+        createdAt: f.createdAt || 0, updatedAt: f.updatedAt || f.createdAt || 0, syncAt: f.syncAt || f.updatedAt || f.createdAt || 0
+      })),
+      notes: notes.map(n => ({
+        id: n.id, title: n.title || '', content: n.content || '', folderId: n.folderId || null,
+        pinned: !!n.pinned, trashed: !!n.trashed, trashedAt: n.trashedAt || 0,
+        hideChecked: !!n.hideChecked,
+        createdAt: n.createdAt || 0, updatedAt: n.updatedAt || n.createdAt || 0, syncAt: n.syncAt || n.updatedAt || n.createdAt || 0
+      })),
+      deletedIds: {
+        folders: { ...(deletedIds.folders || {}) },
+        notes: { ...(deletedIds.notes || {}) }
+      }
+    };
+  }
+
+  function updateSyncIndicators(){
+    let dotClass = '';
+    let label = 'Stockage local · Configurer Drive';
+    if(isSyncConfigured()){
+      if(syncState === 'syncing'){
+        dotClass = 'syncing';
+        label = 'Synchronisation Drive…';
+      } else if(syncState === 'error'){
+        dotClass = 'error';
+        label = syncErrorMsg ? ('Erreur : ' + syncErrorMsg) : 'Erreur de synchronisation';
+      } else if(syncState === 'offline' || !navigator.onLine){
+        dotClass = 'offline';
+        label = 'Hors ligne (enregistré en local)';
+      } else {
+        dotClass = 'synced';
+        label = syncConfig.lastSyncAt
+          ? ('Drive synchronisé · ' + formatDate(syncConfig.lastSyncAt))
+          : 'Google Drive connecté';
+      }
+    }
+    storageNote.innerHTML = `<span class="sync-dot ${dotClass}"></span><span class="storage-note-text">${escapeHtml(label)}</span>`;
+    const rowDot = document.getElementById('syncRowDot');
+    if(rowDot) rowDot.className = 'sync-dot ' + dotClass;
+  }
+
+  function scheduleSync(delayMs){
+    if(!isSyncConfigured()) return;
+    clearTimeout(syncTimer);
+    syncTimer = setTimeout(() => { syncNow({ silent: true }); }, delayMs || 1800);
+  }
+
+  async function syncNow(opts){
+    opts = opts || {};
+    if(!isSyncConfigured()){
+      syncState = 'local';
+      updateSyncIndicators();
+      return { ok: false, error: 'not_configured' };
+    }
+    if(!navigator.onLine){
+      syncState = 'offline';
+      updateSyncIndicators();
+      return { ok: false, error: 'offline' };
+    }
+    if(syncInFlight){
+      syncQueued = true;
+      return { ok: true, queued: true };
+    }
+
+    if(!opts.skipFlush) flushPendingSave({ skipSync: true });
+
+    syncInFlight = true;
+    syncQueued = false;
+    syncState = 'syncing';
+    syncErrorMsg = '';
+    updateSyncIndicators();
+
+    const revAtStart = localRevision;
+    try{
+      const payload = buildPayload();
+      const res = await fetch(syncConfig.scriptUrl, {
+        method: 'POST',
+        redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          key: syncConfig.secretKey,
+          action: 'sync',
+          forceReplace: !!opts.forceReplace,
+          data: payload
+        })
+      });
+      if(!res.ok) throw new Error('HTTP ' + res.status);
+      const json = await res.json();
+      if(!json || !json.ok){
+        const errCode = (json && json.error) || 'Erreur inconnue';
+        throw new Error(errCode === 'unauthorized' ? 'Clé secrète refusée par le script' : errCode);
+      }
+
+      const remote = json.data || {};
+      const now = Date.now();
+      const remoteDelF = (remote.deletedIds && remote.deletedIds.folders) || {};
+      const remoteDelN = (remote.deletedIds && remote.deletedIds.notes) || {};
+
+      if(localRevision === revAtStart && !saveTimer){
+        deletedIds = {
+          folders: mergeMaps(remoteDelF, deletedIds.folders, now),
+          notes: mergeMaps(remoteDelN, deletedIds.notes, now)
+        };
+        folders = Array.isArray(remote.folders) ? remote.folders : [];
+        notes = Array.isArray(remote.notes) ? remote.notes : [];
+      } else {
+        // L'utilisateur a modifié quelque chose pendant la requête : on fusionne sans rien écraser
+        deletedIds = {
+          folders: mergeMaps(remoteDelF, deletedIds.folders, now),
+          notes: mergeMaps(remoteDelN, deletedIds.notes, now)
+        };
+        folders = mergeCollection(remote.folders || [], folders, deletedIds.folders);
+        notes = mergeCollection(remote.notes || [], notes, deletedIds.notes);
+        syncQueued = true;
+      }
+
+      folders.sort((a,b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
+      notes.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+      saveLocal();
+
+      syncConfig.lastSyncAt = Date.now();
+      saveSyncConfig();
+      syncState = 'synced';
+
+      infoCache.clear();
+      renderFolders();
+      renderNoteList();
+      renderFolderSelect();
+      renderManageList();
+
+      // Rafraîchit la note ouverte uniquement si l'utilisateur n'est pas en train de taper dedans
+      if(selectedNoteId && localRevision === revAtStart && !saveTimer){
+        const cur = notes.find(n => n.id === selectedNoteId);
+        if(!cur){
+          closeEditor();
+          document.body.setAttribute('data-screen','notes');
+        } else {
+          if(document.activeElement !== titleInput && titleInput.value !== (cur.title || '')){
+            titleInput.value = cur.title || '';
+          }
+          if(document.activeElement !== editor && editor.innerHTML !== (cur.content || '')){
+            editor.innerHTML = cur.content || '';
+            editor.classList.toggle('hide-checked', !!cur.hideChecked);
+            updateCheckBar();
+          }
+          updatePinButton(cur);
+          updatedLabel.textContent = cur.trashed
+            ? 'Dans la corbeille'
+            : (cur.updatedAt ? 'Modifiée ' + formatDate(cur.updatedAt) : '');
+        }
+      }
+
+      updateSyncIndicators();
+      return { ok: true };
+    }catch(err){
+      syncState = 'error';
+      syncErrorMsg = err && err.message ? err.message : 'Échec réseau';
+      updateSyncIndicators();
+      return { ok: false, error: syncErrorMsg };
+    }finally{
+      syncInFlight = false;
+      if(syncQueued){
+        syncQueued = false;
+        scheduleSync(1200);
+      }
+    }
+  }
+
+  function setSyncModalStatus(msg, type){
+    const s = document.getElementById('syncModalStatus');
+    if(!s) return;
+    s.textContent = msg || '';
+    s.className = 'sync-status-msg' + (type ? ' ' + type : '');
+  }
+
+  function openSyncModal(){
+    if(document.getElementById('syncModal')) return;
+    const configured = isSyncConfigured();
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    backdrop.id = 'syncModal';
+    backdrop.innerHTML = `
+      <div class="modal-box sync-box">
+        <div class="manage-header">
+          <span>Synchronisation Google Drive</span>
+          <button class="icon-btn" id="closeSyncBtn">✕</button>
+        </div>
+        <div class="sync-body">
+          <p class="backup-desc">Connecte ton script Google Apps Script personnel pour synchroniser automatiquement tes notes dans <strong>Notes/notes-data.json</strong> sur Google Drive entre ton PC et ton smartphone.</p>
+          <div class="sync-field">
+            <label class="sync-label" for="syncUrlInput">URL de l’application Web Apps Script</label>
+            <input class="sync-input" id="syncUrlInput" type="url" placeholder="https://script.google.com/macros/s/…/exec" value="${escapeHtml(syncConfig.scriptUrl)}">
+          </div>
+          <div class="sync-field">
+            <label class="sync-label" for="syncKeyInput">Clé secrète</label>
+            <div class="sync-input-wrap">
+              <input class="sync-input" id="syncKeyInput" type="password" placeholder="Ta clé secrète (32+ caractères)" value="${escapeHtml(syncConfig.secretKey)}">
+              <button class="sync-toggle-btn" id="toggleKeyBtn" type="button">Voir</button>
+            </div>
+          </div>
+          <div class="sync-actions">
+            <button class="sync-btn-primary" id="saveSyncBtn" type="button">${configured ? 'Enregistrer et synchroniser' : 'Connecter et synchroniser'}</button>
+            ${configured ? '<button class="sync-btn-danger" id="disconnectSyncBtn" type="button">Déconnecter</button>' : ''}
+          </div>
+          <div class="sync-status-msg" id="syncModalStatus">${configured && syncConfig.lastSyncAt ? 'Dernière synchro : ' + formatDate(syncConfig.lastSyncAt) : ''}</div>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+
+    const close = () => { backdrop.remove(); };
+    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) close(); });
+    document.getElementById('closeSyncBtn').addEventListener('click', close);
+
+    const urlInput = document.getElementById('syncUrlInput');
+    const keyInput = document.getElementById('syncKeyInput');
+    const toggleBtn = document.getElementById('toggleKeyBtn');
+    const saveBtn = document.getElementById('saveSyncBtn');
+
+    toggleBtn.addEventListener('click', () => {
+      const hidden = keyInput.type === 'password';
+      keyInput.type = hidden ? 'text' : 'password';
+      toggleBtn.textContent = hidden ? 'Masquer' : 'Voir';
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      const key = keyInput.value.trim();
+      if(!url || !url.startsWith('https://script.google.com/')){
+        setSyncModalStatus('Indique une URL valide commençant par https://script.google.com/', 'error');
+        return;
+      }
+      if(!key || key.length < 16){
+        setSyncModalStatus('La clé secrète doit contenir au moins 16 caractères (32 recommandés).', 'error');
+        return;
+      }
+      syncConfig.scriptUrl = url;
+      syncConfig.secretKey = key;
+      saveSyncConfig();
+      saveBtn.disabled = true;
+      setSyncModalStatus('Connexion et synchronisation en cours…');
+      const result = await syncNow();
+      saveBtn.disabled = false;
+      if(result.ok){
+        setSyncModalStatus('Synchronisation réussie ! Tes notes sont synchronisées avec Google Drive.', 'ok');
+      } else {
+        setSyncModalStatus('Échec : ' + (result.error || 'vérifie l’URL, la clé secrète et les permissions du déploiement.'), 'error');
+      }
+    });
+
+    const disconnectBtn = document.getElementById('disconnectSyncBtn');
+    if(disconnectBtn){
+      disconnectBtn.addEventListener('click', () => {
+        showConfirm('Déconnecter Google Drive sur cet appareil ? Tes notes locales et ton fichier Drive seront conservés.', 'Déconnecter', () => {
+          syncConfig = { scriptUrl:'', secretKey:'', lastSyncAt:0 };
+          saveSyncConfig();
+          syncState = 'local';
+          syncErrorMsg = '';
+          updateSyncIndicators();
+          close();
+        });
+      });
+    }
+  }
+
+  storageNote.addEventListener('click', () => {
+    if(isSyncConfigured()) syncNow();
+    else openSyncModal();
+  });
+
+  /* ---------------- backup (export / import) ---------------- */
+  function dateStamp(){
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2,'0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  }
+
+  function setBackupStatus(message, isError){
+    const s = document.getElementById('backupStatus');
+    if(!s) return;
+    s.textContent = message || '';
+    s.classList.toggle('error', !!isError);
+  }
+
+  function openBackupModal(){
+    if(document.getElementById('backupModal')) return;
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    backdrop.id = 'backupModal';
+    backdrop.innerHTML = `
+      <div class="modal-box backup-box">
+        <div class="manage-header">
+          <span>Sauvegarde</span>
+          <button class="icon-btn" id="closeBackupBtn">✕</button>
+        </div>
+        <div class="backup-body">
+          <p class="backup-desc">Exporte tes notes dans un fichier JSON, ou restaure une sauvegarde précédente.</p>
+          <button class="backup-action-btn" id="importActionBtn">
+            <span class="backup-action-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9"/><path d="M6.5 9l3.5 3.5L13.5 9"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>
+            <span class="backup-action-text">
+              <span class="backup-action-title">Importer</span>
+              <span class="backup-action-sub">Restaurer depuis un fichier de sauvegarde</span>
+            </span>
+          </button>
+          <button class="backup-action-btn" id="exportActionBtn">
+            <span class="backup-action-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V4"/><path d="M6.5 7.5L10 4l3.5 3.5"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>
+            <span class="backup-action-text">
+              <span class="backup-action-title">Sauvegarder (JSON)</span>
+              <span class="backup-action-sub">Télécharger une sauvegarde complète restaurable</span>
+            </span>
+          </button>
+          <button class="backup-action-btn" id="exportMdActionBtn">
+            <span class="backup-action-icon" style="color:var(--accent);"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5h7.2l3.8 3.8v9.2a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z"/><path d="M11.5 3.5v4h4"/><path d="M7 13v-3.5l1.6 2 1.6-2V13"/><path d="M12.7 9.5V13m0 0-1.2-1.2m1.2 1.2 1.2-1.2"/></svg></span>
+            <span class="backup-action-text">
+              <span class="backup-action-title">Exporter en Markdown (.zip)</span>
+              <span class="backup-action-sub">Un fichier .md par note, classé par dossier</span>
+            </span>
+          </button>
+          <div class="backup-status" id="backupStatus"></div>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeBackupModal(); });
+    document.getElementById('closeBackupBtn').addEventListener('click', closeBackupModal);
+    document.getElementById('importActionBtn').addEventListener('click', triggerImport);
+    document.getElementById('exportActionBtn').addEventListener('click', exportBackup);
+    document.getElementById('exportMdActionBtn').addEventListener('click', exportMarkdownZip);
+  }
+
+  function closeBackupModal(){
+    const m = document.getElementById('backupModal');
+    if(m) m.remove();
+  }
+
+  async function exportBackup(){
+    flushPendingSave({ skipSync: true });
+    const btn = document.getElementById('exportActionBtn');
+    if(btn) btn.disabled = true;
+    setBackupStatus('Préparation du fichier…');
+    try{
+      const payload = {
+        app: 'Carnet',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        folders: folders.map(f => ({ id: f.id, name: f.name, color: f.color, icon: f.icon, order: f.order, createdAt: f.createdAt })),
+        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, pinned: n.pinned, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, createdAt: n.createdAt, updatedAt: n.updatedAt }))
+      };
+      const json = JSON.stringify(payload, null, 2);
+      const filename = `notes-sauvegarde-${dateStamp()}.json`;
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+      setBackupStatus('Sauvegarde enregistrée.');
+    }catch(e){
+      setBackupStatus('La sauvegarde a échoué.', true);
+    }finally{
+      if(btn) btn.disabled = false;
+    }
+  }
+
+  /* ---------------- export Markdown (.md / .zip hors ligne) ---------------- */
+  function safeFileName(name, fallback){
+    const cleaned = (name || '')
+      .replace(/[\u0000-\u001F<>:"/\\|?*]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .replace(/^[.\s]+|[.\s]+$/g, '')
+      .slice(0, 80);
+    return cleaned || fallback;
+  }
+
+  function yamlQuote(str){
+    return '"' + String(str || '').replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, ' ') + '"';
+  }
+
+  function wrapInline(markerStart, markerEnd, text){
+    if(!text || !text.trim()) return text || '';
+    const m = text.match(/^(\s*)([\s\S]*?)(\s*)$/);
+    return m[1] + markerStart + m[2] + markerEnd + m[3];
+  }
+
+  function nodeToMarkdown(node, listDepth){
+    if(!node) return '';
+    if(node.nodeType === 3){
+      return node.nodeValue.replace(/\u200B/g, '').replace(/\u00A0/g, ' ');
+    }
+    if(node.nodeType !== 1) return '';
+
+    const tag = node.tagName.toUpperCase();
+    if(node.classList && node.classList.contains('check-item')){
+      const checked = node.dataset.checked === 'true';
+      const textEl = node.querySelector('.check-text');
+      const inner = textEl ? childrenToMarkdown(textEl, listDepth).replace(/\n+/g, ' ').trim() : '';
+      return `- [${checked ? 'x' : ' '}] ${inner}\n`;
+    }
+    if(tag === 'BR') return '\n';
+    if(tag === 'B' || tag === 'STRONG') return wrapInline('**', '**', childrenToMarkdown(node, listDepth));
+    if(tag === 'I' || tag === 'EM') return wrapInline('*', '*', childrenToMarkdown(node, listDepth));
+    if(tag === 'U') return wrapInline('<u>', '</u>', childrenToMarkdown(node, listDepth));
+    if(tag === 'S' || tag === 'STRIKE' || tag === 'DEL') return wrapInline('~~', '~~', childrenToMarkdown(node, listDepth));
+    if(tag === 'CODE') return wrapInline('`', '`', childrenToMarkdown(node, listDepth));
+    if(tag === 'A'){
+      const label = childrenToMarkdown(node, listDepth).trim();
+      const href = (node.getAttribute('href') || '').trim();
+      if(!href) return label;
+      return `[${label || href}](${href})`;
+    }
+    if(/^H[1-6]$/.test(tag)){
+      const level = Number(tag[1]);
+      const inner = childrenToMarkdown(node, listDepth).replace(/\n+/g, ' ').trim();
+      return inner ? `\n${'#'.repeat(level)} ${inner}\n\n` : '';
+    }
+    if(tag === 'UL' || tag === 'OL'){
+      const indent = '  '.repeat(listDepth);
+      let idx = 1;
+      let out = '';
+      Array.from(node.children).forEach((child) => {
+        if(child.tagName && child.tagName.toUpperCase() === 'LI'){
+          const bullet = tag === 'OL' ? `${idx++}. ` : '- ';
+          let liText = '';
+          let subLists = '';
+          Array.from(child.childNodes).forEach((cn) => {
+            if(cn.nodeType === 1 && (cn.tagName === 'UL' || cn.tagName === 'OL')){
+              subLists += nodeToMarkdown(cn, listDepth + 1);
+            } else {
+              liText += nodeToMarkdown(cn, listDepth);
+            }
+          });
+          liText = liText.replace(/\n+$/g, '').replace(/\n/g, '\n' + indent + '  ').trim();
+          out += `${indent}${bullet}${liText}\n${subLists}`;
+        }
+      });
+      return (listDepth === 0 ? '\n' : '') + out + (listDepth === 0 ? '\n' : '');
+    }
+    if(tag === 'P' || tag === 'DIV'){
+      const inner = childrenToMarkdown(node, listDepth).replace(/^\n+|\n+$/g, '');
+      if(!inner) return '\n';
+      return inner + '\n';
+    }
+    return childrenToMarkdown(node, listDepth);
+  }
+
+  function childrenToMarkdown(elNode, listDepth){
+    let out = '';
+    Array.from(elNode.childNodes).forEach((c) => {
+      out += nodeToMarkdown(c, listDepth);
+    });
+    return out;
+  }
+
+  function htmlToMarkdown(htmlStr){
+    const div = document.createElement('div');
+    div.innerHTML = htmlStr || '';
+    const raw = childrenToMarkdown(div, 0);
+    return raw
+      .replace(/\r\n/g, '\n')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .trim();
+  }
+
+  function noteToMarkdown(n){
+    const title = (n.title || '').trim() || 'Sans titre';
+    const folder = n.folderId ? folders.find(f => f.id === n.folderId) : null;
+    const fm = ['---', `title: ${yamlQuote(title)}`];
+    if(folder) fm.push(`folder: ${yamlQuote(folder.name)}`);
+    if(n.pinned) fm.push('pinned: true');
+    if(n.trashed) fm.push('trashed: true');
+    if(n.createdAt) fm.push(`created: ${new Date(n.createdAt).toISOString()}`);
+    if(n.updatedAt) fm.push(`updated: ${new Date(n.updatedAt).toISOString()}`);
+    fm.push('---');
+    const body = htmlToMarkdown(n.content || '');
+    return `${fm.join('\n')}\n\n# ${title}\n${body ? '\n' + body + '\n' : ''}`;
+  }
+
+  // Générateur ZIP minimaliste (méthode STORE, UTF-8, zéro dépendance externe, 100% hors ligne)
+  const CRC32_TABLE = (() => {
+    const t = new Uint32Array(256);
+    for(let i = 0; i < 256; i++){
+      let c = i;
+      for(let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+      t[i] = c >>> 0;
+    }
+    return t;
+  })();
+
+  function crc32(bytes){
+    let c = 0xFFFFFFFF;
+    for(let i = 0; i < bytes.length; i++){
+      c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+    }
+    return (c ^ 0xFFFFFFFF) >>> 0;
+  }
+
+  function dosDateTime(ts){
+    const d = ts ? new Date(ts) : new Date();
+    const year = Math.max(1980, d.getFullYear());
+    const dosTime = ((d.getHours() & 0x1F) << 11) | ((d.getMinutes() & 0x3F) << 5) | ((d.getSeconds() >> 1) & 0x1F);
+    const dosDate = (((year - 1980) & 0x7F) << 9) | (((d.getMonth() + 1) & 0x0F) << 5) | (d.getDate() & 0x1F);
+    return { dosTime, dosDate };
+  }
+
+  function buildZipBlob(entries){
+    const enc = new TextEncoder();
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+
+    entries.forEach((entry) => {
+      const nameBytes = enc.encode(entry.path);
+      const dataBytes = enc.encode(entry.content);
+      const crc = crc32(dataBytes);
+      const { dosTime, dosDate } = dosDateTime(entry.mtime);
+
+      const lh = new Uint8Array(30 + nameBytes.length);
+      const lhv = new DataView(lh.buffer);
+      lhv.setUint32(0, 0x04034B50, true);
+      lhv.setUint16(4, 20, true);          // version needed: 2.0
+      lhv.setUint16(6, 0x0800, true);      // flag UTF-8
+      lhv.setUint16(8, 0, true);           // method: STORE
+      lhv.setUint16(10, dosTime, true);
+      lhv.setUint16(12, dosDate, true);
+      lhv.setUint32(14, crc, true);
+      lhv.setUint32(18, dataBytes.length, true);
+      lhv.setUint32(22, dataBytes.length, true);
+      lhv.setUint16(26, nameBytes.length, true);
+      lhv.setUint16(28, 0, true);
+      lh.set(nameBytes, 30);
+      localParts.push(lh, dataBytes);
+
+      const ch = new Uint8Array(46 + nameBytes.length);
+      const chv = new DataView(ch.buffer);
+      chv.setUint32(0, 0x02014B50, true);
+      chv.setUint16(4, 20, true);          // version made by
+      chv.setUint16(6, 20, true);          // version needed
+      chv.setUint16(8, 0x0800, true);      // flag UTF-8
+      chv.setUint16(10, 0, true);          // method: STORE
+      chv.setUint16(12, dosTime, true);
+      chv.setUint16(14, dosDate, true);
+      chv.setUint32(16, crc, true);
+      chv.setUint32(20, dataBytes.length, true);
+      chv.setUint32(24, dataBytes.length, true);
+      chv.setUint16(28, nameBytes.length, true);
+      chv.setUint16(30, 0, true);
+      chv.setUint16(32, 0, true);
+      chv.setUint16(34, 0, true);
+      chv.setUint16(36, 0, true);
+      chv.setUint32(38, 0, true);
+      chv.setUint32(42, offset, true);
+      ch.set(nameBytes, 46);
+      centralParts.push(ch);
+
+      offset += lh.length + dataBytes.length;
+    });
+
+    let centralSize = 0;
+    centralParts.forEach((p) => { centralSize += p.length; });
+
+    const eocd = new Uint8Array(22);
+    const eocdv = new DataView(eocd.buffer);
+    eocdv.setUint32(0, 0x06054B50, true);
+    eocdv.setUint16(4, 0, true);
+    eocdv.setUint16(6, 0, true);
+    eocdv.setUint16(8, entries.length, true);
+    eocdv.setUint16(10, entries.length, true);
+    eocdv.setUint32(12, centralSize, true);
+    eocdv.setUint32(16, offset, true);
+    eocdv.setUint16(20, 0, true);
+
+    return new Blob([...localParts, ...centralParts, eocd], { type: 'application/zip' });
+  }
+
+  function triggerBlobDownload(blob, filename){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function exportSingleNoteMarkdown(id){
+    flushPendingSave({ skipSync: true });
+    const n = notes.find(x => x.id === id);
+    if(!n) return;
+    const md = noteToMarkdown(n);
+    const filename = safeFileName(n.title, 'Sans titre') + '.md';
+    triggerBlobDownload(new Blob([md], { type: 'text/markdown;charset=utf-8' }), filename);
+  }
+
+  async function exportMarkdownZip(){
+    flushPendingSave({ skipSync: true });
+    const btn = document.getElementById('exportMdActionBtn');
+    if(btn) btn.disabled = true;
+    setBackupStatus('Préparation de l’archive Markdown…');
+    try{
+      if(notes.length === 0){
+        setBackupStatus('Aucune note à exporter.');
+        return;
+      }
+      const usedPaths = new Set();
+      const entries = [];
+      notes.forEach((n) => {
+        let dir = '';
+        if(n.trashed){
+          dir = '_Corbeille/';
+        } else if(n.folderId){
+          const f = folders.find(x => x.id === n.folderId);
+          dir = f ? (safeFileName(f.name, 'Dossier') + '/') : 'Sans dossier/';
+        } else {
+          dir = 'Sans dossier/';
+        }
+        const base = safeFileName(n.title, 'Sans titre');
+        let path = `${dir}${base}.md`;
+        let counter = 2;
+        while(usedPaths.has(path.toLowerCase())){
+          path = `${dir}${base} (${counter++}).md`;
+        }
+        usedPaths.add(path.toLowerCase());
+        entries.push({
+          path,
+          content: noteToMarkdown(n),
+          mtime: n.updatedAt || n.createdAt || Date.now()
+        });
+      });
+
+      const blob = buildZipBlob(entries);
+      triggerBlobDownload(blob, `notes-markdown-${dateStamp()}.zip`);
+      setBackupStatus(`${entries.length} note${entries.length > 1 ? 's' : ''} exportée${entries.length > 1 ? 's' : ''} en Markdown (.zip).`);
+    }catch(e){
+      setBackupStatus('L’export Markdown a échoué.', true);
+    }finally{
+      if(btn) btn.disabled = false;
+    }
+  }
+
+  function triggerImport(){
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = '.json,application/json';
+    input.addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if(!file) return;
+      try{
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if(!data || !Array.isArray(data.folders) || !Array.isArray(data.notes)){
+          setBackupStatus('Ce fichier ne ressemble pas à une sauvegarde Notes.', true);
+          return;
+        }
+        closeBackupModal();
+        showConfirm(
+          `Importer ce fichier remplacera toutes tes notes et dossiers actuels par son contenu (${data.notes.length} note(s), ${data.folders.length} dossier(s)). Continuer ?`,
+          'Importer',
+          () => doImport(data)
+        );
+      }catch(err){
+        setBackupStatus('Impossible de lire ce fichier.', true);
+      }
+    });
+    input.click();
+  }
+
+  async function doImport(data){
+    const now = Date.now();
+    const newFolderIds = new Set(data.folders.map(f => f.id).filter(Boolean));
+    const newNoteIds = new Set(data.notes.map(n => n.id).filter(Boolean));
+    folders.forEach(f => { if(f.id && !newFolderIds.has(f.id)) deletedIds.folders[f.id] = now; });
+    notes.forEach(n => { if(n.id && !newNoteIds.has(n.id)) deletedIds.notes[n.id] = now; });
+
+    folders = data.folders.map((f, idx) => {
+      const id = f.id || uid();
+      delete deletedIds.folders[id];
+      return { ...f, id, order: f.order ?? idx, createdAt: f.createdAt || now, updatedAt: f.updatedAt || now, syncAt: now };
+    });
+    notes = data.notes.map(n => {
+      const id = n.id || uid();
+      delete deletedIds.notes[id];
+      return { ...n, id, createdAt: n.createdAt || now, updatedAt: n.updatedAt || now, syncAt: now };
+    });
+    folders.sort((a,b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
+    localRevision++;
+    closeEditor();
+    saveLocal();
+    infoCache.clear();
+    renderAll();
+    renderManageList();
+    if(isSyncConfigured()){
+      await syncNow({ forceReplace: true });
+    }
+  }
+
+  function renderManageList(){
+    const list = document.getElementById('manageList');
+    if(!list) return;
+    list.innerHTML = '';
+    if(folders.length === 0){
+      list.innerHTML = '<div class="manage-empty">Aucun dossier pour l’instant. Crée-en un avec « + Dossier ».</div>';
+      return;
+    }
+    folders.forEach((f, idx) => {
+      const row = document.createElement('div');
+      row.className = 'manage-row';
+      row.innerHTML = `
+        <div class="manage-row-main">
+          <div class="reorder-btns">
+            <button data-act="up" ${idx===0 ? 'disabled' : ''} title="Monter">▲</button>
+            <button data-act="down" ${idx===folders.length-1 ? 'disabled' : ''} title="Descendre">▼</button>
+          </div>
+          <button class="manage-color-dot" data-act="color" style="background:${f.color}" title="Changer la couleur"></button>
+          <input class="manage-name-input" data-act="name" value="${escapeHtml(f.name)}">
+          <button class="icon-btn" data-act="delete" title="Supprimer"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path d="M6.5 7l.8 12.5a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+        </div>
+        ${expandedColorFolderId === f.id ? `<div class="color-palette">${FOLDER_COLORS.map(c => `<button class="color-swatch" data-color="${c}" style="background:${c}"></button>`).join('')}</div>` : ''}
+      `;
+      row.querySelector('[data-act="up"]').addEventListener('click', () => moveFolder(f.id, -1));
+      row.querySelector('[data-act="down"]').addEventListener('click', () => moveFolder(f.id, 1));
+      row.querySelector('[data-act="color"]').addEventListener('click', () => {
+        expandedColorFolderId = expandedColorFolderId === f.id ? null : f.id;
+        renderManageList();
+      });
+      const nameInput = row.querySelector('[data-act="name"]');
+      let nameDone = false;
+      const commitName = () => {
+        if(nameDone) return;
+        nameDone = true;
+        const v = nameInput.value.trim();
+        if(v && v !== f.name) updateFolder(f.id, { name: v });
+      };
+      nameInput.addEventListener('blur', commitName);
+      nameInput.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); nameInput.blur(); } });
+      row.querySelector('[data-act="delete"]').addEventListener('click', () => {
+        showConfirm(`Supprimer le dossier « ${f.name} » ? Les notes qu'il contient seront conservées dans "Sans dossier".`, 'Supprimer', () => {
+          deleteFolder(f.id);
+        });
+      });
+      if(expandedColorFolderId === f.id){
+        row.querySelectorAll('.color-swatch').forEach(sw => {
+          sw.addEventListener('click', () => {
+            updateFolder(f.id, { color: sw.dataset.color });
+            expandedColorFolderId = null;
+            renderManageList();
+          });
+        });
+      }
+      list.appendChild(row);
+    });
+  }
+
+  function escapeHtml(s){
+    return (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  }
+
+  function plainText(html){
+    const d = document.createElement('div');
+    d.innerHTML = (html || '').replace(/<\/(div|p|li|ul)>|<br\s*\/?>/gi, ' $&');
+    return d.textContent.replace(/\u200B/g, '').replace(/\s+/g, ' ').trim();
+  }
+
+  function highlightHtml(text, q){
+    text = text || '';
+    if(!q) return escapeHtml(text);
+    const lt = text.toLowerCase(), lq = q.toLowerCase();
+    let out = '', i = 0;
+    while(true){
+      const j = lt.indexOf(lq, i);
+      if(j < 0){ out += escapeHtml(text.slice(i)); break; }
+      out += escapeHtml(text.slice(i, j)) + '<mark>' + escapeHtml(text.slice(j, j + lq.length)) + '</mark>';
+      i = j + lq.length;
+    }
+    return out;
+  }
+
+  const infoCache = new Map();
+  function noteInfo(n){
+    const c = infoCache.get(n.id);
+    if(c && c.content === n.content) return c;
+    const d = document.createElement('div');
+    d.innerHTML = n.content || '';
+    const items = d.querySelectorAll('.check-item');
+    const done = Array.from(items).filter(i => i.dataset.checked === 'true').length;
+    const info = { content: n.content, text: plainText(n.content), first: firstLineText(n.content), total: items.length, done };
+    infoCache.set(n.id, info);
+    return info;
+  }
+
+  function snippetHtml(n, q){
+    const info = noteInfo(n);
+    if(q){
+      const j = info.text.toLowerCase().indexOf(q.toLowerCase());
+      if(j >= 0){
+        const start = Math.max(0, j - 24);
+        const part = info.text.slice(start, start + 110);
+        return (start > 0 ? '…' : '') + highlightHtml(part, q) + (start + 110 < info.text.length ? '…' : '');
+      }
+    }
+    return highlightHtml(info.first, q) || 'Note vide';
+  }
+
+  function firstLineText(html){
+    const d = document.createElement('div');
+    d.innerHTML = html || '';
+    for(const node of d.childNodes){
+      if(node.nodeType === 3){
+        const t = node.textContent.replace(/\u200B/g, '').trim();
+        if(t) return t;
+      } else if(node.nodeType === 1){
+        if(node.tagName === 'UL'){
+          const li = node.querySelector('li');
+          const t = li ? li.textContent.replace(/\u200B/g, '').trim() : '';
+          if(t) return t;
+        } else {
+          const t = node.textContent.replace(/\u200B/g, '').trim();
+          if(t) return t;
+        }
+      }
+    }
+    return '';
+  }
+
+  function formatDate(ts){
+    if(!ts) return '';
+    const d = new Date(ts);
+    const now = new Date();
+    const sameDay = d.toDateString() === now.toDateString();
+    if(sameDay) return d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+    return d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  }
+
+  /* ---------------- storage layer (localStorage + Drive Apps Script) ---------------- */
+  function loadLocal(){
+    try{
+      const raw = localStorage.getItem(LS_KEY);
+      if(raw){
+        const parsed = JSON.parse(raw);
+        folders = Array.isArray(parsed.folders) ? parsed.folders : [];
+        notes = Array.isArray(parsed.notes) ? parsed.notes : [];
+        deletedIds = {
+          folders: (parsed.deletedIds && parsed.deletedIds.folders) || {},
+          notes: (parsed.deletedIds && parsed.deletedIds.notes) || {}
+        };
+        folders.sort((a,b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
+      }
+    }catch(e){}
+  }
+
+  function saveLocal(){
+    try{
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        folders,
+        notes,
+        deletedIds,
+        updatedAt: Date.now()
+      }));
+    }catch(e){}
+  }
+
+  function initStorage(){
+    loadLocal();
+    renderAll();
+    updateSyncIndicators();
+    if(isSyncConfigured()){
+      syncNow({ silent: true });
+    }
+  }
+
+  function createFolder(name){
+    const now = Date.now();
+    const color = FOLDER_COLORS[folders.length % FOLDER_COLORS.length];
+    const maxOrder = folders.reduce((m,f) => Math.max(m, f.order ?? 0), -1);
+    const id = uid();
+    folders.push({ id, name, color, createdAt: now, updatedAt: now, syncAt: now, order: maxOrder + 1 });
+    delete deletedIds.folders[id];
+    localRevision++;
+    saveLocal();
+    renderFolders(); renderFolderSelect(); renderManageList();
+    scheduleSync(800);
+  }
+
+  function updateFolder(id, patch){
+    const f = folders.find(x => x.id === id);
+    if(!f) return;
+    const now = Date.now();
+    Object.assign(f, patch, { updatedAt: now, syncAt: now });
+    folders.sort((a,b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
+    localRevision++;
+    saveLocal();
+    renderFolders(); renderFolderSelect(); renderManageList();
+    scheduleSync(800);
+  }
+
+  function moveFolder(id, dir){
+    const idx = folders.findIndex(f => f.id === id);
+    const swapIdx = idx + dir;
+    if(idx === -1 || swapIdx < 0 || swapIdx >= folders.length) return;
+    const a = folders[idx], b = folders[swapIdx];
+    const aOrder = a.order ?? idx;
+    const bOrder = b.order ?? swapIdx;
+    const now = Date.now();
+    a.order = bOrder; a.updatedAt = now; a.syncAt = now;
+    b.order = aOrder; b.updatedAt = now; b.syncAt = now;
+    folders.sort((x,y) => (x.order ?? x.createdAt ?? 0) - (y.order ?? y.createdAt ?? 0));
+    localRevision++;
+    saveLocal();
+    renderFolders(); renderFolderSelect(); renderManageList();
+    scheduleSync(800);
+  }
+
+  function deleteFolder(id){
+    const now = Date.now();
+    notes.forEach(n => {
+      if(n.folderId === id){
+        n.folderId = null;
+        n.syncAt = now;
+      }
+    });
+    folders = folders.filter(f => f.id !== id);
+    deletedIds.folders[id] = now;
+    if(currentFolderId === id) selectFolder('all');
+    localRevision++;
+    saveLocal();
+    renderFolders(); renderNoteList(); renderFolderSelect(); renderManageList();
+    scheduleSync(800);
+  }
+
+  function createNote(){
+    flushPendingSave({ skipSync: true });
+    const virtualFolders = ['all','none','favorites','trash'];
+    const folderId = virtualFolders.includes(currentFolderId) ? null : currentFolderId;
+    const now = Date.now();
+    const id = uid();
+    notes.unshift({ id, title:'', content:'', folderId, pinned:false, trashed:false, createdAt: now, updatedAt: now, syncAt: now });
+    delete deletedIds.notes[id];
+    localRevision++;
+    saveLocal();
+    renderNoteList(); renderFolders();
+    openEditor(id);
+    scheduleSync(1500);
+  }
+
+  function updateNote(id, patch, opts){
+    opts = opts || {};
+    const keepDate = !!opts.keepDate;
+    const n = notes.find(x => x.id === id);
+    if(!n) return;
+    const now = Date.now();
+    Object.assign(n, patch, keepDate ? { syncAt: now } : { updatedAt: now, syncAt: now });
+    localRevision++;
+    saveLocal();
+    renderNoteList(); renderFolders();
+    if(selectedNoteId === id && !keepDate && !n.trashed){
+      updatedLabel.textContent = 'Modifiée ' + formatDate(n.updatedAt);
+    }
+    if(!opts.skipSync) scheduleSync(opts.immediate ? 600 : 1800);
+  }
+
+  function trashNote(id){
+    const now = Date.now();
+    updateNote(id, { trashed: true, trashedAt: now }, { immediate: true });
+  }
+
+  function restoreNote(id){
+    updateNote(id, { trashed: false, trashedAt: 0 }, { immediate: true });
+  }
+
+  function permanentlyDeleteNote(id){
+    notes = notes.filter(n => n.id !== id);
+    deletedIds.notes[id] = Date.now();
+    localRevision++;
+    saveLocal();
+    renderNoteList(); renderFolders();
+    scheduleSync(600);
+  }
+
+  function emptyTrash(){
+    const now = Date.now();
+    notes.forEach(n => { if(n.trashed) deletedIds.notes[n.id] = now; });
+    notes = notes.filter(n => !n.trashed);
+    localRevision++;
+    saveLocal();
+    renderNoteList(); renderFolders();
+    scheduleSync(600);
+  }
+
+  /* ---------------- rendering ---------------- */
+  function renderFolders(){
+    folderListEl.innerHTML = '';
+    const allCount = notes.filter(n => !n.trashed).length;
+    const noneCount = notes.filter(n => !n.folderId && !n.trashed).length;
+    const favCount = notes.filter(n => n.pinned && !n.trashed).length;
+    const trashCount = notes.filter(n => n.trashed).length;
+    const fixed = [
+      { id:'all', name:'Toutes les notes', color:null, count: allCount, icon:'all' },
+      { id:'none', name:'Sans dossier', color:null, count: noneCount, icon:'none' },
+      { id:'favorites', name:'Favoris', color:null, count: favCount, icon:'favorites' },
+      { id:'trash', name:'Corbeille', color:null, count: trashCount, icon:'trash' }
+    ];
+    fixed.forEach(f => folderListEl.appendChild(makeFolderRow(f, false)));
+    folderListEl.appendChild(makeManageRow());
+    folderListEl.appendChild(makeSyncRow());
+    if(deferredInstallPrompt) folderListEl.appendChild(makeInstallRow());
+    folderListEl.appendChild(makeBackupRow());
+
+    folders.forEach(f => {
+      const count = notes.filter(n => n.folderId === f.id && !n.trashed).length;
+      folderListEl.appendChild(makeFolderRow({ id:f.id, name:f.name, color:f.color, count }, true));
+    });
+    updateSyncIndicators();
+  }
+
+  const FIXED_ICONS = {
+    trash: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 5.8h13.6"/><path d="M7.5 5.8V3.9a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.9"/><path d="M5.4 5.8l.7 10.4a1.3 1.3 0 0 0 1.3 1.2h5.2a1.3 1.3 0 0 0 1.3-1.2l.7-10.4"/><path d="M8.3 9v5"/><path d="M11.7 9v5"/></svg>',
+    all: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="11" rx="1.5"/><path d="M6.5 6V4a1 1 0 0 1 1-1H16a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H15"/></svg>',
+    none: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3A1.7 1.7 0 0 1 4.2 4.6h3.3l1.6 1.6h6.7a1.7 1.7 0 0 1 1.7 1.7v6.4a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V6.3Z"/></svg>',
+    favorites: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L10 2.8Z"/></svg>'
+  };
+
+  function makeFolderRow(f){
+    const row = document.createElement('div');
+    row.className = 'folder-item' + (currentFolderId === f.id ? ' active' : '');
+    const marker = f.color
+      ? `<span class="folder-icon"><span class="folder-dot" style="background:${f.color}"></span></span>`
+      : `<span class="folder-icon">${FIXED_ICONS[f.icon] || ''}</span>`;
+    row.innerHTML = `
+      ${marker}
+      <span class="folder-name">${escapeHtml(f.name)}</span>
+      <span class="folder-count">${f.count}</span>
+    `;
+    row.addEventListener('click', () => selectFolder(f.id));
+    return row;
+  }
+
+  function makeManageRow(){
+    const row = document.createElement('div');
+    row.className = 'folder-item manage-folders-row';
+    row.innerHTML = `
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"/><path d="M10 3.2v2.1M10 14.7v2.1M16.8 10h-2.1M5.3 10H3.2M15.1 4.9l-1.5 1.5M6.4 13.6l-1.5 1.5M15.1 15.1l-1.5-1.5M6.4 6.4L4.9 4.9"/></svg></span>
+      <span class="folder-name">Gérer les dossiers</span>
+    `;
+    row.addEventListener('click', openManageFoldersModal);
+    return row;
+  }
+
+  function makeSyncRow(){
+    const row = document.createElement('div');
+    row.className = 'folder-item';
+    row.innerHTML = `
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 10a6.2 6.2 0 0 1-10.6 4.4"/><path d="M3.8 10a6.2 6.2 0 0 1 10.6-4.4"/><path d="M14.6 3.5v2.3h-2.3"/><path d="M5.4 16.5v-2.3h2.3"/></svg></span>
+      <span class="folder-name">Synchronisation Drive</span>
+      <span class="sync-dot" id="syncRowDot"></span>
+    `;
+    row.addEventListener('click', openSyncModal);
+    return row;
+  }
+
+  function makeInstallRow(){
+    const row = document.createElement('div');
+    row.className = 'folder-item install-row';
+    row.innerHTML = `
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9"/><path d="M6.5 9l3.5 3.5L13.5 9"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>
+      <span class="folder-name">Installer l’application</span>
+    `;
+    row.addEventListener('click', async () => {
+      if(!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      try{ await deferredInstallPrompt.userChoice; }catch(e){}
+      deferredInstallPrompt = null;
+      renderFolders();
+    });
+    return row;
+  }
+
+  function makeBackupRow(){
+    const row = document.createElement('div');
+    row.className = 'folder-item backup-row';
+    row.innerHTML = `
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.2c0-.66.55-1.2 1.2-1.2h7.8l3.6 3.6v9.2c0 .66-.55 1.2-1.2 1.2H4.7c-.65 0-1.2-.54-1.2-1.2V4.2Z"/><path d="M6.3 3v3.6h5.4V3"/><path d="M5.8 11.3h8.4v5H5.8z"/></svg></span>
+      <span class="folder-name">Sauvegarde</span>
+    `;
+    row.addEventListener('click', openBackupModal);
+    return row;
+  }
+
+  function renderFolderSelect(){
+    const current = selectedNoteId ? (notes.find(n=>n.id===selectedNoteId)||{}).folderId : null;
+    folderSelect.innerHTML = '<option value="">Sans dossier</option>' +
+      folders.map(f => `<option value="${f.id}" data-color="${f.color || ''}">${escapeHtml(f.name)}</option>`).join('');
+    folderSelect.value = current || '';
+    if(folderSelect._ddSync) folderSelect._ddSync();
+  }
+
+  function currentFolderName(){
+    if(currentFolderId === 'all') return 'Toutes les notes';
+    if(currentFolderId === 'none') return 'Sans dossier';
+    if(currentFolderId === 'favorites') return 'Favoris';
+    if(currentFolderId === 'trash') return 'Corbeille';
+    const f = folders.find(f => f.id === currentFolderId);
+    return f ? f.name : 'Toutes les notes';
+  }
+
+  function visibleNotes(){
+    const q = searchInput.value.trim().toLowerCase();
+    let list = notes.filter(n => !n.trashed);
+    if(currentFolderId === 'trash'){
+      list = notes.filter(n => n.trashed);
+    } else if(q){
+      list = list.filter(n => (n.title||'').toLowerCase().includes(q) || noteInfo(n).text.toLowerCase().includes(q));
+    } else if(currentFolderId === 'none'){
+      list = list.filter(n => !n.folderId);
+    } else if(currentFolderId === 'favorites'){
+      list = list.filter(n => n.pinned);
+    } else if(currentFolderId !== 'all'){
+      list = list.filter(n => n.folderId === currentFolderId);
+    }
+    const titleOf = (n) => (n.title || 'Sans titre').trim();
+    const cmps = {
+      updated: (a,b) => (b.updatedAt||0) - (a.updatedAt||0),
+      created: (a,b) => (b.createdAt||0) - (a.createdAt||0),
+      az: (a,b) => titleOf(a).localeCompare(titleOf(b), 'fr', { sensitivity:'base' }),
+      za: (a,b) => titleOf(b).localeCompare(titleOf(a), 'fr', { sensitivity:'base' })
+    };
+    return list.slice().sort((a,b) => {
+      if(currentFolderId === 'trash') return (b.trashedAt||b.updatedAt||0) - (a.trashedAt||a.updatedAt||0);
+      if(!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+      return cmps[sortMode](a,b);
+    });
+  }
+
+  function renderNoteList(){
+    listTitleEl.textContent = searchInput.value.trim() ? 'Résultats' : currentFolderName();
+    const list = visibleNotes();
+    const inTrash = currentFolderId === 'trash';
+    newNoteBtnEl.style.display = inTrash ? 'none' : '';
+    emptyTrashBtnEl.style.display = inTrash ? '' : 'none';
+    searchRow.style.display = inTrash ? 'none' : '';
+    const q = inTrash ? '' : searchInput.value.trim();
+    noteItemsEl.innerHTML = '';
+    if(list.length === 0){
+      const hint = document.createElement('div');
+      hint.className = 'empty-hint';
+      hint.textContent = inTrash
+        ? 'La corbeille est vide.'
+        : (searchInput.value.trim()
+          ? 'Aucune note ne correspond à cette recherche.'
+          : 'Aucune note ici pour l’instant. Crée la première avec le bouton « + Note ».');
+      noteItemsEl.appendChild(hint);
+      return;
+    }
+    list.forEach(n => {
+      const card = document.createElement('div');
+      card.className = 'note-card' + (n.id===selectedNoteId ? ' active' : '');
+      const folder = folders.find(f => f.id === n.folderId);
+      card.dataset.id = n.id;
+      const info = noteInfo(n);
+      const badge = info.total > 0
+        ? `<span class="check-badge${info.done === info.total ? ' done' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>${info.done}/${info.total}</span>`
+        : '';
+      card.innerHTML = `
+        <div class="note-card-top">
+          <div class="note-card-title">${highlightHtml(n.title, q) || 'Sans titre'}</div>
+          ${n.pinned && !inTrash ? '<span class="note-card-pin">★</span>' : ''}
+          ${inTrash ? '' : '<button class="note-card-more" type="button" aria-label="Options de la note" title="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>'}
+        </div>
+        <div class="note-card-snippet${q ? ' wrap' : ''}">${snippetHtml(n, q)}</div>
+        <div class="note-card-meta">
+          <span>${formatDate(sortMode === 'created' ? n.createdAt : n.updatedAt)}</span>
+          ${badge}
+          ${folder && !inTrash ? `<span class="note-card-folder-badge">· ${escapeHtml(folder.name)}</span>` : ''}
+        </div>
+      `;
+      card.addEventListener('click', (e) => {
+        if(suppressClick){ suppressClick = false; return; }
+        if(e.target.closest('.note-card-more')){ e.stopPropagation(); openNoteMenu(n.id); return; }
+        openEditor(n.id);
+      });
+      noteItemsEl.appendChild(card);
+    });
+  }
+
+  function renderAll(){ renderFolders(); renderNoteList(); renderFolderSelect(); }
+
+  /* ---------------- editor ---------------- */
+  function flushPendingSave(opts){
+    if(saveTimer && selectedNoteId){
+      clearTimeout(saveTimer);
+      saveTimer = null;
+      updateNote(selectedNoteId, { title: titleInput.value, content: editor.innerHTML }, opts || {});
+    }
+  }
+
+  function openEditor(id){
+    if(selectedNoteId && selectedNoteId !== id) flushPendingSave();
+    selectedNoteId = id;
+    const n = notes.find(n => n.id === id);
+    if(!n) return;
+    emptyEditorState.style.display = 'none';
+    editorContent.style.display = 'flex';
+    titleInput.value = n.title || '';
+    editor.innerHTML = n.content || '';
+    editor.classList.toggle('hide-checked', !!n.hideChecked);
+    updateCheckBar();
+    updatePinButton(n);
+    updatedLabel.textContent = n.trashed
+      ? 'Dans la corbeille'
+      : (n.updatedAt ? 'Modifiée ' + formatDate(n.updatedAt) : '');
+    (folderSelect.closest('.dd') || folderSelect).style.display = n.trashed ? 'none' : '';
+    el('deleteBtn').title = n.trashed ? 'Supprimer définitivement' : 'Supprimer';
+    renderFolderSelect();
+    renderNoteList();
+    document.body.setAttribute('data-screen','editor');
+  }
+
+  const RESTORE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.6 6.3"/><path d="M3 5v6h6"/></svg>';
+  const STAR_PATH = 'M12 3l2.6 5.9 6.4.6-4.8 4.3 1.4 6.2L12 16.9 6.4 20l1.4-6.2-4.8-4.3 6.4-.6z';
+
+  function updatePinButton(n){
+    if(n.trashed){
+      pinBtn.innerHTML = RESTORE_ICON;
+      pinBtn.title = 'Restaurer';
+      pinBtn.style.color = '';
+    } else {
+      const filled = !!n.pinned;
+      pinBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${STAR_PATH}"/></svg>`;
+      pinBtn.title = filled ? 'Désépingler' : 'Épingler';
+      pinBtn.style.color = filled ? '#E8871E' : '';
+    }
+  }
+
+  function closeEditor(){
+    flushPendingSave();
+    selectedNoteId = null;
+    editorContent.style.display = 'none';
+    emptyEditorState.style.display = 'flex';
+  }
+
+  function scheduleSave(){
+    updateCheckBar();
+    if(!selectedNoteId) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      saveTimer = null;
+      if(selectedNoteId){
+        updateNote(selectedNoteId, { title: titleInput.value, content: editor.innerHTML });
+      }
+    }, 500);
+  }
+
+  titleInput.addEventListener('input', scheduleSave);
+  editor.addEventListener('input', scheduleSave);
+
+  folderSelect.addEventListener('change', () => {
+    if(!selectedNoteId) return;
+    updateNote(selectedNoteId, { folderId: folderSelect.value || null }, { keepDate: true, immediate: true });
+  });
+
+  pinBtn.addEventListener('click', () => {
+    if(!selectedNoteId) return;
+    const n = notes.find(n => n.id === selectedNoteId);
+    if(!n) return;
+    if(n.trashed){
+      restoreNote(selectedNoteId);
+      closeEditor();
+      document.body.setAttribute('data-screen','notes');
+    } else {
+      const pinned = !n.pinned;
+      updateNote(selectedNoteId, { pinned }, { keepDate: true, immediate: true });
+      updatePinButton({ ...n, pinned });
+    }
+  });
+
+  el('deleteBtn').addEventListener('click', () => {
+    if(!selectedNoteId) return;
+    const n = notes.find(n => n.id === selectedNoteId);
+    if(!n) return;
+    if(n.trashed){
+      const id = selectedNoteId;
+      showConfirm('Supprimer définitivement cette note ? Cette action est irréversible.', 'Supprimer', () => {
+        closeEditor();
+        permanentlyDeleteNote(id);
+        document.body.setAttribute('data-screen','notes');
+      });
+    } else {
+      const id = selectedNoteId;
+      closeEditor();
+      trashNote(id);
+      document.body.setAttribute('data-screen','notes');
+    }
+  });
+
+  /* toolbar */
+  document.querySelectorAll('.tb-btn[data-cmd]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      editor.focus();
+      document.execCommand(btn.dataset.cmd, false, null);
+      scheduleSave();
+      refreshToolbarState();
+    });
+  });
+
+  function refreshToolbarState(){
+    ['bold','italic','underline','insertUnorderedList'].forEach(cmd => {
+      const btn = document.querySelector(`.tb-btn[data-cmd="${cmd}"]`);
+      if(!btn) return;
+      let active = false;
+      try{ active = document.queryCommandState(cmd); }catch(e){}
+      btn.classList.toggle('is-active', active);
+    });
+  }
+  document.addEventListener('selectionchange', () => {
+    if(document.activeElement === editor) refreshToolbarState();
+  });
+
+  /* checklist */
+  const ZWSP = '\u200B'; // caractère invisible : évite l'ambiguïté du curseur après une case à cocher
+  function isTextEmpty(str){
+    return str.replace(/\u200B/g, '').trim() === '';
+  }
+
+  function placeCaretAtEnd(node){
+    node.focus();
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    range.collapse(false);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+
+  function makeCheckItem(text){
+    const item = document.createElement('div');
+    item.className = 'check-item';
+    item.dataset.checked = 'false';
+    const box = document.createElement('span');
+    box.className = 'check-box';
+    box.contentEditable = 'false';
+    const t = document.createElement('span');
+    t.className = 'check-text';
+    t.textContent = (text && text.length) ? text : ZWSP;
+    item.appendChild(box); item.appendChild(t);
+    return item;
+  }
+
+  el('checklistBtn').addEventListener('click', () => {
+    editor.focus();
+    const sel = window.getSelection();
+    if(!sel.rangeCount) return;
+    let node = sel.anchorNode;
+    let block = node.nodeType === 3 ? node.parentElement : node;
+    while(block && block.parentElement !== editor && block !== editor) block = block.parentElement;
+    const text = (block && block !== editor) ? block.textContent : '';
+    const item = makeCheckItem(text);
+    if(block && block.parentElement === editor){
+      editor.replaceChild(item, block);
+    } else {
+      editor.appendChild(item);
+    }
+    placeCaretAtEnd(item.querySelector('.check-text'));
+    scheduleSave();
+  });
+
+  editor.addEventListener('mousedown', (e) => {
+    if(e.target.closest('.check-box')) e.preventDefault();
+  });
+
+  editor.addEventListener('click', (e) => {
+    const box = e.target.closest('.check-box');
+    if(box){
+      const item = box.closest('.check-item');
+      item.dataset.checked = (item.dataset.checked !== 'true').toString();
+      scheduleSave();
+      if(editor.classList.contains('hide-checked') && item.dataset.checked === 'true'){
+        if(document.activeElement && editor.contains(document.activeElement)) document.activeElement.blur();
+      } else {
+        placeCaretAtEnd(item.querySelector('.check-text'));
+      }
+    }
+  });
+
+  editor.addEventListener('keydown', (e) => {
+    if(e.key !== 'Enter' && e.key !== 'Backspace') return;
+    const sel = window.getSelection();
+    if(!sel.rangeCount) return;
+    let node = sel.anchorNode;
+    const textSpan = node.nodeType === 3 ? node.parentElement : node;
+    const item = textSpan && textSpan.closest ? textSpan.closest('.check-item') : null;
+    if(!item) return;
+
+    if(e.key === 'Enter'){
+      e.preventDefault();
+      const ct = item.querySelector('.check-text');
+      if(isTextEmpty(ct.textContent)){
+        const p = document.createElement('div');
+        p.innerHTML = '<br>';
+        item.replaceWith(p);
+        placeCaretAtEnd(p);
+      } else {
+        const newItem = makeCheckItem('');
+        item.after(newItem);
+        placeCaretAtEnd(newItem.querySelector('.check-text'));
+      }
+      scheduleSave();
+    } else if(e.key === 'Backspace'){
+      const ct = item.querySelector('.check-text');
+      const range = sel.getRangeAt(0);
+      const atStart = range.collapsed && range.startOffset <= (ct.textContent.startsWith(ZWSP) ? 1 : 0);
+      if(isTextEmpty(ct.textContent) || atStart){
+        e.preventDefault();
+        const p = document.createElement('div');
+        p.textContent = ct.textContent.replace(/\u200B/g, '');
+        item.replaceWith(p);
+        placeCaretAtEnd(p);
+        scheduleSave();
+      }
+    }
+  });
+
+  /* ---------------- navigation ---------------- */
+  function selectFolder(id){
+    flushPendingSave();
+    currentFolderId = id;
+    searchInput.value = '';
+    renderFolders();
+    renderNoteList();
+    document.body.setAttribute('data-screen','notes');
+  }
+
+  el('newNoteBtn').addEventListener('click', createNote);
+
+  emptyTrashBtnEl.addEventListener('click', () => {
+    if(notes.filter(n => n.trashed).length === 0) return;
+    showConfirm('Supprimer définitivement toutes les notes de la corbeille ? Cette action est irréversible.', 'Vider la corbeille', () => {
+      emptyTrash();
+    });
+  });
+
+  function openNewFolderInput(){
+    const row = el('newFolderRow');
+    row.innerHTML = '<input class="new-folder-input" id="newFolderInput" placeholder="Nom du dossier">';
+    const input = el('newFolderInput');
+    input.focus();
+    let done = false;
+    function commit(cancel){
+      if(done) return;
+      done = true;
+      const name = input.value.trim();
+      row.innerHTML = '';
+      if(!cancel && name) createFolder(name);
+    }
+    input.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){ e.preventDefault(); commit(false); }
+      if(e.key === 'Escape'){ commit(true); }
+    });
+    input.addEventListener('blur', () => commit(false));
+  }
+  document.getElementById('newFolderBtn').addEventListener('click', openNewFolderInput);
+
+  searchInput.addEventListener('input', () => { renderNoteList(); });
+
+  el('backToFolders').addEventListener('click', () => document.body.setAttribute('data-screen','folders'));
+  el('backToList').addEventListener('click', () => {
+    closeEditor();
+    document.body.setAttribute('data-screen','notes');
+  });
+
+  /* ---------------- tri ---------------- */
+  sortSelect.addEventListener('change', () => {
+    sortMode = sortSelect.value;
+    try{ localStorage.setItem('carnet-sort', sortMode); }catch(e){}
+    renderNoteList();
+  });
+
+  /* ---------------- barre de mise en forme : on garde le focus de l'éditeur ---------------- */
+  document.querySelector('.toolbar').addEventListener('mousedown', (e) => e.preventDefault());
+
+  /* ---------------- cases à cocher : compteur + masquage ---------------- */
+  function updateCheckBar(){
+    const items = editor.querySelectorAll('.check-item');
+    const total = items.length;
+    if(!total){ checkBar.classList.remove('show'); return; }
+    const done = Array.from(items).filter(i => i.dataset.checked === 'true').length;
+    const hidden = editor.classList.contains('hide-checked');
+    checkProgress.textContent = done + '/' + total + ' cochée' + (done > 1 ? 's' : '') + (hidden && done ? ' · ' + done + ' masquée' + (done > 1 ? 's' : '') : '');
+    hideCheckedBtn.textContent = hidden ? 'Tout afficher' : 'Masquer les cochées';
+    hideCheckedBtn.classList.toggle('is-on', hidden);
+    checkBar.classList.add('show');
+  }
+
+  hideCheckedBtn.addEventListener('click', () => {
+    if(!selectedNoteId) return;
+    const on = !editor.classList.contains('hide-checked');
+    editor.classList.toggle('hide-checked', on);
+    updateCheckBar();
+    updateNote(selectedNoteId, { hideChecked: on }, { keepDate: true, immediate: true });
+  });
+
+  /* ---------------- menu d'une note (déplacer, épingler, corbeille) ---------------- */
+  let suppressClick = false;
+  let menuOpenedAt = 0;
+
+  function closeNoteMenu(){
+    const m = document.getElementById('noteMenu');
+    if(m) m.remove();
+  }
+
+  function openNoteMenu(id){
+    if(document.getElementById('noteMenu')) return;
+    const n = notes.find(x => x.id === id);
+    if(!n || n.trashed) return;
+    menuOpenedAt = Date.now();
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    backdrop.id = 'noteMenu';
+    const targets = [{ id:'', name:'Sans dossier', color:null }].concat(folders.map(f => ({ id:f.id, name:f.name, color:f.color })));
+    const current = n.folderId || '';
+    const tick = '<svg class="menu-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    const folderIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3A1.7 1.7 0 0 1 4.2 4.6h3.3l1.6 1.6h6.7a1.7 1.7 0 0 1 1.7 1.7v6.4a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V6.3Z"/></svg></span>';
+    const starIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L10 2.8Z"/></svg></span>';
+    const trashIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 5.8h13.6"/><path d="M7.5 5.8V3.9a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.9"/><path d="M5.4 5.8l.7 10.4a1.3 1.3 0 0 0 1.3 1.2h5.2a1.3 1.3 0 0 0 1.3-1.2l.7-10.4"/></svg></span>';
+    const mdIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9"/><path d="M6.5 9l3.5 3.5L13.5 9"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>';
+    backdrop.innerHTML = `
+      <div class="modal-box note-menu-box">
+        <div class="menu-head"><div class="menu-head-title">${escapeHtml(n.title) || 'Sans titre'}</div></div>
+        <div class="menu-label">Déplacer vers</div>
+        <div class="menu-list">
+          ${targets.map(t => `<button class="menu-item" type="button" data-folder="${t.id}">${t.color ? `<span class="menu-ico"><span class="menu-dot" style="background:${t.color}"></span></span>` : folderIco}<span>${escapeHtml(t.name)}</span>${t.id === current ? tick : ''}</button>`).join('')}
+        </div>
+        <div class="menu-sep"></div>
+        <button class="menu-item" type="button" data-act="pin">${starIco}<span>${n.pinned ? 'Désépingler' : 'Épingler'}</span></button>
+        <button class="menu-item" type="button" data-act="export-md">${mdIco}<span>Exporter en Markdown (.md)</span></button>
+        <button class="menu-item danger" type="button" data-act="trash">${trashIco}<span>Mettre à la corbeille</span></button>
+        <div class="menu-sep"></div>
+        <button class="menu-item" type="button" data-act="close"><span class="menu-ico"></span><span>Annuler</span></button>
+      </div>`;
+    document.body.appendChild(backdrop);
+    backdrop.addEventListener('click', (e) => {
+      if(e.target === backdrop){ if(Date.now() - menuOpenedAt > 450) closeNoteMenu(); return; }
+      const btn = e.target.closest('.menu-item');
+      if(!btn) return;
+      if(btn.dataset.folder !== undefined){
+        closeNoteMenu();
+        updateNote(id, { folderId: btn.dataset.folder || null }, { keepDate: true, immediate: true });
+        if(selectedNoteId === id) renderFolderSelect();
+      } else if(btn.dataset.act === 'pin'){
+        closeNoteMenu();
+        const pinned = !n.pinned;
+        updateNote(id, { pinned }, { keepDate: true, immediate: true });
+        if(selectedNoteId === id) updatePinButton({ ...n, pinned });
+      } else if(btn.dataset.act === 'export-md'){
+        closeNoteMenu();
+        exportSingleNoteMarkdown(id);
+      } else if(btn.dataset.act === 'trash'){
+        closeNoteMenu();
+        if(selectedNoteId === id) closeEditor();
+        trashNote(id);
+      } else {
+        closeNoteMenu();
+      }
+    });
+  }
+
+  /* appui long (téléphone) ou clic droit (ordinateur) sur une note */
+  let lpTimer = null, lpStart = null;
+  function cancelLongPress(){ if(lpTimer){ clearTimeout(lpTimer); lpTimer = null; } }
+  noteItemsEl.addEventListener('touchstart', (e) => {
+    const card = e.target.closest('.note-card');
+    if(!card || e.target.closest('.note-card-more') || currentFolderId === 'trash') return;
+    const t = e.touches[0];
+    lpStart = { x:t.clientX, y:t.clientY };
+    cancelLongPress();
+    lpTimer = setTimeout(() => {
+      lpTimer = null;
+      suppressClick = true;
+      setTimeout(() => { suppressClick = false; }, 900);
+      try{ if(navigator.vibrate) navigator.vibrate(12); }catch(err){}
+      openNoteMenu(card.dataset.id);
+    }, 500);
+  }, { passive:true });
+  noteItemsEl.addEventListener('touchmove', (e) => {
+    if(!lpTimer || !lpStart) return;
+    const t = e.touches[0];
+    if(Math.abs(t.clientX - lpStart.x) > 8 || Math.abs(t.clientY - lpStart.y) > 8) cancelLongPress();
+  }, { passive:true });
+  noteItemsEl.addEventListener('touchend', cancelLongPress);
+  noteItemsEl.addEventListener('touchcancel', cancelLongPress);
+  noteItemsEl.addEventListener('contextmenu', (e) => {
+    const card = e.target.closest('.note-card');
+    if(!card || currentFolderId === 'trash') return;
+    e.preventDefault();
+    openNoteMenu(card.dataset.id);
+  });
+
+  /* ---------------- balayage vers la droite = retour ---------------- */
+  const narrowMq = window.matchMedia('(max-width: 899px)');
+  let sw = null;
+  document.addEventListener('touchstart', (e) => {
+    sw = null;
+    if(!narrowMq.matches || e.touches.length !== 1) return;
+    const screen = document.body.getAttribute('data-screen');
+    if(screen === 'folders') return;
+    if(document.querySelector('.modal-backdrop')) return;
+    if(e.target.closest('select, input, textarea, .toolbar')) return;
+    const t = e.touches[0];
+    sw = { x:t.clientX, y:t.clientY, screen, locked:false, dx:0,
+           pane: screen === 'editor' ? paneEditor : paneList,
+           under: screen === 'editor' ? paneList : null };
+  }, { passive:true });
+  document.addEventListener('touchmove', (e) => {
+    if(!sw) return;
+    const t = e.touches[0];
+    const dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+    if(!sw.locked){
+      if(Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
+      const sel = window.getSelection && window.getSelection();
+      if(dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.5 && !(sel && !sel.isCollapsed)){
+        sw.locked = true;
+        sw.pane.style.transition = 'none';
+        if(sw.under){ sw.under.style.transition = 'none'; sw.under.style.transform = 'translateX(0)'; }
+      } else { sw = null; return; }
+    }
+    e.preventDefault();
+    sw.dx = Math.max(0, dx);
+    sw.pane.style.transform = 'translateX(' + sw.dx + 'px)';
+  }, { passive:false });
+  function endSwipe(){
+    if(!sw || !sw.locked){ sw = null; return; }
+    const { pane, under, screen, dx } = sw;
+    sw = null;
+    const commit = dx > window.innerWidth * 0.3;
+    pane.style.transition = 'transform .18s ease';
+    pane.style.transform = commit ? 'translateX(100%)' : 'translateX(0)';
+    setTimeout(() => {
+      if(commit){
+        if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        if(screen === 'editor'){ closeEditor(); document.body.setAttribute('data-screen','notes'); }
+        else document.body.setAttribute('data-screen','folders');
+      }
+      pane.style.transition = ''; pane.style.transform = '';
+      if(under){ under.style.transition = ''; under.style.transform = ''; }
+    }, 190);
+  }
+  document.addEventListener('touchend', endSwipe);
+  document.addEventListener('touchcancel', endSwipe);
+
+  /* ---------------- listes déroulantes personnalisées ---------------- */
+  let ddPop = null, ddBtn = null;
+  function closeDd(){
+    if(ddPop){ ddPop.remove(); ddPop = null; }
+    if(ddBtn){ ddBtn.setAttribute('aria-expanded','false'); ddBtn = null; }
+  }
+  document.addEventListener('pointerdown', (e) => {
+    if(ddPop && !ddPop.contains(e.target) && !(ddBtn && ddBtn.contains(e.target))) closeDd();
+  }, true);
+  document.addEventListener('keydown', (e) => { if(e.key === 'Escape') closeDd(); });
+  window.addEventListener('resize', closeDd);
+  document.addEventListener('scroll', (e) => { if(ddPop && !ddPop.contains(e.target)) closeDd(); }, true);
+
+  const DD_CHEV = '<svg class="dd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+  const DD_CHECK = '<svg class="dd-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  function enhanceSelect(select, opts){
+    opts = opts || {};
+    const wrap = document.createElement('div');
+    wrap.className = 'dd';
+    select.parentNode.insertBefore(wrap, select);
+    wrap.appendChild(select);
+    select.classList.add('dd-native');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'dd-btn';
+    btn.setAttribute('aria-haspopup','listbox');
+    btn.setAttribute('aria-expanded','false');
+    if(opts.title) btn.title = opts.title;
+    btn.innerHTML = (opts.icon || '') + (opts.dots ? '<span class="dd-dot"></span>' : '') + '<span class="dd-label"></span>' + DD_CHEV;
+    wrap.appendChild(btn);
+
+    function dotFor(option, dotEl){
+      const c = option && option.dataset.color;
+      dotEl.className = 'dd-dot' + (c ? '' : ' none');
+      dotEl.style.background = c || '';
+    }
+    function sync(){
+      const o = select.options[select.selectedIndex];
+      btn.querySelector('.dd-label').textContent = o ? o.text : '';
+      if(opts.dots) dotFor(o, btn.querySelector('.dd-dot'));
+    }
+    select._ddSync = sync;
+    sync();
+
+    btn.addEventListener('click', () => {
+      if(ddBtn === btn){ closeDd(); return; }
+      closeDd();
+      const pop = document.createElement('div');
+      pop.className = 'dd-pop';
+      pop.setAttribute('role','listbox');
+      Array.from(select.options).forEach((o, i) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'dd-opt' + (i === select.selectedIndex ? ' selected' : '');
+        b.setAttribute('role','option');
+        let inner = '';
+        if(opts.dots){ inner += '<span class="dd-dot"></span>'; }
+        inner += '<span></span>' + (i === select.selectedIndex ? DD_CHECK : '');
+        b.innerHTML = inner;
+        b.lastElementChild && b.querySelector('span:not(.dd-dot)').appendChild(document.createTextNode(o.text));
+        if(opts.dots) dotFor(o, b.querySelector('.dd-dot'));
+        b.addEventListener('click', () => {
+          select.value = o.value;
+          select.dispatchEvent(new Event('change', { bubbles:true }));
+          sync();
+          closeDd();
+          btn.focus();
+        });
+        pop.appendChild(b);
+      });
+      document.body.appendChild(pop);
+      const r = btn.getBoundingClientRect();
+      pop.style.minWidth = Math.max(r.width, 170) + 'px';
+      pop.style.maxHeight = Math.min(340, window.innerHeight * 0.6) + 'px';
+      const pw = pop.offsetWidth, ph = pop.offsetHeight;
+      let left = r.left;
+      if(left + pw > window.innerWidth - 8) left = r.right - pw;
+      left = Math.max(8, Math.min(left, window.innerWidth - pw - 8));
+      let top = r.bottom + 6;
+      if(top + ph > window.innerHeight - 8 && r.top - 6 - ph > 8){ top = r.top - 6 - ph; pop.style.transformOrigin = 'bottom left'; }
+      pop.style.left = left + 'px';
+      pop.style.top = top + 'px';
+      ddPop = pop; ddBtn = btn;
+      btn.setAttribute('aria-expanded','true');
+      const sel = pop.querySelector('.selected') || pop.firstElementChild;
+      if(sel) sel.focus({ preventScroll:true });
+      pop.addEventListener('keydown', (e) => {
+        const items = Array.from(pop.querySelectorAll('.dd-opt'));
+        const idx = items.indexOf(document.activeElement);
+        if(e.key === 'ArrowDown'){ e.preventDefault(); items[Math.min(items.length - 1, idx + 1)].focus(); }
+        else if(e.key === 'ArrowUp'){ e.preventDefault(); items[Math.max(0, idx - 1)].focus(); }
+      });
+    });
+    return wrap;
+  }
+
+  enhanceSelect(folderSelect, { dots:true, title:'Dossier de la note' });
+  enhanceSelect(sortSelect, {
+    title:'Trier',
+    icon:'<svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"/><path d="M3.5 16.5L7 20l3.5-3.5"/><path d="M17 20V4"/><path d="M13.5 7.5L17 4l3.5 3.5"/></svg>'
+  });
+
+  /* ---------------- clavier mobile : l'appli suit la zone réellement visible ---------------- */
+  const vv = window.visualViewport;
+  const appEl = document.getElementById('app');
+  const pageWrapEl = document.querySelector('.page-wrap');
+  const toolbarEl = document.querySelector('.toolbar');
+  let keyboardOpen = false;
+
+  function ensureCaretVisible(){
+    if(!keyboardOpen || document.activeElement !== editor) return;
+    const sel = window.getSelection();
+    if(!sel || !sel.rangeCount) return;
+    const range = sel.getRangeAt(0).cloneRange();
+    let rect = range.getBoundingClientRect();
+    if(!rect || (rect.height === 0 && rect.top === 0)){
+      const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+      if(!node) return;
+      rect = node.getBoundingClientRect();
+    }
+    const wrap = pageWrapEl.getBoundingClientRect();
+    const topLimit = wrap.top + toolbarEl.offsetHeight + 10;
+    const bottomLimit = wrap.bottom - 14;
+    if(rect.bottom > bottomLimit) pageWrapEl.scrollTop += rect.bottom - bottomLimit + 24;
+    else if(rect.top < topLimit) pageWrapEl.scrollTop -= topLimit - rect.top + 24;
+  }
+
+  function fitViewport(){
+    if(!vv || !narrowMq.matches){ appEl.style.height = ''; appEl.style.transform = ''; keyboardOpen = false; return; }
+    keyboardOpen = (window.innerHeight - vv.height) > 80;
+    if(keyboardOpen){
+      const cs = getComputedStyle(document.documentElement);
+      const safeTop = parseFloat(cs.paddingTop) || 0;
+      appEl.style.height = Math.max(200, vv.height - safeTop) + 'px';
+      appEl.style.transform = 'translateY(' + vv.offsetTop + 'px)';
+      if(window.scrollY) window.scrollTo(0, 0);
+      requestAnimationFrame(ensureCaretVisible);
+    } else {
+      appEl.style.height = '';
+      appEl.style.transform = '';
+    }
+  }
+  if(vv){
+    vv.addEventListener('resize', fitViewport);
+    vv.addEventListener('scroll', fitViewport);
+  }
+  window.addEventListener('orientationchange', () => setTimeout(fitViewport, 250));
+  editor.addEventListener('input', () => { if(keyboardOpen) requestAnimationFrame(ensureCaretVisible); });
+
+  const coarseMq2 = window.matchMedia('(pointer: coarse)');
+  function caretRect(){
+    const sel = window.getSelection();
+    if(!sel || !sel.rangeCount || !sel.isCollapsed) return null;
+    let rect = sel.getRangeAt(0).getBoundingClientRect();
+    if(!rect || (rect.height === 0 && rect.top === 0 && rect.bottom === 0)){
+      const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+      if(!node || !editor.contains(node)) return null;
+      rect = node.getBoundingClientRect();
+    }
+    return rect;
+  }
+  let fingerDown = false, fingerMoved = false, fx = 0, fy = 0;
+  function keepCaretHigh(allowUp){
+    if(!narrowMq.matches || !coarseMq2.matches || keyboardOpen) return;
+    if(document.activeElement !== editor) return;
+    if(fingerDown && fingerMoved) return;
+    const rect = caretRect();
+    if(!rect) return;
+    const h = window.innerHeight;
+    const wrap = pageWrapEl.getBoundingClientRect();
+    const maxBottom = h * 0.42;
+    const target = h * 0.30;
+    const minTop = wrap.top + toolbarEl.offsetHeight + 12;
+    if(rect.bottom > maxBottom){
+      pageWrapEl.scrollTop += rect.bottom - target;
+    } else if(allowUp === true && rect.top < minTop){
+      pageWrapEl.scrollTop -= (minTop - rect.top) + 20;
+    }
+  }
+  pageWrapEl.addEventListener('touchstart', (e) => {
+    fingerDown = true; fingerMoved = false;
+    fx = e.touches[0].clientX; fy = e.touches[0].clientY;
+  }, { passive:true });
+  pageWrapEl.addEventListener('touchmove', (e) => {
+    if(Math.abs(e.touches[0].clientX - fx) > 8 || Math.abs(e.touches[0].clientY - fy) > 8) fingerMoved = true;
+  }, { passive:true });
+  const endFinger = () => { setTimeout(() => { fingerDown = false; }, 0); };
+  pageWrapEl.addEventListener('touchend', endFinger, { passive:true });
+  pageWrapEl.addEventListener('touchcancel', endFinger, { passive:true });
+
+  document.addEventListener('selectionchange', () => { if(document.activeElement === editor) keepCaretHigh(false); });
+  editor.addEventListener('focus', () => { keepCaretHigh(false); requestAnimationFrame(() => keepCaretHigh(false)); });
+  editor.addEventListener('input', () => requestAnimationFrame(() => keepCaretHigh(true)));
+  editor.addEventListener('touchend', () => {
+    if(fingerMoved) return;
+    setTimeout(() => keepCaretHigh(false), 0);
+    setTimeout(() => { if(!fingerDown) keepCaretHigh(false); }, 120);
+  }, { passive:true });
+
+  /* ---------------- cycle de vie synchro & PWA ---------------- */
+  document.addEventListener('visibilitychange', () => {
+    if(document.visibilityState === 'hidden'){
+      flushPendingSave();
+    } else if(document.visibilityState === 'visible' && isSyncConfigured()){
+      syncNow({ silent: true });
+    }
+  });
+  window.addEventListener('beforeunload', () => { flushPendingSave({ skipSync: true }); });
+  window.addEventListener('online', () => {
+    updateSyncIndicators();
+    if(isSyncConfigured()) syncNow({ silent: true });
+  });
+  window.addEventListener('offline', () => {
+    if(isSyncConfigured()){ syncState = 'offline'; updateSyncIndicators(); }
+  });
+  setInterval(() => {
+    if(document.visibilityState === 'visible' && isSyncConfigured() && navigator.onLine && !saveTimer){
+      syncNow({ silent: true });
+    }
+  }, 60000);
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    renderFolders();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    renderFolders();
+  });
+
+  if('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')){
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  /* ---------------- boot ---------------- */
+  initStorage();
+})();
+</script>
+</body>
+</html>
