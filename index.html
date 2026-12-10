@@ -2839,8 +2839,7 @@
   /* ---------------- partage Android (Web Share Target) ---------------- */
   function linkifyTextToHtml(rawText){
     const urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
-    return rawText.split(/?
-/).map((line) => {
+    return rawText.split(/\r?\n/).map((line) => {
       if(!line.trim()) return '<div><br></div>';
       let out = '';
       let last = 0;
@@ -2870,8 +2869,7 @@
     // Détermine un titre pertinent
     let title = rawTitle;
     if(!title && rawText){
-      const firstLine = rawText.split(/?
-/).map(s => s.trim()).find(Boolean) || '';
+      const firstLine = rawText.split(/\r?\n/).map(s => s.trim()).find(Boolean) || '';
       if(firstLine && !/^https?:\/\//i.test(firstLine)){
         title = firstLine.slice(0, 80);
       }
