@@ -1,4 +1,4 @@
-const CACHE_NAME = 'notes-pwa-v3';
+const CACHE_NAME = 'notes-pwa-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -61,13 +61,13 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.ok) {
+          if (res && res.ok && !url.search) {
             const clone = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
           }
           return res;
         })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match('./index.html')))
     );
   }
 });

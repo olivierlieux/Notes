@@ -477,6 +477,274 @@
   .menu-list::-webkit-scrollbar-thumb:hover, .dd-pop::-webkit-scrollbar-thumb:hover, .manage-list::-webkit-scrollbar-thumb:hover{
     background:rgba(232,135,30,.7); background-clip:content-box;
   }
+
+  /* ---------- Verrouillage horizontal & améliorations ergonomiques (v4) ---------- */
+  :root{
+    padding-top:0;
+    padding-bottom:0;
+  }
+  html, body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    overscroll-behavior:none;
+    touch-action:pan-y;
+    -webkit-text-size-adjust:100%;
+  }
+  #app{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    overscroll-behavior:none;
+    padding-top:env(safe-area-inset-top, 0px);
+    padding-bottom:env(safe-area-inset-bottom, 0px);
+  }
+  .pane-folders, .pane-list, .pane-editor{
+    overflow-x:hidden;
+    overscroll-behavior-x:none;
+    max-width:100%;
+  }
+  .pane-folders, .note-items, .page-wrap, .manage-list, .menu-list{
+    overflow-x:hidden;
+    overscroll-behavior-x:none;
+    overscroll-behavior-y:contain;
+    touch-action:pan-y;
+    -webkit-overflow-scrolling:touch;
+  }
+  .folders-header, .folder-item, .list-header, .editor-header, .toolbar, .check-bar, .storage-note{
+    -webkit-user-select:none;
+    user-select:none;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .folder-item, .note-card-top, .note-card-meta, .list-title-row, .editor-header{
+    min-width:0;
+  }
+  .list-title{
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .note-card-folder-badge{
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    min-width:0;
+  }
+  .updated-label{
+    white-space:nowrap;
+    flex-shrink:0;
+  }
+  .list-header{
+    gap:14px;
+  }
+  .page{
+    max-width:680px;
+    overflow-x:hidden;
+  }
+  .editor{
+    overflow-wrap:anywhere;
+    word-break:break-word;
+    max-width:100%;
+  }
+  .editor img, .editor table, .editor pre{
+    max-width:100%;
+  }
+  .editor a{
+    color:var(--accent-2);
+    text-decoration:underline;
+    text-underline-offset:2px;
+    word-break:break-all;
+  }
+  /* Correction des cases à cocher multi-lignes */
+  .check-item{
+    align-items:flex-start;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .check-box{
+    margin-top:4px;
+    width:18px;
+    height:18px;
+    flex:0 0 18px;
+  }
+  .check-item[data-checked="true"] .check-box::after{
+    left:5px;
+    top:2px;
+  }
+  .check-text{
+    flex:1;
+    min-width:0;
+    line-height:1.55;
+    overflow-wrap:anywhere;
+    word-break:break-word;
+  }
+  /* Barre d'outils alignée proprement sans décalage négatif */
+  .toolbar{
+    margin:8px 0 14px 0;
+    padding:6px 0 10px;
+    align-items:center;
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  .toolbar::-webkit-scrollbar{ display:none; }
+  .tb-btn{ flex:0 0 auto; }
+  /* Menus déroulants bornés à la largeur d'écran */
+  .dd-pop{
+    max-width:calc(100vw - 16px);
+  }
+  .dd-opt{
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .dd-opt > span:not(.dd-dot){
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  /* Barre discrète d'ouverture de lien dans l'éditeur */
+  .link-bar{
+    display:none;
+    align-items:center;
+    gap:10px;
+    margin:-4px 0 14px;
+    padding:7px 10px;
+    border-radius:9px;
+    background:rgba(61,163,93,.12);
+    border:1px solid rgba(61,163,93,.28);
+    font-size:12.5px;
+  }
+  .link-bar.show{ display:flex; }
+  .link-bar-url{
+    flex:1;
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+    color:var(--text-onDark);
+  }
+  .link-bar-open{
+    flex:0 0 auto;
+    background:var(--accent-2);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:12px;
+    padding:5px 10px;
+    border-radius:7px;
+  }
+  /* Notification toast discrète */
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:calc(20px + env(safe-area-inset-bottom, 0px));
+    transform:translateX(-50%) translateY(12px);
+    background:var(--ink-softer);
+    color:var(--text-onDark);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:999px;
+    padding:9px 16px;
+    font-size:13px;
+    box-shadow:0 12px 32px rgba(0,0,0,.45);
+    z-index:120;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:calc(100vw - 32px);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+
+  @media (max-width: 899px){
+    .pane-folders, .pane-list, .pane-editor{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      flex:none;
+      border-right:none;
+      will-change:transform;
+    }
+    .pane-list, .pane-editor{
+      pointer-events:none;
+      visibility:hidden;
+      transition:transform .2s cubic-bezier(.22,.61,.36,1), visibility 0s linear .2s;
+    }
+    body[data-screen="notes"] .pane-list{
+      transform:translateX(0);
+      pointer-events:auto;
+      visibility:visible;
+      transition:transform .2s cubic-bezier(.22,.61,.36,1), visibility 0s;
+    }
+    body[data-screen="notes"] .pane-editor{
+      transform:translateX(100%);
+      pointer-events:none;
+      visibility:hidden;
+    }
+    body[data-screen="editor"] .pane-list{
+      transform:translateX(0);
+      pointer-events:none;
+      visibility:hidden;
+    }
+    body[data-screen="editor"] .pane-editor{
+      transform:translateX(0);
+      pointer-events:auto;
+      visibility:visible;
+      transition:transform .2s cubic-bezier(.22,.61,.36,1), visibility 0s;
+    }
+    .back-btn{
+      width:38px;
+      height:38px;
+      margin-left:-8px;
+      border-radius:8px;
+    }
+    .back-btn:active{ background:rgba(255,255,255,.08); }
+    .editor-header{
+      padding:12px 14px;
+      min-height:56px;
+      gap:8px;
+    }
+    .editor-header .dd-btn{
+      max-width:48vw;
+    }
+    .page{
+      padding:18px 18px 40vh 18px;
+      max-width:100%;
+      min-height:100%;
+    }
+    .title-input{
+      font-size:24px;
+    }
+    .toolbar{
+      justify-content:space-between;
+      gap:2px;
+      padding:6px 0 10px;
+    }
+    .tb-btn{
+      width:38px;
+      height:38px;
+    }
+    .note-card-more{
+      width:36px;
+      height:36px;
+      margin:-6px -8px -6px 0;
+    }
+    .icon-btn{
+      min-width:34px;
+      min-height:34px;
+    }
+    .search-input, .new-folder-input, .sync-input, .manage-name-input{
+      font-size:16px;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -529,6 +797,7 @@
             <button class="tb-btn" id="deleteBtn" title="Supprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path d="M6.5 7l.8 12.5a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
           </div>
           <div class="check-bar" id="checkBar"><span id="checkProgress"></span><button class="chip-btn" id="hideCheckedBtn" type="button">Masquer les cochées</button></div>
+          <div class="link-bar" id="linkBar"><span class="link-bar-url" id="linkBarUrl"></span><a class="link-bar-open" id="linkBarOpen" target="_blank" rel="noopener noreferrer">Ouvrir</a></div>
           <div class="editor" id="editor" contenteditable="true" data-placeholder="Écris ici…"></div>
         </div>
       </div>
@@ -581,8 +850,27 @@
   const checkBar = el('checkBar');
   const checkProgress = el('checkProgress');
   const hideCheckedBtn = el('hideCheckedBtn');
+  const paneFolders = document.querySelector('.pane-folders');
   const paneEditor = el('paneEditor');
   const paneList = document.querySelector('.pane-list');
+  const linkBar = el('linkBar');
+  const linkBarUrl = el('linkBarUrl');
+  const linkBarOpen = el('linkBarOpen');
+
+  let toastTimer = null;
+  function showToast(msg){
+    let t = document.getElementById('appToast');
+    if(!t){
+      t = document.createElement('div');
+      t.id = 'appToast';
+      t.className = 'toast';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.classList.remove('show'); }, 2800);
+  }
 
   /* tri (mémorisé sur cet appareil) */
   let sortMode = 'updated';
@@ -1567,7 +1855,9 @@
     loadLocal();
     renderAll();
     updateSyncIndicators();
-    if(isSyncConfigured()){
+    initHistoryState();
+    const fromShare = handleIncomingShare();
+    if(isSyncConfigured() && !fromShare){
       syncNow({ silent: true });
     }
   }
@@ -1692,6 +1982,7 @@
 
   /* ---------------- rendering ---------------- */
   function renderFolders(){
+    const savedScroll = paneFolders ? paneFolders.scrollTop : 0;
     folderListEl.innerHTML = '';
     const allCount = notes.filter(n => !n.trashed).length;
     const noneCount = notes.filter(n => !n.folderId && !n.trashed).length;
@@ -1714,6 +2005,7 @@
       folderListEl.appendChild(makeFolderRow({ id:f.id, name:f.name, color:f.color, count }, true));
     });
     updateSyncIndicators();
+    if(paneFolders) paneFolders.scrollTop = savedScroll;
   }
 
   const FIXED_ICONS = {
@@ -1835,6 +2127,7 @@
   }
 
   function renderNoteList(){
+    const savedScroll = noteItemsEl.scrollTop;
     listTitleEl.textContent = searchInput.value.trim() ? 'Résultats' : currentFolderName();
     const list = visibleNotes();
     const inTrash = currentFolderId === 'trash';
@@ -1883,6 +2176,7 @@
       });
       noteItemsEl.appendChild(card);
     });
+    noteItemsEl.scrollTop = savedScroll;
   }
 
   function renderAll(){ renderFolders(); renderNoteList(); renderFolderSelect(); }
@@ -1915,7 +2209,8 @@
     el('deleteBtn').title = n.trashed ? 'Supprimer définitivement' : 'Supprimer';
     renderFolderSelect();
     renderNoteList();
-    document.body.setAttribute('data-screen','editor');
+    setScreen('editor');
+    updateLinkBar();
   }
 
   const RESTORE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.6 6.3"/><path d="M3 5v6h6"/></svg>';
@@ -2122,14 +2417,62 @@
     }
   });
 
-  /* ---------------- navigation ---------------- */
+  /* ---------------- navigation & bouton Retour Android ---------------- */
+  const narrowMq = window.matchMedia('(max-width: 899px)');
+  let handlingPopState = false;
+
+  function setScreen(screen, opts){
+    opts = opts || {};
+    const prev = document.body.getAttribute('data-screen') || 'folders';
+    document.body.setAttribute('data-screen', screen);
+    if(narrowMq.matches && !handlingPopState && !opts.replace && prev !== screen){
+      try{ history.pushState({ screen }, '', location.pathname + location.search); }catch(e){}
+    }
+  }
+
+  function initHistoryState(){
+    try{
+      history.replaceState({ screen: document.body.getAttribute('data-screen') || 'folders' }, '', location.pathname + location.search);
+    }catch(e){}
+  }
+
+  window.addEventListener('popstate', () => {
+    // Ferme d'abord une éventuelle fenêtre modale ou liste déroulante ouverte
+    if(ddPop){
+      closeDd();
+      try{ history.pushState({ screen: document.body.getAttribute('data-screen') || 'folders' }, '', location.pathname + location.search); }catch(e){}
+      return;
+    }
+    const openModal = document.querySelector('.modal-backdrop');
+    if(openModal){
+      openModal.remove();
+      expandedColorFolderId = null;
+      try{ history.pushState({ screen: document.body.getAttribute('data-screen') || 'folders' }, '', location.pathname + location.search); }catch(e){}
+      return;
+    }
+    if(!narrowMq.matches) return;
+    const current = document.body.getAttribute('data-screen') || 'folders';
+    handlingPopState = true;
+    try{
+      if(current === 'editor'){
+        if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+        closeEditor();
+        document.body.setAttribute('data-screen', 'notes');
+      } else if(current === 'notes'){
+        document.body.setAttribute('data-screen', 'folders');
+      }
+    } finally {
+      handlingPopState = false;
+    }
+  });
+
   function selectFolder(id){
     flushPendingSave();
     currentFolderId = id;
     searchInput.value = '';
     renderFolders();
     renderNoteList();
-    document.body.setAttribute('data-screen','notes');
+    setScreen('notes');
   }
 
   el('newNoteBtn').addEventListener('click', createNote);
@@ -2164,10 +2507,14 @@
 
   searchInput.addEventListener('input', () => { renderNoteList(); });
 
-  el('backToFolders').addEventListener('click', () => document.body.setAttribute('data-screen','folders'));
+  el('backToFolders').addEventListener('click', () => {
+    if(narrowMq.matches && history.state && history.state.screen === 'notes'){ history.back(); }
+    else { document.body.setAttribute('data-screen','folders'); }
+  });
   el('backToList').addEventListener('click', () => {
-    closeEditor();
-    document.body.setAttribute('data-screen','notes');
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    if(narrowMq.matches && history.state && history.state.screen === 'editor'){ history.back(); }
+    else { closeEditor(); document.body.setAttribute('data-screen','notes'); }
   });
 
   /* ---------------- tri ---------------- */
@@ -2297,57 +2644,8 @@
     openNoteMenu(card.dataset.id);
   });
 
-  /* ---------------- balayage vers la droite = retour ---------------- */
-  const narrowMq = window.matchMedia('(max-width: 899px)');
-  let sw = null;
-  document.addEventListener('touchstart', (e) => {
-    sw = null;
-    if(!narrowMq.matches || e.touches.length !== 1) return;
-    const screen = document.body.getAttribute('data-screen');
-    if(screen === 'folders') return;
-    if(document.querySelector('.modal-backdrop')) return;
-    if(e.target.closest('select, input, textarea, .toolbar')) return;
-    const t = e.touches[0];
-    sw = { x:t.clientX, y:t.clientY, screen, locked:false, dx:0,
-           pane: screen === 'editor' ? paneEditor : paneList,
-           under: screen === 'editor' ? paneList : null };
-  }, { passive:true });
-  document.addEventListener('touchmove', (e) => {
-    if(!sw) return;
-    const t = e.touches[0];
-    const dx = t.clientX - sw.x, dy = t.clientY - sw.y;
-    if(!sw.locked){
-      if(Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-      const sel = window.getSelection && window.getSelection();
-      if(dx > 0 && Math.abs(dx) > Math.abs(dy) * 1.5 && !(sel && !sel.isCollapsed)){
-        sw.locked = true;
-        sw.pane.style.transition = 'none';
-        if(sw.under){ sw.under.style.transition = 'none'; sw.under.style.transform = 'translateX(0)'; }
-      } else { sw = null; return; }
-    }
-    e.preventDefault();
-    sw.dx = Math.max(0, dx);
-    sw.pane.style.transform = 'translateX(' + sw.dx + 'px)';
-  }, { passive:false });
-  function endSwipe(){
-    if(!sw || !sw.locked){ sw = null; return; }
-    const { pane, under, screen, dx } = sw;
-    sw = null;
-    const commit = dx > window.innerWidth * 0.3;
-    pane.style.transition = 'transform .18s ease';
-    pane.style.transform = commit ? 'translateX(100%)' : 'translateX(0)';
-    setTimeout(() => {
-      if(commit){
-        if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
-        if(screen === 'editor'){ closeEditor(); document.body.setAttribute('data-screen','notes'); }
-        else document.body.setAttribute('data-screen','folders');
-      }
-      pane.style.transition = ''; pane.style.transform = '';
-      if(under){ under.style.transition = ''; under.style.transform = ''; }
-    }, 190);
-  }
-  document.addEventListener('touchend', endSwipe);
-  document.addEventListener('touchcancel', endSwipe);
+  /* Colonnes verrouillées horizontalement sur mobile :
+     le geste Retour natif d'Android et les flèches d'en-tête gèrent la navigation sans dérive latérale. */
 
   /* ---------------- listes déroulantes personnalisées ---------------- */
   let ddPop = null, ddBtn = null;
@@ -2452,7 +2750,7 @@
     icon:'<svg class="dd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16"/><path d="M3.5 16.5L7 20l3.5-3.5"/><path d="M17 20V4"/><path d="M13.5 7.5L17 4l3.5 3.5"/></svg>'
   });
 
-  /* ---------------- clavier mobile : l'appli suit la zone réellement visible ---------------- */
+  /* ---------------- clavier mobile : ajustement propre sans saut brutal ---------------- */
   const vv = window.visualViewport;
   const appEl = document.getElementById('app');
   const pageWrapEl = document.querySelector('.page-wrap');
@@ -2467,29 +2765,34 @@
     let rect = range.getBoundingClientRect();
     if(!rect || (rect.height === 0 && rect.top === 0)){
       const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
-      if(!node) return;
+      if(!node || !editor.contains(node)) return;
       rect = node.getBoundingClientRect();
     }
     const wrap = pageWrapEl.getBoundingClientRect();
-    const topLimit = wrap.top + toolbarEl.offsetHeight + 10;
-    const bottomLimit = wrap.bottom - 14;
-    if(rect.bottom > bottomLimit) pageWrapEl.scrollTop += rect.bottom - bottomLimit + 24;
-    else if(rect.top < topLimit) pageWrapEl.scrollTop -= topLimit - rect.top + 24;
+    const topLimit = wrap.top + toolbarEl.offsetHeight + 12;
+    const bottomLimit = wrap.bottom - 18;
+    if(rect.bottom > bottomLimit) pageWrapEl.scrollTop += rect.bottom - bottomLimit + 20;
+    else if(rect.top < topLimit) pageWrapEl.scrollTop -= topLimit - rect.top + 20;
   }
 
   function fitViewport(){
-    if(!vv || !narrowMq.matches){ appEl.style.height = ''; appEl.style.transform = ''; keyboardOpen = false; return; }
-    keyboardOpen = (window.innerHeight - vv.height) > 80;
+    if(!vv || !narrowMq.matches){
+      appEl.style.height = '';
+      appEl.style.top = '';
+      keyboardOpen = false;
+      return;
+    }
+    const diff = window.innerHeight - vv.height;
+    keyboardOpen = diff > 100;
     if(keyboardOpen){
-      const cs = getComputedStyle(document.documentElement);
-      const safeTop = parseFloat(cs.paddingTop) || 0;
-      appEl.style.height = Math.max(200, vv.height - safeTop) + 'px';
-      appEl.style.transform = 'translateY(' + vv.offsetTop + 'px)';
-      if(window.scrollY) window.scrollTo(0, 0);
+      appEl.style.height = Math.max(220, Math.round(vv.height)) + 'px';
+      appEl.style.top = Math.max(0, Math.round(vv.offsetTop)) + 'px';
+      if(window.scrollY || window.scrollX) window.scrollTo(0, 0);
       requestAnimationFrame(ensureCaretVisible);
     } else {
       appEl.style.height = '';
-      appEl.style.transform = '';
+      appEl.style.top = '';
+      if(window.scrollY || window.scrollX) window.scrollTo(0, 0);
     }
   }
   if(vv){
@@ -2499,55 +2802,123 @@
   window.addEventListener('orientationchange', () => setTimeout(fitViewport, 250));
   editor.addEventListener('input', () => { if(keyboardOpen) requestAnimationFrame(ensureCaretVisible); });
 
-  const coarseMq2 = window.matchMedia('(pointer: coarse)');
-  function caretRect(){
+  /* ---------------- barre d'ouverture de lien dans l'éditeur ---------------- */
+  function findActiveLink(){
     const sel = window.getSelection();
-    if(!sel || !sel.rangeCount || !sel.isCollapsed) return null;
-    let rect = sel.getRangeAt(0).getBoundingClientRect();
-    if(!rect || (rect.height === 0 && rect.top === 0 && rect.bottom === 0)){
-      const node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
-      if(!node || !editor.contains(node)) return null;
-      rect = node.getBoundingClientRect();
-    }
-    return rect;
+    if(!sel || !sel.rangeCount) return null;
+    const node = sel.anchorNode;
+    const elNode = node && (node.nodeType === 1 ? node : node.parentElement);
+    if(!elNode || !editor.contains(elNode)) return null;
+    return elNode.closest('a[href]');
   }
-  let fingerDown = false, fingerMoved = false, fx = 0, fy = 0;
-  function keepCaretHigh(allowUp){
-    if(!narrowMq.matches || !coarseMq2.matches || keyboardOpen) return;
-    if(document.activeElement !== editor) return;
-    if(fingerDown && fingerMoved) return;
-    const rect = caretRect();
-    if(!rect) return;
-    const h = window.innerHeight;
-    const wrap = pageWrapEl.getBoundingClientRect();
-    const maxBottom = h * 0.42;
-    const target = h * 0.30;
-    const minTop = wrap.top + toolbarEl.offsetHeight + 12;
-    if(rect.bottom > maxBottom){
-      pageWrapEl.scrollTop += rect.bottom - target;
-    } else if(allowUp === true && rect.top < minTop){
-      pageWrapEl.scrollTop -= (minTop - rect.top) + 20;
-    }
-  }
-  pageWrapEl.addEventListener('touchstart', (e) => {
-    fingerDown = true; fingerMoved = false;
-    fx = e.touches[0].clientX; fy = e.touches[0].clientY;
-  }, { passive:true });
-  pageWrapEl.addEventListener('touchmove', (e) => {
-    if(Math.abs(e.touches[0].clientX - fx) > 8 || Math.abs(e.touches[0].clientY - fy) > 8) fingerMoved = true;
-  }, { passive:true });
-  const endFinger = () => { setTimeout(() => { fingerDown = false; }, 0); };
-  pageWrapEl.addEventListener('touchend', endFinger, { passive:true });
-  pageWrapEl.addEventListener('touchcancel', endFinger, { passive:true });
 
-  document.addEventListener('selectionchange', () => { if(document.activeElement === editor) keepCaretHigh(false); });
-  editor.addEventListener('focus', () => { keepCaretHigh(false); requestAnimationFrame(() => keepCaretHigh(false)); });
-  editor.addEventListener('input', () => requestAnimationFrame(() => keepCaretHigh(true)));
-  editor.addEventListener('touchend', () => {
-    if(fingerMoved) return;
-    setTimeout(() => keepCaretHigh(false), 0);
-    setTimeout(() => { if(!fingerDown) keepCaretHigh(false); }, 120);
-  }, { passive:true });
+  function updateLinkBar(){
+    const a = findActiveLink();
+    if(a && a.href && /^https?:\/\//i.test(a.href)){
+      linkBarUrl.textContent = a.href;
+      linkBarOpen.href = a.href;
+      linkBar.classList.add('show');
+    } else {
+      linkBar.classList.remove('show');
+    }
+  }
+
+  document.addEventListener('selectionchange', () => {
+    if(document.activeElement === editor) updateLinkBar();
+  });
+  editor.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if(a && (e.ctrlKey || e.metaKey) && /^https?:\/\//i.test(a.href)){
+      e.preventDefault();
+      window.open(a.href, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    setTimeout(updateLinkBar, 0);
+  });
+
+  /* ---------------- partage Android (Web Share Target) ---------------- */
+  function linkifyTextToHtml(rawText){
+    const urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
+    return rawText.split(/?
+/).map((line) => {
+      if(!line.trim()) return '<div><br></div>';
+      let out = '';
+      let last = 0;
+      line.replace(urlRegex, (match, _g1, offset) => {
+        out += escapeHtml(line.slice(last, offset));
+        const cleanUrl = match.replace(/[.,);!?]+$/, '');
+        const trail = match.slice(cleanUrl.length);
+        out += `<a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cleanUrl)}</a>` + escapeHtml(trail);
+        last = offset + match.length;
+        return match;
+      });
+      out += escapeHtml(line.slice(last));
+      return `<div>${out}</div>`;
+    }).join('');
+  }
+
+  function handleIncomingShare(){
+    const params = new URLSearchParams(window.location.search);
+    const rawTitle = (params.get('share_title') || params.get('title') || '').trim();
+    const rawText = (params.get('share_text') || params.get('text') || '').trim();
+    const rawUrl = (params.get('share_url') || params.get('url') || '').trim();
+    if(!rawTitle && !rawText && !rawUrl) return false;
+
+    // Nettoie l'URL tout de suite pour éviter les doublons en cas de rechargement
+    try{ history.replaceState({ screen: 'folders' }, '', location.pathname); }catch(e){}
+
+    // Détermine un titre pertinent
+    let title = rawTitle;
+    if(!title && rawText){
+      const firstLine = rawText.split(/?
+/).map(s => s.trim()).find(Boolean) || '';
+      if(firstLine && !/^https?:\/\//i.test(firstLine)){
+        title = firstLine.slice(0, 80);
+      }
+    }
+    if(!title && rawUrl){
+      try{ title = new URL(rawUrl).hostname.replace(/^www\./, ''); }
+      catch(e){ title = 'Lien partagé'; }
+    }
+    if(!title) title = 'Note partagée';
+
+    // Assemble le contenu HTML en évitant de dupliquer l'URL si déjà dans le texte
+    let htmlParts = [];
+    if(rawText){
+      htmlParts.push(linkifyTextToHtml(rawText));
+    }
+    if(rawUrl && (!rawText || !rawText.includes(rawUrl))){
+      if(htmlParts.length) htmlParts.push('<div><br></div>');
+      if(/^https?:\/\//i.test(rawUrl)){
+        htmlParts.push(`<div><a href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rawUrl)}</a></div>`);
+      } else {
+        htmlParts.push(`<div>${escapeHtml(rawUrl)}</div>`);
+      }
+    }
+
+    const now = Date.now();
+    const id = uid();
+    notes.unshift({
+      id,
+      title,
+      content: htmlParts.join(''),
+      folderId: null,
+      pinned: false,
+      trashed: false,
+      createdAt: now,
+      updatedAt: now,
+      syncAt: now
+    });
+    delete deletedIds.notes[id];
+    localRevision++;
+    saveLocal();
+    currentFolderId = 'all';
+    renderAll();
+    openEditor(id);
+    scheduleSync(500);
+    showToast('Note créée depuis le partage');
+    return true;
+  }
 
   /* ---------------- cycle de vie synchro & PWA ---------------- */
   document.addEventListener('visibilitychange', () => {
