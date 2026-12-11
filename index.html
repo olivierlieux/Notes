@@ -1003,7 +1003,7 @@
   }
 
 
-  /* ---------- Barre fixe au-dessus du défilement + icônes uniformes (v9) ---------- */
+  /* ---------- Barre fixe au-dessus du défilement + icônes uniformes centrées (v10) ---------- */
   .editor-top{
     flex:0 0 auto;
     display:flex;
@@ -1020,18 +1020,23 @@
     position:static;
     margin:8px 0 0 0;
     padding:6px 0 10px;
-    gap:4px;
+    justify-content:center;
+    gap:6px;
     border-bottom:1px solid rgba(255,255,255,.08);
   }
   .tb-btn{
-    width:38px;
-    height:38px;
+    width:40px;
+    height:40px;
     padding:0;
   }
   .tb-btn svg{
-    width:20px;
-    height:20px;
+    width:22px;
+    height:22px;
     display:block;
+  }
+  .tb-sep{
+    height:20px;
+    margin:0 6px;
   }
   .page-wrap{
     flex:1;
@@ -1058,29 +1063,31 @@
     }
     .editor-top-inner{
       max-width:100%;
-      padding:14px 14px 0;
+      padding:14px 10px 0;
     }
     .toolbar{
-      justify-content:space-between;
-      gap:0;
+      justify-content:center;
+      gap:4px;
       padding:6px 0 10px;
       overflow-x:hidden;
     }
+    .toolbar.is-trashed{
+      justify-content:center;
+      gap:12px;
+    }
     .tb-btn{
-      flex:1 1 0;
-      min-width:28px;
-      max-width:38px;
-      width:auto;
-      height:36px;
+      flex:0 0 auto;
+      width:42px;
+      height:42px;
     }
     .tb-btn svg{
-      width:19px;
-      height:19px;
+      width:24px;
+      height:24px;
     }
     .tb-sep{
       flex:0 0 1px;
-      height:18px;
-      margin:0 3px;
+      height:20px;
+      margin:0 4px;
     }
     .page-wrap{
       padding:0;
@@ -1089,6 +1096,26 @@
       padding:14px 16px 35vh 16px;
       max-width:100%;
       min-height:100%;
+    }
+  }
+  @media (max-width: 520px){
+    .toolbar:not(.is-trashed){
+      justify-content:space-between;
+      gap:0;
+    }
+    .toolbar:not(.is-trashed) .tb-btn{
+      flex:1 1 0;
+      min-width:30px;
+      max-width:44px;
+      width:auto;
+      height:42px;
+    }
+    .toolbar:not(.is-trashed) .tb-btn svg{
+      width:25px;
+      height:25px;
+    }
+    .toolbar:not(.is-trashed) .tb-sep{
+      margin:0 2px;
     }
   }
 
