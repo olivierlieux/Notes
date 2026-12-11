@@ -446,26 +446,25 @@
     .modal-backdrop.sheet{ align-items:flex-end; padding:0; }
     .modal-backdrop.sheet .modal-box{ max-width:none; border-radius:16px 16px 0 0; padding-bottom:env(safe-area-inset-bottom,0px); }
   }
-  /* téléphone : de la place sous le texte pour pouvoir remonter la ligne en cours au-dessus du clavier */
-  @media (pointer: coarse) and (max-width: 899px){
-    .page{ padding-bottom:55vh; }
-  }
-  /* barres de défilement discrètes */
+  /* barres de défilement discrètes : style personnalisé uniquement sur PC (souris),
+     sur smartphone on laisse Android/iOS gérer la barre native auto-masquante */
   .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list{ color-scheme:dark; }
-  @supports not selector(::-webkit-scrollbar){
-    .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.22) transparent; }
-  }
-  .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
-  .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar{ width:10px; height:10px; }
-  .page-wrap::-webkit-scrollbar-track, .note-items::-webkit-scrollbar-track, .pane-folders::-webkit-scrollbar-track,
-  .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track{ background:transparent; }
-  .page-wrap::-webkit-scrollbar-thumb, .note-items::-webkit-scrollbar-thumb, .pane-folders::-webkit-scrollbar-thumb,
-  .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb{
-    background:rgba(255,255,255,.18); border-radius:999px; border:3px solid transparent; background-clip:content-box;
-  }
-  .page-wrap::-webkit-scrollbar-thumb:hover, .note-items::-webkit-scrollbar-thumb:hover, .pane-folders::-webkit-scrollbar-thumb:hover,
-  .menu-list::-webkit-scrollbar-thumb:hover, .dd-pop::-webkit-scrollbar-thumb:hover, .manage-list::-webkit-scrollbar-thumb:hover{
-    background:rgba(232,135,30,.7); background-clip:content-box;
+  @media (pointer: fine){
+    @supports not selector(::-webkit-scrollbar){
+      .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.22) transparent; }
+    }
+    .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
+    .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar{ width:10px; height:10px; }
+    .page-wrap::-webkit-scrollbar-track, .note-items::-webkit-scrollbar-track, .pane-folders::-webkit-scrollbar-track,
+    .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track{ background:transparent; }
+    .page-wrap::-webkit-scrollbar-thumb, .note-items::-webkit-scrollbar-thumb, .pane-folders::-webkit-scrollbar-thumb,
+    .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb{
+      background:rgba(255,255,255,.18); border-radius:999px; border:3px solid transparent; background-clip:content-box;
+    }
+    .page-wrap::-webkit-scrollbar-thumb:hover, .note-items::-webkit-scrollbar-thumb:hover, .pane-folders::-webkit-scrollbar-thumb:hover,
+    .menu-list::-webkit-scrollbar-thumb:hover, .dd-pop::-webkit-scrollbar-thumb:hover, .manage-list::-webkit-scrollbar-thumb:hover{
+      background:rgba(232,135,30,.7); background-clip:content-box;
+    }
   }
 
   /* ---------- Verrouillage horizontal & améliorations ergonomiques (v4) ---------- */
@@ -1045,13 +1044,17 @@
     display:flex;
     justify-content:center;
     align-items:flex-start;
-    padding:14px 24px 60px;
+    padding:0 24px;
+    cursor:text;
   }
   .page{
     width:100%;
     max-width:680px;
-    padding:0 40px 60px;
-    min-height:100%;
+    padding:14px 40px 32px;
+    min-height:0;
+  }
+  .editor{
+    min-height:0;
   }
   .editor s, .editor strike, .editor del{
     text-decoration:line-through;
@@ -1093,9 +1096,9 @@
       padding:0;
     }
     .page{
-      padding:14px 16px 35vh 16px;
+      padding:14px 16px 28px 16px;
       max-width:100%;
-      min-height:100%;
+      min-height:0;
     }
   }
   @media (max-width: 520px){
@@ -3611,6 +3614,12 @@
         resetWindowScroll();
         if(pageWrapEl.scrollTop !== saved) pageWrapEl.scrollTop = saved;
       });
+    });
+    pageWrapEl.addEventListener('click', (e) => {
+      if(editor.contentEditable === 'false') return;
+      if(e.target === pageWrapEl || e.target.classList.contains('page')){
+        placeCaretAtEnd(editor);
+      }
     });
   }
   document.addEventListener('pointerdown', (e) => {
