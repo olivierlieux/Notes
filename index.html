@@ -1122,6 +1122,46 @@
     }
   }
 
+
+  /* ---------- Suppression du halo bleu tactile sur smartphone (v12) ---------- */
+  *{
+    -webkit-tap-highlight-color:transparent;
+  }
+  button:focus:not(:focus-visible),
+  a:focus:not(:focus-visible),
+  .note-card:focus:not(:focus-visible){
+    outline:none;
+  }
+  .note-card-more:active{
+    background:rgba(255,255,255,.12);
+    color:var(--text-onDark);
+  }
+  @media (hover: none){
+    .note-card:hover,
+    .note-card-more:hover,
+    .folder-item:hover,
+    .menu-item:hover,
+    .tb-btn:hover{
+      background:none;
+    }
+    .note-card.active:hover{
+      background:rgba(232,135,30,.14);
+    }
+    .folder-item.active:hover{
+      background:rgba(232,135,30,.14);
+    }
+    .tb-btn.is-active:hover{
+      background:var(--accent);
+    }
+    .note-card:active:not(:has(.note-card-more:active)){
+      background:rgba(255,255,255,.05);
+    }
+    .folder-item:active,
+    .menu-item:active{
+      background:rgba(255,255,255,.07);
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -2657,7 +2697,7 @@
       `;
       card.addEventListener('click', (e) => {
         if(suppressClick){ suppressClick = false; return; }
-        if(e.target.closest('.note-card-more')){ e.stopPropagation(); openNoteMenu(n.id); return; }
+        const moreBtn = e.target.closest('.note-card-more'); if(moreBtn){ e.stopPropagation(); moreBtn.blur(); openNoteMenu(n.id); return; }
         openEditor(n.id);
       });
       noteItemsEl.appendChild(card);
