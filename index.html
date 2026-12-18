@@ -1652,6 +1652,30 @@
     :root[data-text-size="xlarge"] .modal-btn{ font-size:18px; }
   }
 
+
+  /* ---------- Espacement vertical légèrement resserré dans le menu dossiers (v15) ---------- */
+  @media (max-width: 899px){
+    .folder-list{
+      gap:2px;
+    }
+    .folder-item{
+      padding:9px 12px;
+    }
+    :root[data-text-size="normal"] .folder-item{
+      padding:9px 12px;
+    }
+    :root[data-text-size="large"] .folder-item{
+      padding:10px 12px;
+    }
+    :root[data-text-size="xlarge"] .folder-item{
+      padding:11px 12px;
+    }
+    :root[data-text-size] .folder-item.backup-row{
+      padding-bottom:13px;
+      margin-bottom:6px;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
