@@ -1162,6 +1162,496 @@
     }
   }
 
+
+  /* ---------- Réorganisation manuelle des notes (v13) ---------- */
+  .note-card{
+    display:flex;
+    align-items:stretch;
+    gap:6px;
+    position:relative;
+  }
+  .note-card-body{
+    flex:1;
+    min-width:0;
+  }
+  .note-drag-handle{
+    flex:0 0 26px;
+    width:26px;
+    margin:-4px 0 -4px -6px;
+    background:none;
+    border:none;
+    color:var(--muted);
+    cursor:grab;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    border-radius:7px;
+    touch-action:none;
+  }
+  .note-drag-handle:hover{
+    color:var(--text-onDark);
+    background:rgba(255,255,255,.06);
+  }
+  .note-drag-handle:active{
+    cursor:grabbing;
+    color:var(--accent);
+  }
+  .note-drag-handle svg{
+    width:15px;
+    height:18px;
+    display:block;
+  }
+  .note-items.is-reordering{
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .note-card.is-dragging{
+    z-index:25;
+    background:var(--ink-softer) !important;
+    box-shadow:0 12px 28px rgba(0,0,0,.5);
+    outline:1.5px solid rgba(232,135,30,.65);
+    pointer-events:none;
+    opacity:.96;
+  }
+  .note-card.drop-before::before,
+  .note-card.drop-after::after{
+    content:'';
+    position:absolute;
+    left:8px;
+    right:8px;
+    height:2.5px;
+    border-radius:999px;
+    background:var(--accent);
+    pointer-events:none;
+    z-index:20;
+  }
+  .note-card.drop-before::before{ top:-2px; }
+  .note-card.drop-after::after{ bottom:-2px; }
+
+  /* ---------- Textes & menus agrandis pour le confort de lecture sur smartphone (v13) ---------- */
+  @media (max-width: 899px){
+    .brand{
+      font-size:25px;
+    }
+    .folder-item{
+      padding:14px 12px;
+      font-size:18px;
+      gap:13px;
+    }
+    .folder-icon{
+      width:22px;
+      height:22px;
+      flex:0 0 22px;
+    }
+    .folder-icon svg{
+      width:22px;
+      height:22px;
+    }
+    .folder-dot{
+      width:12px;
+      height:12px;
+      flex:0 0 12px;
+    }
+    .folder-count{
+      font-size:15px;
+    }
+    .storage-note{
+      font-size:15px;
+      padding:11px 10px;
+    }
+
+    .list-title{
+      font-size:24px;
+    }
+    .new-note-btn{
+      height:42px;
+      padding:0 15px;
+      font-size:16px;
+    }
+    .search-row .search-input{
+      height:44px;
+      font-size:17px;
+    }
+    .dd-btn{
+      height:42px;
+      padding:0 12px;
+      font-size:16px;
+      max-width:48vw;
+    }
+    .dd-btn .dd-ico{
+      width:17px;
+      height:17px;
+      flex:0 0 17px;
+    }
+    .dd-btn .dd-chev{
+      width:16px;
+      height:16px;
+      flex:0 0 16px;
+    }
+    .dd-opt{
+      padding:12px 14px;
+      font-size:17px;
+      gap:12px;
+    }
+
+    .note-card{
+      padding:15px 14px;
+      margin-bottom:7px;
+      gap:8px;
+    }
+    .note-drag-handle{
+      flex:0 0 34px;
+      width:34px;
+      margin:-6px 0 -6px -6px;
+    }
+    .note-drag-handle svg{
+      width:18px;
+      height:22px;
+    }
+    .note-card-title{
+      font-size:19px;
+    }
+    .note-card-pin{
+      font-size:14px;
+    }
+    .note-card-snippet{
+      font-size:16px;
+      line-height:1.45;
+      margin-top:4px;
+    }
+    .note-card-meta{
+      font-size:14px;
+      margin-top:6px;
+      gap:8px;
+    }
+    .note-card-folder-badge{
+      font-size:14px;
+    }
+    .check-badge svg{
+      width:13px;
+      height:13px;
+    }
+    .empty-hint{
+      font-size:16px;
+    }
+
+    /* Éditeur : titre et texte de la note plus grands et confortables à lire */
+    .updated-label{
+      font-size:14px;
+      max-width:36vw;
+      overflow:hidden;
+      text-overflow:ellipsis;
+    }
+    .title-input{
+      font-size:28px;
+      line-height:1.25;
+    }
+    .editor{
+      font-size:18.5px;
+      line-height:1.68;
+    }
+    .editor h3{
+      font-size:22px;
+      margin:20px 0 10px;
+    }
+    .editor li{
+      padding-left:28px;
+      margin-bottom:8px;
+    }
+    .editor li::before{
+      left:6px;
+      top:15.5px;
+      width:7px;
+      height:7px;
+    }
+    .check-item{
+      gap:11px;
+      margin-bottom:11px;
+    }
+    .check-box{
+      width:21px;
+      height:21px;
+      flex:0 0 21px;
+      margin-top:5px;
+      border-radius:6px;
+    }
+    .check-item[data-checked="true"] .check-box::after{
+      left:6px;
+      top:2.5px;
+      width:5px;
+      height:9.5px;
+    }
+    .check-text{
+      line-height:1.58;
+    }
+
+    /* Fenêtres modales, gestion des dossiers, sauvegarde, synchro & menu d'une note */
+    .manage-header{
+      padding:17px 18px 15px;
+      font-size:19px;
+    }
+    .menu-head-title{
+      font-size:19.5px;
+    }
+    .menu-label{
+      font-size:13.5px;
+    }
+    .menu-item{
+      padding:15px 18px;
+      font-size:18px;
+      gap:14px;
+    }
+    .menu-ico{
+      width:22px;
+      height:22px;
+      flex:0 0 22px;
+    }
+    .menu-ico svg{
+      width:21px;
+      height:21px;
+    }
+    .modal-box p{
+      font-size:16.5px;
+    }
+    .manage-empty, .backup-desc, .sync-label, .backup-status, .sync-status-msg{
+      font-size:15px;
+    }
+    .manage-name-input, .sync-input, .new-folder-input{
+      font-size:17.5px;
+    }
+    .backup-action-title{
+      font-size:17.5px;
+    }
+    .backup-action-sub{
+      font-size:14.5px;
+    }
+    .sync-btn-primary, .sync-btn-secondary, .sync-btn-danger, .modal-btn, .sync-toggle-btn{
+      font-size:16.5px;
+    }
+    .toast, .toast-btn, .link-pill{
+      font-size:15px;
+    }
+  }
+
+
+  /* ---------- Réglage de la taille du texte : Normal / Grand / Très grand (v14) ---------- */
+  .text-size-box{ max-width:390px; padding:0; }
+  .text-size-body{ padding:14px 16px 18px; display:flex; flex-direction:column; gap:14px; }
+  .text-size-options{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:8px;
+  }
+  .ts-opt-btn{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    padding:12px 8px;
+    border-radius:11px;
+    background:rgba(255,255,255,.05);
+    border:1.5px solid rgba(255,255,255,.1);
+    color:var(--text-onDark);
+    cursor:pointer;
+    font-family:var(--sans);
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .ts-opt-btn:hover{ background:rgba(255,255,255,.09); }
+  .ts-opt-btn.active{
+    background:rgba(232,135,30,.16);
+    border-color:var(--accent);
+    color:var(--text-onDark);
+  }
+  .ts-opt-sample{ font-weight:700; line-height:1.1; }
+  .ts-opt-label{ font-size:12.5px; color:var(--muted-onDark); font-weight:500; }
+  .ts-opt-btn.active .ts-opt-label{ color:var(--accent); }
+  .ts-preview{
+    padding:14px 14px;
+    border-radius:11px;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,255,255,.08);
+  }
+  .ts-preview-title{
+    font-weight:700;
+    color:var(--text-onDark);
+    margin:0 0 6px;
+    line-height:1.25;
+    font-size:var(--ts-preview-title, 19px);
+  }
+  .ts-preview-text{
+    color:var(--muted-onDark);
+    margin:0;
+    line-height:1.6;
+    font-size:var(--ts-preview-body, 16px);
+  }
+  .folder-value-badge{
+    font-size:12px;
+    color:var(--muted);
+    flex:0 0 auto;
+    white-space:nowrap;
+  }
+
+  /* Échelles sur PC (écrans >= 900px) */
+  :root[data-text-size="normal"]{
+    --ts-preview-title:19px;
+    --ts-preview-body:16px;
+  }
+  :root[data-text-size="large"]{
+    --ts-preview-title:22px;
+    --ts-preview-body:18px;
+  }
+  :root[data-text-size="xlarge"]{
+    --ts-preview-title:25px;
+    --ts-preview-body:20.5px;
+  }
+
+  @media (min-width: 900px){
+    :root[data-text-size="large"] .brand,
+    :root[data-text-size="large"] .list-title{ font-size:21px; }
+    :root[data-text-size="large"] .folder-item{ font-size:16px; padding:10px 11px; }
+    :root[data-text-size="large"] .folder-count,
+    :root[data-text-size="large"] .folder-value-badge{ font-size:13px; }
+    :root[data-text-size="large"] .note-card-title{ font-size:17px; }
+    :root[data-text-size="large"] .note-card-snippet{ font-size:14px; }
+    :root[data-text-size="large"] .note-card-meta,
+    :root[data-text-size="large"] .note-card-folder-badge,
+    :root[data-text-size="large"] .updated-label{ font-size:12.5px; }
+    :root[data-text-size="large"] .title-input{ font-size:29px; }
+    :root[data-text-size="large"] .editor{ font-size:18px; line-height:1.72; }
+    :root[data-text-size="large"] .editor h3{ font-size:21px; }
+    :root[data-text-size="large"] .menu-item{ font-size:16px; }
+    :root[data-text-size="large"] .dd-opt{ font-size:15.5px; }
+    :root[data-text-size="large"] .check-box{ width:19px; height:19px; flex:0 0 19px; margin-top:5px; }
+
+    :root[data-text-size="xlarge"] .brand,
+    :root[data-text-size="xlarge"] .list-title{ font-size:23px; }
+    :root[data-text-size="xlarge"] .folder-item{ font-size:17.5px; padding:11px 11px; }
+    :root[data-text-size="xlarge"] .folder-count,
+    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:14px; }
+    :root[data-text-size="xlarge"] .note-card-title{ font-size:18.5px; }
+    :root[data-text-size="xlarge"] .note-card-snippet{ font-size:15.5px; }
+    :root[data-text-size="xlarge"] .note-card-meta,
+    :root[data-text-size="xlarge"] .note-card-folder-badge,
+    :root[data-text-size="xlarge"] .updated-label{ font-size:13.5px; }
+    :root[data-text-size="xlarge"] .title-input{ font-size:32px; }
+    :root[data-text-size="xlarge"] .editor{ font-size:20.5px; line-height:1.72; }
+    :root[data-text-size="xlarge"] .editor h3{ font-size:24px; }
+    :root[data-text-size="xlarge"] .menu-item{ font-size:17.5px; }
+    :root[data-text-size="xlarge"] .dd-opt{ font-size:16.5px; }
+    :root[data-text-size="xlarge"] .check-box{ width:21px; height:21px; flex:0 0 21px; margin-top:6px; }
+  }
+
+  /* Échelles sur smartphone / tablette (écrans < 900px) */
+  @media (max-width: 899px){
+    .folder-value-badge{ font-size:14px; }
+    .ts-opt-label{ font-size:14px; }
+
+    /* Normal (confortable sur mobile) */
+    :root[data-text-size="normal"]{
+      --ts-preview-title:20px;
+      --ts-preview-body:17.5px;
+    }
+    :root[data-text-size="normal"] .brand{ font-size:24px; }
+    :root[data-text-size="normal"] .folder-item{ font-size:17px; padding:13px 12px; }
+    :root[data-text-size="normal"] .folder-count,
+    :root[data-text-size="normal"] .folder-value-badge{ font-size:14px; }
+    :root[data-text-size="normal"] .storage-note{ font-size:14px; }
+    :root[data-text-size="normal"] .list-title{ font-size:22px; }
+    :root[data-text-size="normal"] .new-note-btn{ font-size:15.5px; height:40px; }
+    :root[data-text-size="normal"] .search-row .search-input{ font-size:16.5px; height:42px; }
+    :root[data-text-size="normal"] .dd-btn{ font-size:15.5px; height:40px; }
+    :root[data-text-size="normal"] .dd-opt{ font-size:16.5px; }
+    :root[data-text-size="normal"] .note-card-title{ font-size:18px; }
+    :root[data-text-size="normal"] .note-card-snippet{ font-size:15.5px; }
+    :root[data-text-size="normal"] .note-card-meta,
+    :root[data-text-size="normal"] .note-card-folder-badge,
+    :root[data-text-size="normal"] .updated-label{ font-size:13.5px; }
+    :root[data-text-size="normal"] .title-input{ font-size:26px; }
+    :root[data-text-size="normal"] .editor{ font-size:17.5px; line-height:1.66; }
+    :root[data-text-size="normal"] .editor h3{ font-size:20.5px; }
+    :root[data-text-size="normal"] .editor li::before{ top:14.5px; }
+    :root[data-text-size="normal"] .check-box{ width:20px; height:20px; flex:0 0 20px; margin-top:4px; }
+    :root[data-text-size="normal"] .menu-item{ font-size:17px; padding:14px 18px; }
+
+    /* Grand */
+    :root[data-text-size="large"]{
+      --ts-preview-title:23px;
+      --ts-preview-body:19.5px;
+    }
+    :root[data-text-size="large"] .brand{ font-size:26px; }
+    :root[data-text-size="large"] .folder-item{ font-size:19px; padding:15px 12px; }
+    :root[data-text-size="large"] .folder-count,
+    :root[data-text-size="large"] .folder-value-badge{ font-size:15.5px; }
+    :root[data-text-size="large"] .storage-note{ font-size:15.5px; }
+    :root[data-text-size="large"] .list-title{ font-size:25px; }
+    :root[data-text-size="large"] .new-note-btn{ font-size:16.5px; height:44px; }
+    :root[data-text-size="large"] .search-row .search-input{ font-size:18px; height:46px; }
+    :root[data-text-size="large"] .dd-btn{ font-size:16.5px; height:44px; }
+    :root[data-text-size="large"] .dd-opt{ font-size:18px; padding:13px 14px; }
+    :root[data-text-size="large"] .note-card-title{ font-size:20px; }
+    :root[data-text-size="large"] .note-card-snippet{ font-size:17px; }
+    :root[data-text-size="large"] .note-card-meta,
+    :root[data-text-size="large"] .note-card-folder-badge,
+    :root[data-text-size="large"] .updated-label{ font-size:14.5px; }
+    :root[data-text-size="large"] .title-input{ font-size:29px; }
+    :root[data-text-size="large"] .editor{ font-size:19.5px; line-height:1.68; }
+    :root[data-text-size="large"] .editor h3{ font-size:23px; }
+    :root[data-text-size="large"] .editor li::before{ top:16.5px; width:7.5px; height:7.5px; }
+    :root[data-text-size="large"] .check-box{ width:22px; height:22px; flex:0 0 22px; margin-top:5px; }
+    :root[data-text-size="large"] .check-item[data-checked="true"] .check-box::after{ left:6.5px; top:3px; width:5.5px; height:10px; }
+    :root[data-text-size="large"] .menu-item{ font-size:19px; padding:15px 18px; }
+    :root[data-text-size="large"] .manage-header{ font-size:20px; }
+    :root[data-text-size="large"] .menu-head-title{ font-size:20.5px; }
+    :root[data-text-size="large"] .backup-action-title{ font-size:18.5px; }
+    :root[data-text-size="large"] .backup-action-sub,
+    :root[data-text-size="large"] .backup-desc,
+    :root[data-text-size="large"] .sync-label{ font-size:15.5px; }
+
+    /* Très grand */
+    :root[data-text-size="xlarge"]{
+      --ts-preview-title:26px;
+      --ts-preview-body:22px;
+    }
+    :root[data-text-size="xlarge"] .brand{ font-size:28px; }
+    :root[data-text-size="xlarge"] .folder-item{ font-size:21px; padding:16px 12px; }
+    :root[data-text-size="xlarge"] .folder-icon{ width:24px; height:24px; flex:0 0 24px; }
+    :root[data-text-size="xlarge"] .folder-icon svg{ width:24px; height:24px; }
+    :root[data-text-size="xlarge"] .folder-count,
+    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:16.5px; }
+    :root[data-text-size="xlarge"] .storage-note{ font-size:16.5px; }
+    :root[data-text-size="xlarge"] .list-title{ font-size:27px; }
+    :root[data-text-size="xlarge"] .new-note-btn{ font-size:17.5px; height:46px; }
+    :root[data-text-size="xlarge"] .search-row .search-input{ font-size:19.5px; height:48px; }
+    :root[data-text-size="xlarge"] .dd-btn{ font-size:17.5px; height:46px; }
+    :root[data-text-size="xlarge"] .dd-opt{ font-size:19.5px; padding:14px 14px; }
+    :root[data-text-size="xlarge"] .note-card-title{ font-size:22px; }
+    :root[data-text-size="xlarge"] .note-card-snippet{ font-size:18.5px; }
+    :root[data-text-size="xlarge"] .note-card-meta,
+    :root[data-text-size="xlarge"] .note-card-folder-badge,
+    :root[data-text-size="xlarge"] .updated-label{ font-size:15.5px; }
+    :root[data-text-size="xlarge"] .title-input{ font-size:32px; }
+    :root[data-text-size="xlarge"] .editor{ font-size:22px; line-height:1.68; }
+    :root[data-text-size="xlarge"] .editor h3{ font-size:26px; }
+    :root[data-text-size="xlarge"] .editor li{ padding-left:30px; }
+    :root[data-text-size="xlarge"] .editor li::before{ top:18.5px; width:8px; height:8px; }
+    :root[data-text-size="xlarge"] .check-box{ width:24px; height:24px; flex:0 0 24px; margin-top:6px; border-radius:7px; }
+    :root[data-text-size="xlarge"] .check-item[data-checked="true"] .check-box::after{ left:7px; top:3px; width:6px; height:11px; border-width:0 2.3px 2.3px 0; }
+    :root[data-text-size="xlarge"] .menu-item{ font-size:21px; padding:16px 18px; }
+    :root[data-text-size="xlarge"] .manage-header{ font-size:21.5px; }
+    :root[data-text-size="xlarge"] .menu-head-title{ font-size:22px; }
+    :root[data-text-size="xlarge"] .backup-action-title{ font-size:20px; }
+    :root[data-text-size="xlarge"] .backup-action-sub,
+    :root[data-text-size="xlarge"] .backup-desc,
+    :root[data-text-size="xlarge"] .sync-label{ font-size:16.5px; }
+    :root[data-text-size="xlarge"] .modal-box p,
+    :root[data-text-size="xlarge"] .sync-btn-primary,
+    :root[data-text-size="xlarge"] .sync-btn-secondary,
+    :root[data-text-size="xlarge"] .sync-btn-danger,
+    :root[data-text-size="xlarge"] .modal-btn{ font-size:18px; }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -1186,7 +1676,7 @@
         <button class="new-note-btn" id="newNoteBtn">+ Note</button>
         <button class="new-note-btn" id="emptyTrashBtn" style="display:none; background:var(--danger); color:#fff;">Vider</button>
       </div>
-      <div class="search-row" id="searchRow"><div class="search-wrap"><input class="search-input" id="searchInput" placeholder="Rechercher…"><button class="search-clear" id="searchClearBtn" type="button" aria-label="Effacer la recherche" title="Effacer">✕</button></div><div class="sort-wrap"><select class="sort-select" id="sortSelect" aria-label="Trier les notes"><option value="updated">Modifiées</option><option value="created">Créées</option><option value="az">A → Z</option><option value="za">Z → A</option></select></div></div>
+      <div class="search-row" id="searchRow"><div class="search-wrap"><input class="search-input" id="searchInput" placeholder="Rechercher…"><button class="search-clear" id="searchClearBtn" type="button" aria-label="Effacer la recherche" title="Effacer">✕</button></div><div class="sort-wrap"><select class="sort-select" id="sortSelect" aria-label="Trier les notes"><option value="updated">Modifiées</option><option value="created">Créées</option><option value="az">A → Z</option><option value="za">Z → A</option><option value="manual">Manuel</option></select></div></div>
     </div>
     <div class="note-items" id="noteItems"></div>
   </div>
@@ -1323,8 +1813,28 @@
 
   /* tri (mémorisé sur cet appareil) */
   let sortMode = 'updated';
-  try{ const sv = localStorage.getItem('carnet-sort'); if(['updated','created','az','za'].includes(sv)) sortMode = sv; }catch(e){}
+  try{ const sv = localStorage.getItem('carnet-sort'); if(['updated','created','az','za','manual'].includes(sv)) sortMode = sv; }catch(e){}
   sortSelect.value = sortMode;
+
+  /* taille du texte (mémorisée par appareil : Normal / Grand / Très grand) */
+  const TEXT_SIZE_KEY = 'notes-text-size-v1';
+  const TEXT_SIZE_LABELS = { normal: 'Normal', large: 'Grand', xlarge: 'Très grand' };
+  let textSize = 'normal';
+  try{
+    const savedTs = localStorage.getItem(TEXT_SIZE_KEY);
+    if(['normal','large','xlarge'].includes(savedTs)) textSize = savedTs;
+  }catch(e){}
+  function applyTextSize(mode, persist){
+    if(!['normal','large','xlarge'].includes(mode)) mode = 'normal';
+    textSize = mode;
+    document.documentElement.setAttribute('data-text-size', mode);
+    if(persist){
+      try{ localStorage.setItem(TEXT_SIZE_KEY, mode); }catch(e){}
+    }
+    const badge = document.getElementById('textSizeBadge');
+    if(badge) badge.textContent = TEXT_SIZE_LABELS[mode] || 'Normal';
+  }
+  applyTextSize(textSize, false);
 
   function uid(){ return 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
 
@@ -1369,6 +1879,56 @@
     const m = document.getElementById('manageFoldersModal');
     if(m) m.remove();
     expandedColorFolderId = null;
+  }
+
+  function openTextSizeModal(){
+    if(document.getElementById('textSizeModal')) return;
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop';
+    backdrop.id = 'textSizeModal';
+    backdrop.innerHTML = `
+      <div class="modal-box text-size-box">
+        <div class="manage-header">
+          <span>Taille du texte</span>
+          <button class="icon-btn" id="closeTextSizeBtn" aria-label="Fermer">✕</button>
+        </div>
+        <div class="text-size-body">
+          <p class="backup-desc">Ajuste la taille des menus et du contenu des notes sur cet appareil.</p>
+          <div class="text-size-options" role="radiogroup" aria-label="Taille du texte">
+            <button class="ts-opt-btn${textSize === 'normal' ? ' active' : ''}" type="button" data-size="normal" aria-pressed="${textSize === 'normal'}">
+              <span class="ts-opt-sample" style="font-size:17px;">Aa</span>
+              <span class="ts-opt-label">Normal</span>
+            </button>
+            <button class="ts-opt-btn${textSize === 'large' ? ' active' : ''}" type="button" data-size="large" aria-pressed="${textSize === 'large'}">
+              <span class="ts-opt-sample" style="font-size:21px;">Aa</span>
+              <span class="ts-opt-label">Grand</span>
+            </button>
+            <button class="ts-opt-btn${textSize === 'xlarge' ? ' active' : ''}" type="button" data-size="xlarge" aria-pressed="${textSize === 'xlarge'}">
+              <span class="ts-opt-sample" style="font-size:25px;">Aa</span>
+              <span class="ts-opt-label">Très grand</span>
+            </button>
+          </div>
+          <div class="ts-preview">
+            <div class="ts-preview-title">Aperçu d’une note</div>
+            <p class="ts-preview-text">Voici la taille d’affichage de tes menus et du texte de tes notes sur cet écran.</p>
+          </div>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    const close = () => { backdrop.remove(); };
+    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) close(); });
+    document.getElementById('closeTextSizeBtn').addEventListener('click', close);
+    backdrop.querySelectorAll('.ts-opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const size = btn.dataset.size;
+        applyTextSize(size, true);
+        backdrop.querySelectorAll('.ts-opt-btn').forEach(b => {
+          const isAct = b.dataset.size === size;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+      });
+    });
   }
 
   /* ---------------- synchronisation Google Drive (Apps Script) ---------------- */
@@ -1450,6 +2010,7 @@
         id: n.id, title: n.title || '', content: n.content || '', folderId: n.folderId || null,
         pinned: !!n.pinned, trashed: !!n.trashed, trashedAt: n.trashedAt || 0,
         hideChecked: !!n.hideChecked,
+        ...(typeof n.order === 'number' ? { order: n.order } : {}),
         createdAt: n.createdAt || 0, updatedAt: n.updatedAt || n.createdAt || 0, syncAt: n.syncAt || n.updatedAt || n.createdAt || 0
       })),
       deletedIds: {
@@ -1786,7 +2347,7 @@
         version: 1,
         exportedAt: new Date().toISOString(),
         folders: folders.map(f => ({ id: f.id, name: f.name, color: f.color, icon: f.icon, order: f.order, createdAt: f.createdAt })),
-        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, pinned: n.pinned, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, createdAt: n.createdAt, updatedAt: n.updatedAt }))
+        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, pinned: n.pinned, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, ...(typeof n.order === 'number' ? { order: n.order } : {}), createdAt: n.createdAt, updatedAt: n.updatedAt }))
       };
       const json = JSON.stringify(payload, null, 2);
       const filename = `notes-sauvegarde-${dateStamp()}.json`;
@@ -2371,13 +2932,79 @@
     scheduleSync(800);
   }
 
+  function nextTopNoteOrder(){
+    let minOrd = Infinity;
+    notes.forEach(n => {
+      if(!n.trashed && typeof n.order === 'number' && n.order < minOrd) minOrd = n.order;
+    });
+    return minOrd === Infinity ? 0 : minOrd - 1;
+  }
+
+  function ensureAllNotesHaveOrder(){
+    const active = notes.filter(n => !n.trashed);
+    if(active.every(n => typeof n.order === 'number')) return false;
+    const sorted = active.slice().sort((a,b) => {
+      const ao = typeof a.order === 'number' ? a.order : null;
+      const bo = typeof b.order === 'number' ? b.order : null;
+      if(ao !== null && bo !== null && ao !== bo) return ao - bo;
+      if(ao !== null && bo === null) return -1;
+      if(ao === null && bo !== null) return 1;
+      return (b.updatedAt || 0) - (a.updatedAt || 0);
+    });
+    sorted.forEach((n, idx) => { n.order = idx; });
+    return true;
+  }
+
+  function reorderNoteInVisibleGroup(id, targetIndex){
+    const list = visibleNotes();
+    const target = list.find(n => n.id === id);
+    if(!target) return false;
+    const group = list.filter(n => !!n.pinned === !!target.pinned);
+    const fromIdx = group.findIndex(n => n.id === id);
+    if(fromIdx === -1) return false;
+    const clampedTo = Math.max(0, Math.min(group.length - 1, targetIndex));
+    if(fromIdx === clampedTo) return false;
+
+    const initializedAll = ensureAllNotesHaveOrder();
+    const slots = group.map(n => n.order).sort((a,b) => a - b);
+    const reordered = group.slice();
+    const [moved] = reordered.splice(fromIdx, 1);
+    reordered.splice(clampedTo, 0, moved);
+
+    const now = Date.now();
+    reordered.forEach((n, i) => {
+      if(n.order !== slots[i] || initializedAll){
+        n.order = slots[i];
+        n.syncAt = now;
+      }
+    });
+    if(initializedAll){
+      notes.forEach(n => { if(!n.trashed && !n.syncAt) n.syncAt = now; });
+    }
+    localRevision++;
+    saveLocal();
+    renderNoteList();
+    scheduleSync(800);
+    return true;
+  }
+
+  function moveNoteStep(id, delta){
+    const list = visibleNotes();
+    const target = list.find(n => n.id === id);
+    if(!target) return;
+    const group = list.filter(n => !!n.pinned === !!target.pinned);
+    const idx = group.findIndex(n => n.id === id);
+    if(idx === -1) return;
+    reorderNoteInVisibleGroup(id, idx + delta);
+  }
+
   function createNote(){
     flushPendingSave({ skipSync: true });
     const virtualFolders = ['all','none','favorites','trash'];
     const folderId = virtualFolders.includes(currentFolderId) ? null : currentFolderId;
     const now = Date.now();
     const id = uid();
-    notes.unshift({ id, title:'', content:'', folderId, pinned:false, trashed:false, createdAt: now, updatedAt: now, syncAt: now });
+    notes.unshift({ id, title:'', content:'', folderId, pinned:false, trashed:false, order: nextTopNoteOrder(), createdAt: now, updatedAt: now, syncAt: now });
     delete deletedIds.notes[id];
     localRevision++;
     saveLocal();
@@ -2446,6 +3073,7 @@
       folderId: src.folderId || null,
       pinned: false,
       trashed: false,
+      order: nextTopNoteOrder(),
       createdAt: now,
       updatedAt: now,
       syncAt: now
@@ -2522,6 +3150,7 @@
     ];
     fixed.forEach(f => folderListEl.appendChild(makeFolderRow(f, false)));
     folderListEl.appendChild(makeManageRow());
+    folderListEl.appendChild(makeTextSizeRow());
     folderListEl.appendChild(makeSyncRow());
     if(deferredInstallPrompt) folderListEl.appendChild(makeInstallRow());
     folderListEl.appendChild(makeBackupRow());
@@ -2564,6 +3193,18 @@
       <span class="folder-name">Gérer les dossiers</span>
     `;
     row.addEventListener('click', openManageFoldersModal);
+    return row;
+  }
+
+  function makeTextSizeRow(){
+    const row = document.createElement('div');
+    row.className = 'folder-item';
+    row.innerHTML = `
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5L6.8 5h.4L11 15.5"/><path d="M4.3 12.2h5.4"/><path d="M13 10.2c.6-.7 1.4-1 2.2-1 1.4 0 2.3.8 2.3 2.2v4.1"/><path d="M17.5 12.6c-1.1-.3-2.5-.2-3.4.3-.7.4-1.1 1-1.1 1.6 0 .9.8 1.5 1.8 1.5 1.2 0 2.2-.7 2.7-1.6"/></svg></span>
+      <span class="folder-name">Taille du texte</span>
+      <span class="folder-value-badge" id="textSizeBadge">${TEXT_SIZE_LABELS[textSize] || 'Normal'}</span>
+    `;
+    row.addEventListener('click', openTextSizeModal);
     return row;
   }
 
@@ -2643,7 +3284,15 @@
       updated: (a,b) => (b.updatedAt||0) - (a.updatedAt||0),
       created: (a,b) => (b.createdAt||0) - (a.createdAt||0),
       az: (a,b) => titleOf(a).localeCompare(titleOf(b), 'fr', { sensitivity:'base' }),
-      za: (a,b) => titleOf(b).localeCompare(titleOf(a), 'fr', { sensitivity:'base' })
+      za: (a,b) => titleOf(b).localeCompare(titleOf(a), 'fr', { sensitivity:'base' }),
+      manual: (a,b) => {
+        const ao = typeof a.order === 'number' ? a.order : null;
+        const bo = typeof b.order === 'number' ? b.order : null;
+        if(ao !== null && bo !== null && ao !== bo) return ao - bo;
+        if(ao !== null && bo === null) return -1;
+        if(ao === null && bo !== null) return 1;
+        return (b.updatedAt||0) - (a.updatedAt||0);
+      }
     };
     return list.slice().sort((a,b) => {
       if(currentFolderId === 'trash') return (b.trashedAt||b.updatedAt||0) - (a.trashedAt||a.updatedAt||0);
@@ -2673,30 +3322,45 @@
       noteItemsEl.appendChild(hint);
       return;
     }
+    const canManualReorder = (sortMode === 'manual' && !inTrash && !q);
+    const pinnedCount = list.filter(x => !!x.pinned).length;
+    const unpinnedCount = list.length - pinnedCount;
+    const GRIP_SVG = '<svg viewBox="0 0 16 20" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="4.5" r="1.4"/><circle cx="10.5" cy="4.5" r="1.4"/><circle cx="5.5" cy="10" r="1.4"/><circle cx="10.5" cy="10" r="1.4"/><circle cx="5.5" cy="15.5" r="1.4"/><circle cx="10.5" cy="15.5" r="1.4"/></svg>';
+
     list.forEach(n => {
+      const groupSize = n.pinned ? pinnedCount : unpinnedCount;
+      const showHandle = canManualReorder && groupSize > 1;
       const card = document.createElement('div');
-      card.className = 'note-card' + (n.id===selectedNoteId ? ' active' : '');
+      card.className = 'note-card' + (n.id===selectedNoteId ? ' active' : '') + (showHandle ? ' has-handle' : '');
       const folder = folders.find(f => f.id === n.folderId);
       card.dataset.id = n.id;
+      card.dataset.pinned = n.pinned ? '1' : '0';
       const info = noteInfo(n);
       const badge = info.total > 0
         ? `<span class="check-badge${info.done === info.total ? ' done' : ''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.5l2.5 2.5L16 9.5"/></svg>${info.done}/${info.total}</span>`
         : '';
+      const handleHtml = showHandle
+        ? `<button class="note-drag-handle" type="button" aria-label="Réorganiser la note" title="Glisser pour déplacer">${GRIP_SVG}</button>`
+        : '';
       card.innerHTML = `
-        <div class="note-card-top">
-          <div class="note-card-title">${highlightHtml(n.title, q) || 'Sans titre'}</div>
-          ${n.pinned && !inTrash ? '<span class="note-card-pin">★</span>' : ''}
-          ${inTrash ? '' : '<button class="note-card-more" type="button" aria-label="Options de la note" title="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>'}
-        </div>
-        <div class="note-card-snippet${q ? ' wrap' : ''}">${snippetHtml(n, q)}</div>
-        <div class="note-card-meta">
-          <span>${formatDate(sortMode === 'created' ? n.createdAt : n.updatedAt)}</span>
-          ${badge}
-          ${folder && !inTrash ? `<span class="note-card-folder-badge">· ${escapeHtml(folder.name)}</span>` : ''}
+        ${handleHtml}
+        <div class="note-card-body">
+          <div class="note-card-top">
+            <div class="note-card-title">${highlightHtml(n.title, q) || 'Sans titre'}</div>
+            ${n.pinned && !inTrash ? '<span class="note-card-pin">★</span>' : ''}
+            ${inTrash ? '' : '<button class="note-card-more" type="button" aria-label="Options de la note" title="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>'}
+          </div>
+          <div class="note-card-snippet${q ? ' wrap' : ''}">${snippetHtml(n, q)}</div>
+          <div class="note-card-meta">
+            <span>${formatDate(sortMode === 'created' ? n.createdAt : n.updatedAt)}</span>
+            ${badge}
+            ${folder && !inTrash ? `<span class="note-card-folder-badge">· ${escapeHtml(folder.name)}</span>` : ''}
+          </div>
         </div>
       `;
       card.addEventListener('click', (e) => {
         if(suppressClick){ suppressClick = false; return; }
+        if(e.target.closest('.note-drag-handle')){ e.stopPropagation(); return; }
         const moreBtn = e.target.closest('.note-card-more'); if(moreBtn){ e.stopPropagation(); moreBtn.blur(); openNoteMenu(n.id); return; }
         openEditor(n.id);
       });
@@ -3300,11 +3964,149 @@
     leaveEditorScreen();
   });
 
-  /* ---------------- tri ---------------- */
+  /* ---------------- tri & réorganisation manuelle ---------------- */
   sortSelect.addEventListener('change', () => {
     sortMode = sortSelect.value;
     try{ localStorage.setItem('carnet-sort', sortMode); }catch(e){}
     renderNoteList();
+  });
+
+  let dragState = null;
+
+  function clearDropIndicators(){
+    noteItemsEl.querySelectorAll('.note-card.drop-before, .note-card.drop-after').forEach(elCard => {
+      elCard.classList.remove('drop-before', 'drop-after');
+    });
+  }
+
+  function updateDragTarget(clientY){
+    if(!dragState) return;
+    const { card, groupCards, startY, startScroll } = dragState;
+    const dy = (clientY - startY) + (noteItemsEl.scrollTop - startScroll);
+    card.style.transform = `translateY(${dy}px)`;
+
+    clearDropIndicators();
+    let targetIdx = groupCards.length - 1;
+    for(let i = 0; i < groupCards.length; i++){
+      const c = groupCards[i];
+      const r = c.getBoundingClientRect();
+      const mid = r.top + r.height / 2;
+      if(clientY < mid){
+        targetIdx = i;
+        break;
+      }
+    }
+
+    // Indice d'insertion visuel
+    const fromIdx = dragState.fromIdx;
+    let insertBeforeIdx = targetIdx;
+    if(clientY >= groupCards[groupCards.length - 1].getBoundingClientRect().top + groupCards[groupCards.length - 1].getBoundingClientRect().height / 2){
+      insertBeforeIdx = groupCards.length;
+    }
+
+    if(insertBeforeIdx !== fromIdx && insertBeforeIdx !== fromIdx + 1){
+      if(insertBeforeIdx < groupCards.length){
+        groupCards[insertBeforeIdx].classList.add('drop-before');
+      } else {
+        groupCards[groupCards.length - 1].classList.add('drop-after');
+      }
+    }
+
+    let finalIdx = insertBeforeIdx;
+    if(finalIdx > fromIdx) finalIdx -= 1;
+    dragState.targetIdx = Math.max(0, Math.min(groupCards.length - 1, finalIdx));
+  }
+
+  function stopDragAutoScroll(){
+    if(dragState && dragState.rafId){
+      cancelAnimationFrame(dragState.rafId);
+      dragState.rafId = null;
+    }
+  }
+
+  function runDragAutoScroll(){
+    if(!dragState) return;
+    const box = noteItemsEl.getBoundingClientRect();
+    const edge = 56;
+    let delta = 0;
+    if(dragState.lastY < box.top + edge){
+      delta = -Math.ceil(((box.top + edge - dragState.lastY) / edge) * 10);
+    } else if(dragState.lastY > box.bottom - edge){
+      delta = Math.ceil(((dragState.lastY - (box.bottom - edge)) / edge) * 10);
+    }
+    if(delta !== 0){
+      const before = noteItemsEl.scrollTop;
+      noteItemsEl.scrollTop += delta;
+      if(noteItemsEl.scrollTop !== before){
+        updateDragTarget(dragState.lastY);
+      }
+      dragState.rafId = requestAnimationFrame(runDragAutoScroll);
+    } else {
+      dragState.rafId = null;
+    }
+  }
+
+  noteItemsEl.addEventListener('pointerdown', (e) => {
+    const handle = e.target.closest('.note-drag-handle');
+    if(!handle || e.button > 0) return;
+    const card = handle.closest('.note-card');
+    if(!card) return;
+    e.preventDefault();
+    cancelLongPress();
+    const pinnedFlag = card.dataset.pinned;
+    const groupCards = Array.from(noteItemsEl.querySelectorAll(`.note-card[data-pinned="${pinnedFlag}"]`));
+    const fromIdx = groupCards.indexOf(card);
+    if(fromIdx === -1 || groupCards.length < 2) return;
+
+    try{ handle.setPointerCapture(e.pointerId); }catch(err){}
+    card.classList.add('is-dragging');
+    noteItemsEl.classList.add('is-reordering');
+    dragState = {
+      pointerId: e.pointerId,
+      handle,
+      card,
+      id: card.dataset.id,
+      groupCards,
+      fromIdx,
+      targetIdx: fromIdx,
+      startY: e.clientY,
+      lastY: e.clientY,
+      startScroll: noteItemsEl.scrollTop,
+      rafId: null
+    };
+    try{ if(navigator.vibrate) navigator.vibrate(10); }catch(err){}
+  });
+
+  noteItemsEl.addEventListener('pointermove', (e) => {
+    if(!dragState || e.pointerId !== dragState.pointerId) return;
+    e.preventDefault();
+    dragState.lastY = e.clientY;
+    updateDragTarget(e.clientY);
+    if(!dragState.rafId) dragState.rafId = requestAnimationFrame(runDragAutoScroll);
+  });
+
+  function finishNoteDrag(commit){
+    if(!dragState) return;
+    stopDragAutoScroll();
+    const { handle, pointerId, card, id, fromIdx, targetIdx } = dragState;
+    try{ handle.releasePointerCapture(pointerId); }catch(err){}
+    card.classList.remove('is-dragging');
+    card.style.transform = '';
+    noteItemsEl.classList.remove('is-reordering');
+    clearDropIndicators();
+    dragState = null;
+    suppressClick = true;
+    setTimeout(() => { suppressClick = false; }, 350);
+    if(commit && targetIdx !== fromIdx){
+      reorderNoteInVisibleGroup(id, targetIdx);
+    }
+  }
+
+  noteItemsEl.addEventListener('pointerup', (e) => {
+    if(dragState && e.pointerId === dragState.pointerId) finishNoteDrag(true);
+  });
+  noteItemsEl.addEventListener('pointercancel', (e) => {
+    if(dragState && e.pointerId === dragState.pointerId) finishNoteDrag(false);
   });
 
   /* ---------------- barre de mise en forme : on garde le focus de l'éditeur ---------------- */
@@ -3338,6 +4140,15 @@
     const mdIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9"/><path d="M6.5 9l3.5 3.5L13.5 9"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>';
     const dupIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="6.5" width="9.5" height="9.5" rx="1.6"/><path d="M13.5 6.5V4.8A1.3 1.3 0 0 0 12.2 3.5H4.8A1.3 1.3 0 0 0 3.5 4.8v7.4a1.3 1.3 0 0 0 1.3 1.3h1.7"/></svg></span>';
     const copyIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="11" height="13" rx="1.6"/><path d="M7.5 7.5h5M7.5 10.5h5M7.5 13.5h3.2"/></svg></span>';
+    const upIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15V5"/><path d="M5.5 9.5L10 5l4.5 4.5"/></svg></span>';
+    const downIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v10"/><path d="M5.5 10.5L10 15l4.5-4.5"/></svg></span>';
+    let reorderMenuHtml = '';
+    if(sortMode === 'manual' && !searchInput.value.trim()){
+      const vis = visibleNotes().filter(x => !!x.pinned === !!n.pinned);
+      const pos = vis.findIndex(x => x.id === id);
+      if(pos > 0) reorderMenuHtml += `<button class="menu-item" type="button" data-act="move-up">${upIco}<span>Monter dans la liste</span></button>`;
+      if(pos !== -1 && pos < vis.length - 1) reorderMenuHtml += `<button class="menu-item" type="button" data-act="move-down">${downIco}<span>Descendre dans la liste</span></button>`;
+    }
     backdrop.innerHTML = `
       <div class="modal-box note-menu-box">
         <div class="menu-head"><div class="menu-head-title">${escapeHtml(n.title) || 'Sans titre'}</div></div>
@@ -3346,6 +4157,7 @@
           ${targets.map(t => `<button class="menu-item" type="button" data-folder="${t.id}">${t.color ? `<span class="menu-ico"><span class="menu-dot" style="background:${t.color}"></span></span>` : folderIco}<span>${escapeHtml(t.name)}</span>${t.id === current ? tick : ''}</button>`).join('')}
         </div>
         <div class="menu-sep"></div>
+        ${reorderMenuHtml}
         <button class="menu-item" type="button" data-act="pin">${starIco}<span>${n.pinned ? 'Désépingler' : 'Épingler'}</span></button>
         <button class="menu-item" type="button" data-act="duplicate">${dupIco}<span>Dupliquer la note</span></button>
         <button class="menu-item" type="button" data-act="copy">${copyIco}<span>Copier le texte</span></button>
@@ -3368,6 +4180,12 @@
         const pinned = !n.pinned;
         updateNote(id, { pinned }, { keepDate: true, immediate: true });
         if(selectedNoteId === id) updatePinButton({ ...n, pinned });
+      } else if(btn.dataset.act === 'move-up'){
+        closeNoteMenu();
+        moveNoteStep(id, -1);
+      } else if(btn.dataset.act === 'move-down'){
+        closeNoteMenu();
+        moveNoteStep(id, 1);
       } else if(btn.dataset.act === 'duplicate'){
         closeNoteMenu();
         duplicateNote(id);
@@ -3395,7 +4213,7 @@
   function cancelLongPress(){ if(lpTimer){ clearTimeout(lpTimer); lpTimer = null; } }
   noteItemsEl.addEventListener('touchstart', (e) => {
     const card = e.target.closest('.note-card');
-    if(!card || e.target.closest('.note-card-more') || currentFolderId === 'trash') return;
+    if(!card || e.target.closest('.note-card-more, .note-drag-handle') || currentFolderId === 'trash') return;
     const t = e.touches[0];
     lpStart = { x:t.clientX, y:t.clientY };
     cancelLongPress();
@@ -3735,6 +4553,7 @@
       folderId: null,
       pinned: false,
       trashed: false,
+      order: nextTopNoteOrder(),
       createdAt: now,
       updatedAt: now,
       syncAt: now
