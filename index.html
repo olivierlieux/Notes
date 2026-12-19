@@ -1493,186 +1493,528 @@
     white-space:nowrap;
   }
 
-  /* Échelles sur PC (écrans >= 900px) */
+  /* Échelles sur PC (écrans >= 900px) — décalées : ancien Normal -> Grand, ancien Grand -> Très grand, nouveau Normal plus fin */
   :root[data-text-size="normal"]{
+    --ts-preview-title:17.5px;
+    --ts-preview-body:14.5px;
+  }
+  :root[data-text-size="large"]{
     --ts-preview-title:19px;
     --ts-preview-body:16px;
   }
-  :root[data-text-size="large"]{
+  :root[data-text-size="xlarge"]{
     --ts-preview-title:22px;
     --ts-preview-body:18px;
   }
-  :root[data-text-size="xlarge"]{
-    --ts-preview-title:25px;
-    --ts-preview-body:20.5px;
-  }
 
   @media (min-width: 900px){
+    /* Nouveau Normal (PC) : légèrement plus compact que l'ancien Normal */
+    :root[data-text-size="normal"] .brand,
+    :root[data-text-size="normal"] .list-title{ font-size:17.5px; }
+    :root[data-text-size="normal"] .folder-item{ font-size:13.5px; padding:8px 10px; }
+    :root[data-text-size="normal"] .folder-count,
+    :root[data-text-size="normal"] .folder-value-badge{ font-size:11.5px; }
+    :root[data-text-size="normal"] .note-card-title{ font-size:14.5px; }
+    :root[data-text-size="normal"] .note-card-snippet{ font-size:12px; }
+    :root[data-text-size="normal"] .note-card-meta,
+    :root[data-text-size="normal"] .note-card-folder-badge,
+    :root[data-text-size="normal"] .updated-label{ font-size:11px; }
+    :root[data-text-size="normal"] .title-input{ font-size:24px; }
+    :root[data-text-size="normal"] .editor{ font-size:14.5px; line-height:1.68; }
+    :root[data-text-size="normal"] .editor h3{ font-size:17.5px; }
+    :root[data-text-size="normal"] .menu-item{ font-size:13.5px; }
+    :root[data-text-size="normal"] .dd-opt{ font-size:13px; }
+    :root[data-text-size="normal"] .check-box{ width:17px; height:17px; flex:0 0 17px; margin-top:3.5px; }
+
+    /* Nouveau Grand (PC) = ancien Normal */
     :root[data-text-size="large"] .brand,
-    :root[data-text-size="large"] .list-title{ font-size:21px; }
-    :root[data-text-size="large"] .folder-item{ font-size:16px; padding:10px 11px; }
+    :root[data-text-size="large"] .list-title{ font-size:19px; }
+    :root[data-text-size="large"] .folder-item{ font-size:14.5px; padding:9px 10px; }
     :root[data-text-size="large"] .folder-count,
-    :root[data-text-size="large"] .folder-value-badge{ font-size:13px; }
-    :root[data-text-size="large"] .note-card-title{ font-size:17px; }
-    :root[data-text-size="large"] .note-card-snippet{ font-size:14px; }
+    :root[data-text-size="large"] .folder-value-badge{ font-size:12px; }
+    :root[data-text-size="large"] .note-card-title{ font-size:15.5px; }
+    :root[data-text-size="large"] .note-card-snippet{ font-size:12.5px; }
     :root[data-text-size="large"] .note-card-meta,
     :root[data-text-size="large"] .note-card-folder-badge,
-    :root[data-text-size="large"] .updated-label{ font-size:12.5px; }
-    :root[data-text-size="large"] .title-input{ font-size:29px; }
-    :root[data-text-size="large"] .editor{ font-size:18px; line-height:1.72; }
-    :root[data-text-size="large"] .editor h3{ font-size:21px; }
-    :root[data-text-size="large"] .menu-item{ font-size:16px; }
-    :root[data-text-size="large"] .dd-opt{ font-size:15.5px; }
-    :root[data-text-size="large"] .check-box{ width:19px; height:19px; flex:0 0 19px; margin-top:5px; }
+    :root[data-text-size="large"] .updated-label{ font-size:11.5px; }
+    :root[data-text-size="large"] .title-input{ font-size:26px; }
+    :root[data-text-size="large"] .editor{ font-size:16px; line-height:1.7; }
+    :root[data-text-size="large"] .editor h3{ font-size:19px; }
+    :root[data-text-size="large"] .menu-item{ font-size:14.5px; }
+    :root[data-text-size="large"] .dd-opt{ font-size:14px; }
+    :root[data-text-size="large"] .check-box{ width:18px; height:18px; flex:0 0 18px; margin-top:4px; }
 
+    /* Nouveau Très grand (PC) = ancien Grand */
     :root[data-text-size="xlarge"] .brand,
-    :root[data-text-size="xlarge"] .list-title{ font-size:23px; }
-    :root[data-text-size="xlarge"] .folder-item{ font-size:17.5px; padding:11px 11px; }
+    :root[data-text-size="xlarge"] .list-title{ font-size:21px; }
+    :root[data-text-size="xlarge"] .folder-item{ font-size:16px; padding:10px 11px; }
     :root[data-text-size="xlarge"] .folder-count,
-    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:14px; }
-    :root[data-text-size="xlarge"] .note-card-title{ font-size:18.5px; }
-    :root[data-text-size="xlarge"] .note-card-snippet{ font-size:15.5px; }
+    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:13px; }
+    :root[data-text-size="xlarge"] .note-card-title{ font-size:17px; }
+    :root[data-text-size="xlarge"] .note-card-snippet{ font-size:14px; }
     :root[data-text-size="xlarge"] .note-card-meta,
     :root[data-text-size="xlarge"] .note-card-folder-badge,
-    :root[data-text-size="xlarge"] .updated-label{ font-size:13.5px; }
-    :root[data-text-size="xlarge"] .title-input{ font-size:32px; }
-    :root[data-text-size="xlarge"] .editor{ font-size:20.5px; line-height:1.72; }
-    :root[data-text-size="xlarge"] .editor h3{ font-size:24px; }
-    :root[data-text-size="xlarge"] .menu-item{ font-size:17.5px; }
-    :root[data-text-size="xlarge"] .dd-opt{ font-size:16.5px; }
-    :root[data-text-size="xlarge"] .check-box{ width:21px; height:21px; flex:0 0 21px; margin-top:6px; }
+    :root[data-text-size="xlarge"] .updated-label{ font-size:12.5px; }
+    :root[data-text-size="xlarge"] .title-input{ font-size:29px; }
+    :root[data-text-size="xlarge"] .editor{ font-size:18px; line-height:1.72; }
+    :root[data-text-size="xlarge"] .editor h3{ font-size:21px; }
+    :root[data-text-size="xlarge"] .menu-item{ font-size:16px; }
+    :root[data-text-size="xlarge"] .dd-opt{ font-size:15.5px; }
+    :root[data-text-size="xlarge"] .check-box{ width:19px; height:19px; flex:0 0 19px; margin-top:5px; }
   }
 
   /* Échelles sur smartphone / tablette (écrans < 900px) */
   @media (max-width: 899px){
+    .folder-list{ gap:2px; }
     .folder-value-badge{ font-size:14px; }
     .ts-opt-label{ font-size:14px; }
 
-    /* Normal (confortable sur mobile) */
+    /* Nouveau Normal (smartphone) : un cran plus compact que l'ancien Normal */
     :root[data-text-size="normal"]{
+      --ts-preview-title:18px;
+      --ts-preview-body:15.5px;
+    }
+    :root[data-text-size="normal"] .brand{ font-size:21.5px; }
+    :root[data-text-size="normal"] .folder-item{ font-size:15.5px; padding:8px 12px; }
+    :root[data-text-size="normal"] .folder-icon{ width:20px; height:20px; flex:0 0 20px; }
+    :root[data-text-size="normal"] .folder-icon svg{ width:20px; height:20px; }
+    :root[data-text-size="normal"] .folder-count,
+    :root[data-text-size="normal"] .folder-value-badge{ font-size:13px; }
+    :root[data-text-size="normal"] .storage-note{ font-size:13px; }
+    :root[data-text-size="normal"] .list-title{ font-size:20px; }
+    :root[data-text-size="normal"] .new-note-btn{ font-size:14.5px; height:38px; }
+    :root[data-text-size="normal"] .search-row .search-input{ font-size:16px; height:40px; }
+    :root[data-text-size="normal"] .dd-btn{ font-size:14.5px; height:38px; }
+    :root[data-text-size="normal"] .dd-opt{ font-size:15.5px; padding:11px 14px; }
+    :root[data-text-size="normal"] .note-card{ padding:12px 13px; }
+    :root[data-text-size="normal"] .note-card-title{ font-size:16px; }
+    :root[data-text-size="normal"] .note-card-snippet{ font-size:14px; }
+    :root[data-text-size="normal"] .note-card-meta,
+    :root[data-text-size="normal"] .note-card-folder-badge,
+    :root[data-text-size="normal"] .updated-label{ font-size:12.5px; }
+    :root[data-text-size="normal"] .title-input{ font-size:23px; }
+    :root[data-text-size="normal"] .editor{ font-size:15.5px; line-height:1.64; }
+    :root[data-text-size="normal"] .editor h3{ font-size:18.5px; }
+    :root[data-text-size="normal"] .editor li{ padding-left:25px; margin-bottom:6px; }
+    :root[data-text-size="normal"] .editor li::before{ left:5.5px; top:13px; width:6px; height:6px; }
+    :root[data-text-size="normal"] .check-box{ width:18px; height:18px; flex:0 0 18px; margin-top:4px; border-radius:5px; }
+    :root[data-text-size="normal"] .check-item[data-checked="true"] .check-box::after{ left:5px; top:2px; width:4.5px; height:8.5px; }
+    :root[data-text-size="normal"] .menu-item{ font-size:15.5px; padding:13px 18px; }
+    :root[data-text-size="normal"] .manage-header{ font-size:17.5px; }
+    :root[data-text-size="normal"] .menu-head-title{ font-size:17.5px; }
+    :root[data-text-size="normal"] .backup-action-title{ font-size:15.5px; }
+    :root[data-text-size="normal"] .backup-action-sub,
+    :root[data-text-size="normal"] .backup-desc,
+    :root[data-text-size="normal"] .sync-label{ font-size:13.5px; }
+    :root[data-text-size="normal"] .modal-box p{ font-size:15px; }
+    :root[data-text-size="normal"] .manage-name-input,
+    :root[data-text-size="normal"] .sync-input,
+    :root[data-text-size="normal"] .new-folder-input{ font-size:16px; }
+    :root[data-text-size="normal"] .sync-btn-primary,
+    :root[data-text-size="normal"] .sync-btn-secondary,
+    :root[data-text-size="normal"] .sync-btn-danger,
+    :root[data-text-size="normal"] .modal-btn,
+    :root[data-text-size="normal"] .sync-toggle-btn{ font-size:15px; }
+    :root[data-text-size="normal"] .settings-tab{ font-size:14px; }
+
+    /* Nouveau Grand (smartphone) = ancien Normal */
+    :root[data-text-size="large"]{
       --ts-preview-title:20px;
       --ts-preview-body:17.5px;
     }
-    :root[data-text-size="normal"] .brand{ font-size:24px; }
-    :root[data-text-size="normal"] .folder-item{ font-size:17px; padding:13px 12px; }
-    :root[data-text-size="normal"] .folder-count,
-    :root[data-text-size="normal"] .folder-value-badge{ font-size:14px; }
-    :root[data-text-size="normal"] .storage-note{ font-size:14px; }
-    :root[data-text-size="normal"] .list-title{ font-size:22px; }
-    :root[data-text-size="normal"] .new-note-btn{ font-size:15.5px; height:40px; }
-    :root[data-text-size="normal"] .search-row .search-input{ font-size:16.5px; height:42px; }
-    :root[data-text-size="normal"] .dd-btn{ font-size:15.5px; height:40px; }
-    :root[data-text-size="normal"] .dd-opt{ font-size:16.5px; }
-    :root[data-text-size="normal"] .note-card-title{ font-size:18px; }
-    :root[data-text-size="normal"] .note-card-snippet{ font-size:15.5px; }
-    :root[data-text-size="normal"] .note-card-meta,
-    :root[data-text-size="normal"] .note-card-folder-badge,
-    :root[data-text-size="normal"] .updated-label{ font-size:13.5px; }
-    :root[data-text-size="normal"] .title-input{ font-size:26px; }
-    :root[data-text-size="normal"] .editor{ font-size:17.5px; line-height:1.66; }
-    :root[data-text-size="normal"] .editor h3{ font-size:20.5px; }
-    :root[data-text-size="normal"] .editor li::before{ top:14.5px; }
-    :root[data-text-size="normal"] .check-box{ width:20px; height:20px; flex:0 0 20px; margin-top:4px; }
-    :root[data-text-size="normal"] .menu-item{ font-size:17px; padding:14px 18px; }
+    :root[data-text-size="large"] .brand{ font-size:24px; }
+    :root[data-text-size="large"] .folder-item{ font-size:17px; padding:9px 12px; }
+    :root[data-text-size="large"] .folder-icon{ width:22px; height:22px; flex:0 0 22px; }
+    :root[data-text-size="large"] .folder-icon svg{ width:22px; height:22px; }
+    :root[data-text-size="large"] .folder-count,
+    :root[data-text-size="large"] .folder-value-badge{ font-size:14px; }
+    :root[data-text-size="large"] .storage-note{ font-size:14px; }
+    :root[data-text-size="large"] .list-title{ font-size:22px; }
+    :root[data-text-size="large"] .new-note-btn{ font-size:15.5px; height:40px; }
+    :root[data-text-size="large"] .search-row .search-input{ font-size:16.5px; height:42px; }
+    :root[data-text-size="large"] .dd-btn{ font-size:15.5px; height:40px; }
+    :root[data-text-size="large"] .dd-opt{ font-size:16.5px; }
+    :root[data-text-size="large"] .note-card-title{ font-size:18px; }
+    :root[data-text-size="large"] .note-card-snippet{ font-size:15.5px; }
+    :root[data-text-size="large"] .note-card-meta,
+    :root[data-text-size="large"] .note-card-folder-badge,
+    :root[data-text-size="large"] .updated-label{ font-size:13.5px; }
+    :root[data-text-size="large"] .title-input{ font-size:26px; }
+    :root[data-text-size="large"] .editor{ font-size:17.5px; line-height:1.66; }
+    :root[data-text-size="large"] .editor h3{ font-size:20.5px; }
+    :root[data-text-size="large"] .editor li::before{ top:14.5px; }
+    :root[data-text-size="large"] .check-box{ width:20px; height:20px; flex:0 0 20px; margin-top:4px; }
+    :root[data-text-size="large"] .menu-item{ font-size:17px; padding:14px 18px; }
 
-    /* Grand */
-    :root[data-text-size="large"]{
+    /* Nouveau Très grand (smartphone) = ancien Grand */
+    :root[data-text-size="xlarge"]{
       --ts-preview-title:23px;
       --ts-preview-body:19.5px;
     }
-    :root[data-text-size="large"] .brand{ font-size:26px; }
-    :root[data-text-size="large"] .folder-item{ font-size:19px; padding:15px 12px; }
-    :root[data-text-size="large"] .folder-count,
-    :root[data-text-size="large"] .folder-value-badge{ font-size:15.5px; }
-    :root[data-text-size="large"] .storage-note{ font-size:15.5px; }
-    :root[data-text-size="large"] .list-title{ font-size:25px; }
-    :root[data-text-size="large"] .new-note-btn{ font-size:16.5px; height:44px; }
-    :root[data-text-size="large"] .search-row .search-input{ font-size:18px; height:46px; }
-    :root[data-text-size="large"] .dd-btn{ font-size:16.5px; height:44px; }
-    :root[data-text-size="large"] .dd-opt{ font-size:18px; padding:13px 14px; }
-    :root[data-text-size="large"] .note-card-title{ font-size:20px; }
-    :root[data-text-size="large"] .note-card-snippet{ font-size:17px; }
-    :root[data-text-size="large"] .note-card-meta,
-    :root[data-text-size="large"] .note-card-folder-badge,
-    :root[data-text-size="large"] .updated-label{ font-size:14.5px; }
-    :root[data-text-size="large"] .title-input{ font-size:29px; }
-    :root[data-text-size="large"] .editor{ font-size:19.5px; line-height:1.68; }
-    :root[data-text-size="large"] .editor h3{ font-size:23px; }
-    :root[data-text-size="large"] .editor li::before{ top:16.5px; width:7.5px; height:7.5px; }
-    :root[data-text-size="large"] .check-box{ width:22px; height:22px; flex:0 0 22px; margin-top:5px; }
-    :root[data-text-size="large"] .check-item[data-checked="true"] .check-box::after{ left:6.5px; top:3px; width:5.5px; height:10px; }
-    :root[data-text-size="large"] .menu-item{ font-size:19px; padding:15px 18px; }
-    :root[data-text-size="large"] .manage-header{ font-size:20px; }
-    :root[data-text-size="large"] .menu-head-title{ font-size:20.5px; }
-    :root[data-text-size="large"] .backup-action-title{ font-size:18.5px; }
-    :root[data-text-size="large"] .backup-action-sub,
-    :root[data-text-size="large"] .backup-desc,
-    :root[data-text-size="large"] .sync-label{ font-size:15.5px; }
-
-    /* Très grand */
-    :root[data-text-size="xlarge"]{
-      --ts-preview-title:26px;
-      --ts-preview-body:22px;
-    }
-    :root[data-text-size="xlarge"] .brand{ font-size:28px; }
-    :root[data-text-size="xlarge"] .folder-item{ font-size:21px; padding:16px 12px; }
-    :root[data-text-size="xlarge"] .folder-icon{ width:24px; height:24px; flex:0 0 24px; }
-    :root[data-text-size="xlarge"] .folder-icon svg{ width:24px; height:24px; }
+    :root[data-text-size="xlarge"] .brand{ font-size:26px; }
+    :root[data-text-size="xlarge"] .folder-item{ font-size:19px; padding:10px 12px; }
+    :root[data-text-size="xlarge"] .folder-icon{ width:22px; height:22px; flex:0 0 22px; }
+    :root[data-text-size="xlarge"] .folder-icon svg{ width:22px; height:22px; }
     :root[data-text-size="xlarge"] .folder-count,
-    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:16.5px; }
-    :root[data-text-size="xlarge"] .storage-note{ font-size:16.5px; }
-    :root[data-text-size="xlarge"] .list-title{ font-size:27px; }
-    :root[data-text-size="xlarge"] .new-note-btn{ font-size:17.5px; height:46px; }
-    :root[data-text-size="xlarge"] .search-row .search-input{ font-size:19.5px; height:48px; }
-    :root[data-text-size="xlarge"] .dd-btn{ font-size:17.5px; height:46px; }
-    :root[data-text-size="xlarge"] .dd-opt{ font-size:19.5px; padding:14px 14px; }
-    :root[data-text-size="xlarge"] .note-card-title{ font-size:22px; }
-    :root[data-text-size="xlarge"] .note-card-snippet{ font-size:18.5px; }
+    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:15.5px; }
+    :root[data-text-size="xlarge"] .storage-note{ font-size:15.5px; }
+    :root[data-text-size="xlarge"] .list-title{ font-size:25px; }
+    :root[data-text-size="xlarge"] .new-note-btn{ font-size:16.5px; height:44px; }
+    :root[data-text-size="xlarge"] .search-row .search-input{ font-size:18px; height:46px; }
+    :root[data-text-size="xlarge"] .dd-btn{ font-size:16.5px; height:44px; }
+    :root[data-text-size="xlarge"] .dd-opt{ font-size:18px; padding:13px 14px; }
+    :root[data-text-size="xlarge"] .note-card-title{ font-size:20px; }
+    :root[data-text-size="xlarge"] .note-card-snippet{ font-size:17px; }
     :root[data-text-size="xlarge"] .note-card-meta,
     :root[data-text-size="xlarge"] .note-card-folder-badge,
-    :root[data-text-size="xlarge"] .updated-label{ font-size:15.5px; }
-    :root[data-text-size="xlarge"] .title-input{ font-size:32px; }
-    :root[data-text-size="xlarge"] .editor{ font-size:22px; line-height:1.68; }
-    :root[data-text-size="xlarge"] .editor h3{ font-size:26px; }
-    :root[data-text-size="xlarge"] .editor li{ padding-left:30px; }
-    :root[data-text-size="xlarge"] .editor li::before{ top:18.5px; width:8px; height:8px; }
-    :root[data-text-size="xlarge"] .check-box{ width:24px; height:24px; flex:0 0 24px; margin-top:6px; border-radius:7px; }
-    :root[data-text-size="xlarge"] .check-item[data-checked="true"] .check-box::after{ left:7px; top:3px; width:6px; height:11px; border-width:0 2.3px 2.3px 0; }
-    :root[data-text-size="xlarge"] .menu-item{ font-size:21px; padding:16px 18px; }
-    :root[data-text-size="xlarge"] .manage-header{ font-size:21.5px; }
-    :root[data-text-size="xlarge"] .menu-head-title{ font-size:22px; }
-    :root[data-text-size="xlarge"] .backup-action-title{ font-size:20px; }
+    :root[data-text-size="xlarge"] .updated-label{ font-size:14.5px; }
+    :root[data-text-size="xlarge"] .title-input{ font-size:29px; }
+    :root[data-text-size="xlarge"] .editor{ font-size:19.5px; line-height:1.68; }
+    :root[data-text-size="xlarge"] .editor h3{ font-size:23px; }
+    :root[data-text-size="xlarge"] .editor li::before{ top:16.5px; width:7.5px; height:7.5px; }
+    :root[data-text-size="xlarge"] .check-box{ width:22px; height:22px; flex:0 0 22px; margin-top:5px; }
+    :root[data-text-size="xlarge"] .check-item[data-checked="true"] .check-box::after{ left:6.5px; top:3px; width:5.5px; height:10px; }
+    :root[data-text-size="xlarge"] .menu-item{ font-size:19px; padding:15px 18px; }
+    :root[data-text-size="xlarge"] .manage-header{ font-size:20px; }
+    :root[data-text-size="xlarge"] .menu-head-title{ font-size:20.5px; }
+    :root[data-text-size="xlarge"] .backup-action-title{ font-size:18.5px; }
     :root[data-text-size="xlarge"] .backup-action-sub,
     :root[data-text-size="xlarge"] .backup-desc,
-    :root[data-text-size="xlarge"] .sync-label{ font-size:16.5px; }
-    :root[data-text-size="xlarge"] .modal-box p,
-    :root[data-text-size="xlarge"] .sync-btn-primary,
-    :root[data-text-size="xlarge"] .sync-btn-secondary,
-    :root[data-text-size="xlarge"] .sync-btn-danger,
-    :root[data-text-size="xlarge"] .modal-btn{ font-size:18px; }
+    :root[data-text-size="xlarge"] .sync-label{ font-size:15.5px; }
+  }
+
+  /* ---------- Paramètres unifiés, colonnes redimensionnables PC & mode Focus (v17) ---------- */
+  .sidebar-sep{
+    height:1px;
+    background:rgba(255,255,255,.07);
+    margin:6px 4px 8px;
+  }
+  .settings-error-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:var(--danger);
+    flex:0 0 8px;
+    display:none;
+  }
+  .settings-error-dot.show{ display:inline-block; }
+
+  .settings-box{
+    max-width:440px;
+    padding:0;
+    max-height:86vh;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+  }
+  .settings-tabs{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:4px;
+    padding:10px 14px;
+    border-bottom:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.02);
+    flex:0 0 auto;
+  }
+  .settings-tab{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:8px 8px;
+    border-radius:8px;
+    border:none;
+    background:none;
+    color:var(--muted-onDark);
+    font-family:var(--sans);
+    font-size:13.5px;
+    font-weight:500;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease;
+    white-space:nowrap;
+  }
+  .settings-tab:hover{
+    background:rgba(255,255,255,.06);
+    color:var(--text-onDark);
+  }
+  .settings-tab.active{
+    background:rgba(232,135,30,.16);
+    color:var(--accent);
+    font-weight:600;
+  }
+  .settings-tab .sync-dot{
+    width:7px;
+    height:7px;
+    flex:0 0 7px;
+  }
+  .settings-content{
+    overflow-y:auto;
+    flex:1;
+    min-height:0;
+  }
+  .settings-panel{
+    display:none;
+    padding:14px 16px 18px;
+    flex-direction:column;
+    gap:14px;
+  }
+  .settings-panel.active{ display:flex; }
+  .settings-section{
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+  }
+  .settings-section-title{
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.35px;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .settings-divider{
+    height:1px;
+    background:rgba(255,255,255,.08);
+    margin:2px 0;
+  }
+  .width-options{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:8px;
+  }
+  .width-opt-btn{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    padding:10px 8px;
+    border-radius:10px;
+    background:rgba(255,255,255,.05);
+    border:1.5px solid rgba(255,255,255,.1);
+    color:var(--text-onDark);
+    cursor:pointer;
+    font-family:var(--sans);
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .width-opt-btn:hover{ background:rgba(255,255,255,.09); }
+  .width-opt-btn.active{
+    background:rgba(232,135,30,.16);
+    border-color:var(--accent);
+  }
+  .width-opt-bars{
+    width:38px;
+    height:16px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:3px;
+  }
+  .width-opt-bars span{
+    display:block;
+    height:2.5px;
+    border-radius:99px;
+    background:currentColor;
+    opacity:.75;
+  }
+  .width-opt-btn.active .width-opt-bars span{ color:var(--accent); opacity:1; }
+  .width-opt-label{
+    font-size:12.5px;
+    color:var(--muted-onDark);
+    font-weight:500;
+  }
+  .width-opt-btn.active .width-opt-label{ color:var(--accent); }
+
+  /* Bouton options dans l'en-tête de l'éditeur */
+  .editor-more-btn{
+    flex:0 0 auto;
+    width:34px;
+    height:34px;
+    border-radius:8px;
+    border:none;
+    background:none;
+    color:var(--muted-onDark);
+    cursor:pointer;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    margin-right:-4px;
+  }
+  .editor-more-btn:hover{ background:rgba(255,255,255,.08); color:var(--text-onDark); }
+  .editor-more-btn svg{ width:19px; height:19px; }
+
+  /* Poignées de redimensionnement & Mode Focus (uniquement sur PC >= 900px) */
+  .col-resizer{ display:none; }
+  .focus-btn{ display:none; }
+
+  @media (min-width: 900px){
+    .pane-folders, .pane-list{
+      border-right:none;
+    }
+    .col-resizer{
+      display:block;
+      width:7px;
+      flex:0 0 7px;
+      margin:0 -3px;
+      position:relative;
+      z-index:12;
+      cursor:col-resize;
+      background:transparent;
+      user-select:none;
+    }
+    .col-resizer::after{
+      content:'';
+      position:absolute;
+      top:0;
+      bottom:0;
+      left:3px;
+      width:1px;
+      background:rgba(255,255,255,.06);
+      transition:background .15s ease, width .15s ease, left .15s ease;
+    }
+    .col-resizer:hover::after,
+    .col-resizer.is-resizing::after{
+      background:rgba(232,135,30,.75);
+      width:2px;
+      left:2.5px;
+    }
+    body.is-col-resizing,
+    body.is-col-resizing *{
+      cursor:col-resize !important;
+      user-select:none !important;
+    }
+
+    /* Mode Focus sur PC */
+    .focus-btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+      width:34px;
+      height:34px;
+      border-radius:8px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.05);
+      color:var(--muted-onDark);
+      cursor:pointer;
+      padding:0;
+      transition:background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .focus-btn:hover{
+      background:rgba(255,255,255,.1);
+      color:var(--text-onDark);
+    }
+    .focus-btn.is-active{
+      background:rgba(232,135,30,.18);
+      border-color:rgba(232,135,30,.55);
+      color:var(--accent);
+    }
+    .focus-btn svg{ width:18px; height:18px; display:block; }
+
+    body.focus-mode .pane-folders,
+    body.focus-mode .pane-list,
+    body.focus-mode .col-resizer{
+      display:none !important;
+    }
+
+    /* Largeur de la zone d'écriture sur PC */
+    :root[data-editor-width="normal"] .editor-top-inner,
+    :root[data-editor-width="normal"] .page{
+      max-width:680px;
+    }
+    :root[data-editor-width="wide"] .editor-top-inner,
+    :root[data-editor-width="wide"] .page{
+      max-width:920px;
+    }
+    :root[data-editor-width="full"] .editor-top-inner,
+    :root[data-editor-width="full"] .page{
+      max-width:100%;
+    }
+  }
+
+  @media (max-width: 899px){
+    .pc-only{ display:none !important; }
+    .settings-box{ max-width:none; border-radius:18px !important; }
+    .settings-tabs{ padding:10px 12px; gap:6px; }
+    .settings-tab{ padding:10px 6px; font-size:15px; }
+    .settings-section-title{ font-size:13px; }
+    .editor-more-btn{ width:38px; height:38px; }
+    .editor-more-btn svg{ width:21px; height:21px; }
   }
 
 
-  /* ---------- Espacement vertical légèrement resserré dans le menu dossiers (v15) ---------- */
+  /* ---------- Boutons icônes d'en-tête (Proposition 1 : Dossier+ & Crayon) (v18) ---------- */
+  .header-actions{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    flex:0 0 auto;
+  }
+  .hdr-icon-btn{
+    width:34px;
+    height:34px;
+    padding:0;
+    border-radius:9px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex:0 0 auto;
+    transition:background .15s ease, filter .15s ease, border-color .15s ease;
+  }
+  .hdr-icon-btn svg{
+    width:19px;
+    height:19px;
+    display:block;
+  }
+  .hdr-icon-ghost{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.14);
+    color:var(--text-onDark);
+  }
+  .hdr-icon-ghost:hover{
+    background:rgba(255,255,255,.12);
+    border-color:rgba(255,255,255,.22);
+  }
+  .hdr-icon-primary{
+    background:var(--accent);
+    border:none;
+    color:var(--accent-ink);
+  }
+  .hdr-icon-primary:hover{
+    filter:brightness(1.06);
+  }
+  .quick-note-mobile{
+    display:none;
+  }
+
   @media (max-width: 899px){
-    .folder-list{
-      gap:2px;
+    /* Alignement strict au pixel entre l'en-tête Dossiers et l'en-tête Liste */
+    .pane-folders{
+      padding:18px 16px 20px;
     }
-    .folder-item{
-      padding:9px 12px;
+    .folders-header{
+      min-height:40px;
+      margin-bottom:2px;
     }
-    :root[data-text-size="normal"] .folder-item{
-      padding:9px 12px;
+    .list-header{
+      padding:18px 16px 12px;
     }
-    :root[data-text-size="large"] .folder-item{
-      padding:10px 12px;
+    .list-title-row{
+      min-height:40px;
     }
-    :root[data-text-size="xlarge"] .folder-item{
-      padding:11px 12px;
+    .hdr-icon-btn{
+      width:38px;
+      height:38px;
+      border-radius:10px;
     }
-    :root[data-text-size] .folder-item.backup-row{
-      padding-bottom:13px;
-      margin-bottom:6px;
+    .hdr-icon-btn svg{
+      width:21px;
+      height:21px;
+    }
+    .quick-note-mobile{
+      display:inline-flex;
     }
   }
 
@@ -1684,7 +2026,10 @@
   <div class="pane-folders">
     <div class="folders-header">
       <div class="brand">Notes</div>
-      <button class="new-note-btn" id="newFolderBtn">+ Dossier</button>
+      <div class="header-actions">
+        <button class="hdr-icon-btn hdr-icon-ghost" id="newFolderBtn" type="button" aria-label="Nouveau dossier" title="Nouveau dossier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M12 10.5v5"/><path d="M9.5 13h5"/></svg></button>
+        <button class="hdr-icon-btn hdr-icon-primary quick-note-mobile" id="quickNewNoteBtn" type="button" aria-label="Nouvelle note" title="Nouvelle note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L12.2 15.8 8.5 17l1.2-3.7L18.4 3.6Z"/></svg></button>
+      </div>
     </div>
     <div class="new-folder-row" id="newFolderRow"></div>
     <div class="folder-list" id="folderList"></div>
@@ -1692,12 +2037,14 @@
     <div class="storage-note" id="storageNote" title="Cliquer pour synchroniser ou configurer Google Drive"></div>
   </div>
 
+  <div class="col-resizer" id="resizerFolders" role="separator" aria-orientation="vertical" title="Glisser pour redimensionner · Double-clic pour réinitialiser"></div>
+
   <div class="pane-list">
     <div class="list-header">
       <div class="list-title-row">
         <button class="back-btn" id="backToFolders" aria-label="Retour aux dossiers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="list-title" id="listTitle">Toutes les notes</div>
-        <button class="new-note-btn" id="newNoteBtn">+ Note</button>
+        <button class="hdr-icon-btn hdr-icon-primary" id="newNoteBtn" type="button" aria-label="Nouvelle note" title="Nouvelle note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L12.2 15.8 8.5 17l1.2-3.7L18.4 3.6Z"/></svg></button>
         <button class="new-note-btn" id="emptyTrashBtn" style="display:none; background:var(--danger); color:#fff;">Vider</button>
       </div>
       <div class="search-row" id="searchRow"><div class="search-wrap"><input class="search-input" id="searchInput" placeholder="Rechercher…"><button class="search-clear" id="searchClearBtn" type="button" aria-label="Effacer la recherche" title="Effacer">✕</button></div><div class="sort-wrap"><select class="sort-select" id="sortSelect" aria-label="Trier les notes"><option value="updated">Modifiées</option><option value="created">Créées</option><option value="az">A → Z</option><option value="za">Z → A</option><option value="manual">Manuel</option></select></div></div>
@@ -1705,14 +2052,18 @@
     <div class="note-items" id="noteItems"></div>
   </div>
 
+  <div class="col-resizer" id="resizerList" role="separator" aria-orientation="vertical" title="Glisser pour redimensionner · Double-clic pour réinitialiser"></div>
+
   <div class="pane-editor" id="paneEditor">
     <div class="empty-editor-state" id="emptyEditorState">Sélectionne une note à gauche, ou crée-en une nouvelle.</div>
     <div id="editorContent" style="display:none; flex:1; flex-direction:column; min-height:0;">
       <div class="editor-header">
         <button class="back-btn" id="backToList" aria-label="Retour à la liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="focus-btn" id="focusBtn" type="button" aria-label="Mode Focus" aria-pressed="false" title="Mode Focus (Alt+F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg></button>
         <select id="folderSelect"></select>
         <div class="spacer"></div>
         <div class="updated-label" id="updatedLabel"></div>
+        <button class="editor-more-btn" id="editorMoreBtn" type="button" aria-label="Options de la note" title="Options de la note"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
       </div>
       <div class="editor-top">
         <div class="editor-top-inner">
@@ -1797,6 +2148,10 @@
   const hrBtn = el('hrBtn');
   const linkPill = el('linkPill');
   const linkPillLabel = el('linkPillLabel');
+  const focusBtn = el('focusBtn');
+  const editorMoreBtn = el('editorMoreBtn');
+  const resizerFolders = el('resizerFolders');
+  const resizerList = el('resizerList');
 
   let toastTimer = null;
   function showToast(msg, opts){
@@ -1835,9 +2190,37 @@
     }, opts.duration || 2800);
   }
 
-  /* tri (mémorisé sur cet appareil) */
-  let sortMode = 'updated';
-  try{ const sv = localStorage.getItem('carnet-sort'); if(['updated','created','az','za','manual'].includes(sv)) sortMode = sv; }catch(e){}
+  /* tri mémorisé par dossier sur cet appareil */
+  const FOLDER_SORTS_KEY = 'notes-folder-sorts-v1';
+  const VALID_SORTS = ['updated','created','az','za','manual'];
+  let defaultSortMode = 'updated';
+  try{
+    const sv = localStorage.getItem('carnet-sort');
+    if(VALID_SORTS.includes(sv)) defaultSortMode = sv;
+  }catch(e){}
+  let folderSorts = {};
+  try{
+    const rawFs = localStorage.getItem(FOLDER_SORTS_KEY);
+    if(rawFs){
+      const parsed = JSON.parse(rawFs);
+      if(parsed && typeof parsed === 'object') folderSorts = parsed;
+    }
+  }catch(e){}
+  function getSortModeForFolder(folderId){
+    const key = folderId || 'all';
+    const v = folderSorts[key];
+    return VALID_SORTS.includes(v) ? v : defaultSortMode;
+  }
+  function saveFolderSort(folderId, mode){
+    if(!VALID_SORTS.includes(mode)) return;
+    folderSorts[folderId || 'all'] = mode;
+    defaultSortMode = mode;
+    try{
+      localStorage.setItem(FOLDER_SORTS_KEY, JSON.stringify(folderSorts));
+      localStorage.setItem('carnet-sort', mode);
+    }catch(e){}
+  }
+  let sortMode = getSortModeForFolder(currentFolderId);
   sortSelect.value = sortMode;
 
   /* taille du texte (mémorisée par appareil : Normal / Grand / Très grand) */
@@ -1855,10 +2238,66 @@
     if(persist){
       try{ localStorage.setItem(TEXT_SIZE_KEY, mode); }catch(e){}
     }
-    const badge = document.getElementById('textSizeBadge');
-    if(badge) badge.textContent = TEXT_SIZE_LABELS[mode] || 'Normal';
   }
   applyTextSize(textSize, false);
+
+  /* largeur de l'éditeur sur PC (Normale / Large / Pleine) */
+  const EDITOR_WIDTH_KEY = 'notes-editor-width-v1';
+  let editorWidth = 'normal';
+  try{
+    const savedEw = localStorage.getItem(EDITOR_WIDTH_KEY);
+    if(['normal','wide','full'].includes(savedEw)) editorWidth = savedEw;
+  }catch(e){}
+  function applyEditorWidth(mode, persist){
+    if(!['normal','wide','full'].includes(mode)) mode = 'normal';
+    editorWidth = mode;
+    document.documentElement.setAttribute('data-editor-width', mode);
+    if(persist){
+      try{ localStorage.setItem(EDITOR_WIDTH_KEY, mode); }catch(e){}
+    }
+  }
+  applyEditorWidth(editorWidth, false);
+
+  /* largeurs des colonnes sur PC (mémorisées par appareil) */
+  const COL_WIDTHS_KEY = 'notes-col-widths-v1';
+  const DEFAULT_COL_WIDTHS = { folders: 250, list: 300 };
+  const COL_BOUNDS = { folders: [180, 380], list: [240, 500] };
+  let colWidths = { ...DEFAULT_COL_WIDTHS };
+  try{
+    const rawCw = localStorage.getItem(COL_WIDTHS_KEY);
+    if(rawCw){
+      const parsed = JSON.parse(rawCw);
+      if(parsed && typeof parsed.folders === 'number') colWidths.folders = Math.max(COL_BOUNDS.folders[0], Math.min(COL_BOUNDS.folders[1], Math.round(parsed.folders)));
+      if(parsed && typeof parsed.list === 'number') colWidths.list = Math.max(COL_BOUNDS.list[0], Math.min(COL_BOUNDS.list[1], Math.round(parsed.list)));
+    }
+  }catch(e){}
+  function applyColumnWidths(){
+    if(window.innerWidth < 900){
+      paneFolders.style.width = '';
+      paneFolders.style.flex = '';
+      paneList.style.width = '';
+      paneList.style.flex = '';
+      return;
+    }
+    const maxTotal = Math.max(440, window.innerWidth - 340);
+    let fw = Math.max(COL_BOUNDS.folders[0], Math.min(COL_BOUNDS.folders[1], colWidths.folders));
+    let lw = Math.max(COL_BOUNDS.list[0], Math.min(COL_BOUNDS.list[1], colWidths.list));
+    if(fw + lw > maxTotal){
+      const excess = (fw + lw) - maxTotal;
+      const takeL = Math.min(excess, Math.max(0, lw - COL_BOUNDS.list[0]));
+      lw -= takeL;
+      const takeF = Math.min(excess - takeL, Math.max(0, fw - COL_BOUNDS.folders[0]));
+      fw -= takeF;
+    }
+    paneFolders.style.width = fw + 'px';
+    paneFolders.style.flex = `0 0 ${fw}px`;
+    paneList.style.width = lw + 'px';
+    paneList.style.flex = `0 0 ${lw}px`;
+  }
+  function saveColumnWidths(){
+    try{ localStorage.setItem(COL_WIDTHS_KEY, JSON.stringify(colWidths)); }catch(e){}
+  }
+  applyColumnWidths();
 
   function uid(){ return 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
 
@@ -1905,43 +2344,148 @@
     expandedColorFolderId = null;
   }
 
-  function openTextSizeModal(){
-    if(document.getElementById('textSizeModal')) return;
+  function closeSettingsModal(){
+    const m = document.getElementById('settingsModal');
+    if(m) m.remove();
+  }
+
+  function openSettingsModal(initialTab){
+    const tab = ['display','sync','backup'].includes(initialTab) ? initialTab : 'display';
+    const existing = document.getElementById('settingsModal');
+    if(existing){
+      const tabBtn = existing.querySelector(`.settings-tab[data-tab="${tab}"]`);
+      if(tabBtn) tabBtn.click();
+      return;
+    }
+    const configured = isSyncConfigured();
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
-    backdrop.id = 'textSizeModal';
+    backdrop.id = 'settingsModal';
     backdrop.innerHTML = `
-      <div class="modal-box text-size-box">
+      <div class="modal-box settings-box">
         <div class="manage-header">
-          <span>Taille du texte</span>
-          <button class="icon-btn" id="closeTextSizeBtn" aria-label="Fermer">✕</button>
+          <span>Paramètres</span>
+          <button class="icon-btn" id="closeSettingsBtn" aria-label="Fermer">✕</button>
         </div>
-        <div class="text-size-body">
-          <p class="backup-desc">Ajuste la taille des menus et du contenu des notes sur cet appareil.</p>
-          <div class="text-size-options" role="radiogroup" aria-label="Taille du texte">
-            <button class="ts-opt-btn${textSize === 'normal' ? ' active' : ''}" type="button" data-size="normal" aria-pressed="${textSize === 'normal'}">
-              <span class="ts-opt-sample" style="font-size:17px;">Aa</span>
-              <span class="ts-opt-label">Normal</span>
-            </button>
-            <button class="ts-opt-btn${textSize === 'large' ? ' active' : ''}" type="button" data-size="large" aria-pressed="${textSize === 'large'}">
-              <span class="ts-opt-sample" style="font-size:21px;">Aa</span>
-              <span class="ts-opt-label">Grand</span>
-            </button>
-            <button class="ts-opt-btn${textSize === 'xlarge' ? ' active' : ''}" type="button" data-size="xlarge" aria-pressed="${textSize === 'xlarge'}">
-              <span class="ts-opt-sample" style="font-size:25px;">Aa</span>
-              <span class="ts-opt-label">Très grand</span>
-            </button>
+        <div class="settings-tabs" role="tablist">
+          <button class="settings-tab${tab === 'display' ? ' active' : ''}" type="button" role="tab" data-tab="display" aria-selected="${tab === 'display'}">Affichage</button>
+          <button class="settings-tab${tab === 'sync' ? ' active' : ''}" type="button" role="tab" data-tab="sync" aria-selected="${tab === 'sync'}"><span>Drive</span><span class="sync-dot" id="settingsSyncDot"></span></button>
+          <button class="settings-tab${tab === 'backup' ? ' active' : ''}" type="button" role="tab" data-tab="backup" aria-selected="${tab === 'backup'}">Sauvegarde</button>
+        </div>
+        <div class="settings-content">
+          <div class="settings-panel${tab === 'display' ? ' active' : ''}" data-panel="display">
+            <div class="settings-section">
+              <div class="settings-section-title">Taille du texte</div>
+              <p class="backup-desc">Ajuste la taille des menus et du contenu des notes sur cet appareil.</p>
+              <div class="text-size-options" role="radiogroup" aria-label="Taille du texte">
+                <button class="ts-opt-btn${textSize === 'normal' ? ' active' : ''}" type="button" data-size="normal" aria-pressed="${textSize === 'normal'}">
+                  <span class="ts-opt-sample" style="font-size:17px;">Aa</span>
+                  <span class="ts-opt-label">Normal</span>
+                </button>
+                <button class="ts-opt-btn${textSize === 'large' ? ' active' : ''}" type="button" data-size="large" aria-pressed="${textSize === 'large'}">
+                  <span class="ts-opt-sample" style="font-size:21px;">Aa</span>
+                  <span class="ts-opt-label">Grand</span>
+                </button>
+                <button class="ts-opt-btn${textSize === 'xlarge' ? ' active' : ''}" type="button" data-size="xlarge" aria-pressed="${textSize === 'xlarge'}">
+                  <span class="ts-opt-sample" style="font-size:25px;">Aa</span>
+                  <span class="ts-opt-label">Très grand</span>
+                </button>
+              </div>
+              <div class="ts-preview">
+                <div class="ts-preview-title">Aperçu d’une note</div>
+                <p class="ts-preview-text">Voici la taille d’affichage de tes menus et du texte de tes notes sur cet écran.</p>
+              </div>
+            </div>
+            <div class="settings-divider pc-only"></div>
+            <div class="settings-section pc-only">
+              <div class="settings-section-title">Largeur de l’éditeur (PC)</div>
+              <div class="width-options" role="radiogroup" aria-label="Largeur de l'éditeur">
+                <button class="width-opt-btn${editorWidth === 'normal' ? ' active' : ''}" type="button" data-width="normal" aria-pressed="${editorWidth === 'normal'}">
+                  <span class="width-opt-bars"><span style="width:18px;"></span><span style="width:18px;"></span><span style="width:12px;"></span></span>
+                  <span class="width-opt-label">Normale</span>
+                </button>
+                <button class="width-opt-btn${editorWidth === 'wide' ? ' active' : ''}" type="button" data-width="wide" aria-pressed="${editorWidth === 'wide'}">
+                  <span class="width-opt-bars"><span style="width:28px;"></span><span style="width:28px;"></span><span style="width:20px;"></span></span>
+                  <span class="width-opt-label">Large</span>
+                </button>
+                <button class="width-opt-btn${editorWidth === 'full' ? ' active' : ''}" type="button" data-width="full" aria-pressed="${editorWidth === 'full'}">
+                  <span class="width-opt-bars"><span style="width:38px;"></span><span style="width:38px;"></span><span style="width:28px;"></span></span>
+                  <span class="width-opt-label">Pleine</span>
+                </button>
+              </div>
+              <p class="backup-desc">Astuce : glisse la bordure entre les colonnes sur PC pour les redimensionner, ou double-clique dessus pour réinitialiser.</p>
+            </div>
           </div>
-          <div class="ts-preview">
-            <div class="ts-preview-title">Aperçu d’une note</div>
-            <p class="ts-preview-text">Voici la taille d’affichage de tes menus et du texte de tes notes sur cet écran.</p>
+
+          <div class="settings-panel${tab === 'sync' ? ' active' : ''}" data-panel="sync">
+            <p class="backup-desc">Connecte ton script Google Apps Script personnel pour synchroniser automatiquement tes notes dans <strong>Notes/notes-data.json</strong> sur Google Drive entre ton PC et ton smartphone.</p>
+            <div class="sync-field">
+              <label class="sync-label" for="syncUrlInput">URL de l’application Web Apps Script</label>
+              <input class="sync-input" id="syncUrlInput" type="url" placeholder="https://script.google.com/macros/s/…/exec" value="${escapeHtml(syncConfig.scriptUrl)}">
+            </div>
+            <div class="sync-field">
+              <label class="sync-label" for="syncKeyInput">Clé secrète</label>
+              <div class="sync-input-wrap">
+                <input class="sync-input" id="syncKeyInput" type="password" placeholder="Ta clé secrète (32+ caractères)" value="${escapeHtml(syncConfig.secretKey)}">
+                <button class="sync-toggle-btn" id="toggleKeyBtn" type="button">Voir</button>
+              </div>
+            </div>
+            <div class="sync-actions">
+              <button class="sync-btn-primary" id="saveSyncBtn" type="button">${configured ? 'Enregistrer et synchroniser' : 'Connecter et synchroniser'}</button>
+              ${configured ? '<button class="sync-btn-danger" id="disconnectSyncBtn" type="button">Déconnecter</button>' : ''}
+            </div>
+            <div class="sync-status-msg" id="syncModalStatus">${configured && syncConfig.lastSyncAt ? 'Dernière synchro : ' + formatDate(syncConfig.lastSyncAt) : ''}</div>
+          </div>
+
+          <div class="settings-panel${tab === 'backup' ? ' active' : ''}" data-panel="backup">
+            <p class="backup-desc">Exporte tes notes dans un fichier JSON ou Markdown, ou restaure une sauvegarde précédente.</p>
+            <button class="backup-action-btn" id="importActionBtn" type="button">
+              <span class="backup-action-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9"/><path d="M6.5 9l3.5 3.5L13.5 9"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>
+              <span class="backup-action-text">
+                <span class="backup-action-title">Importer</span>
+                <span class="backup-action-sub">Restaurer depuis un fichier de sauvegarde</span>
+              </span>
+            </button>
+            <button class="backup-action-btn" id="exportActionBtn" type="button">
+              <span class="backup-action-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V4"/><path d="M6.5 7.5L10 4l3.5 3.5"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>
+              <span class="backup-action-text">
+                <span class="backup-action-title">Sauvegarder (JSON)</span>
+                <span class="backup-action-sub">Télécharger une sauvegarde complète restaurable</span>
+              </span>
+            </button>
+            <button class="backup-action-btn" id="exportMdActionBtn" type="button">
+              <span class="backup-action-icon" style="color:var(--accent);"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5h7.2l3.8 3.8v9.2a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z"/><path d="M11.5 3.5v4h4"/><path d="M7 13v-3.5l1.6 2 1.6-2V13"/><path d="M12.7 9.5V13m0 0-1.2-1.2m1.2 1.2 1.2-1.2"/></svg></span>
+              <span class="backup-action-text">
+                <span class="backup-action-title">Exporter en Markdown (.zip)</span>
+                <span class="backup-action-sub">Un fichier .md par note, classé par dossier</span>
+              </span>
+            </button>
+            <div class="backup-status" id="backupStatus"></div>
           </div>
         </div>
       </div>`;
     document.body.appendChild(backdrop);
-    const close = () => { backdrop.remove(); };
+
+    const close = () => { closeSettingsModal(); };
     backdrop.addEventListener('click', (e) => { if(e.target === backdrop) close(); });
-    document.getElementById('closeTextSizeBtn').addEventListener('click', close);
+    document.getElementById('closeSettingsBtn').addEventListener('click', close);
+
+    // Onglets
+    backdrop.querySelectorAll('.settings-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        backdrop.querySelectorAll('.settings-tab').forEach(b => {
+          const on = b.dataset.tab === target;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        backdrop.querySelectorAll('.settings-panel').forEach(p => {
+          p.classList.toggle('active', p.dataset.panel === target);
+        });
+      });
+    });
+
+    // Taille du texte
     backdrop.querySelectorAll('.ts-opt-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const size = btn.dataset.size;
@@ -1953,6 +2497,77 @@
         });
       });
     });
+
+    // Largeur de l'éditeur (PC)
+    backdrop.querySelectorAll('.width-opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const w = btn.dataset.width;
+        applyEditorWidth(w, true);
+        backdrop.querySelectorAll('.width-opt-btn').forEach(b => {
+          const isAct = b.dataset.width === w;
+          b.classList.toggle('active', isAct);
+          b.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+        });
+      });
+    });
+
+    // Synchronisation Drive
+    const urlInput = document.getElementById('syncUrlInput');
+    const keyInput = document.getElementById('syncKeyInput');
+    const toggleBtn = document.getElementById('toggleKeyBtn');
+    const saveBtn = document.getElementById('saveSyncBtn');
+
+    toggleBtn.addEventListener('click', () => {
+      const hidden = keyInput.type === 'password';
+      keyInput.type = hidden ? 'text' : 'password';
+      toggleBtn.textContent = hidden ? 'Masquer' : 'Voir';
+    });
+
+    saveBtn.addEventListener('click', async () => {
+      const url = urlInput.value.trim();
+      const key = keyInput.value.trim();
+      if(!url || !url.startsWith('https://script.google.com/')){
+        setSyncModalStatus('Indique une URL valide commençant par https://script.google.com/', 'error');
+        return;
+      }
+      if(!key || key.length < 16){
+        setSyncModalStatus('La clé secrète doit contenir au moins 16 caractères (32 recommandés).', 'error');
+        return;
+      }
+      syncConfig.scriptUrl = url;
+      syncConfig.secretKey = key;
+      saveSyncConfig();
+      saveBtn.disabled = true;
+      setSyncModalStatus('Connexion et synchronisation en cours…');
+      const result = await syncNow();
+      saveBtn.disabled = false;
+      if(result.ok){
+        setSyncModalStatus('Synchronisation réussie ! Tes notes sont synchronisées avec Google Drive.', 'ok');
+      } else {
+        setSyncModalStatus('Échec : ' + (result.error || 'vérifie l’URL, la clé secrète et les permissions du déploiement.'), 'error');
+      }
+    });
+
+    const disconnectBtn = document.getElementById('disconnectSyncBtn');
+    if(disconnectBtn){
+      disconnectBtn.addEventListener('click', () => {
+        showConfirm('Déconnecter Google Drive sur cet appareil ? Tes notes locales et ton fichier Drive seront conservés.', 'Déconnecter', () => {
+          syncConfig = { scriptUrl:'', secretKey:'', lastSyncAt:0 };
+          saveSyncConfig();
+          syncState = 'local';
+          syncErrorMsg = '';
+          updateSyncIndicators();
+          close();
+        });
+      });
+    }
+
+    // Sauvegarde
+    document.getElementById('importActionBtn').addEventListener('click', triggerImport);
+    document.getElementById('exportActionBtn').addEventListener('click', exportBackup);
+    document.getElementById('exportMdActionBtn').addEventListener('click', exportMarkdownZip);
+
+    updateSyncIndicators();
   }
 
   /* ---------------- synchronisation Google Drive (Apps Script) ---------------- */
@@ -2065,8 +2680,10 @@
       }
     }
     storageNote.innerHTML = `<span class="sync-dot ${dotClass}"></span><span class="storage-note-text">${escapeHtml(label)}</span>`;
-    const rowDot = document.getElementById('syncRowDot');
-    if(rowDot) rowDot.className = 'sync-dot ' + dotClass;
+    const settingsDot = document.getElementById('settingsSyncDot');
+    if(settingsDot) settingsDot.className = 'sync-dot ' + dotClass;
+    const errDot = document.getElementById('settingsErrorDot');
+    if(errDot) errDot.classList.toggle('show', dotClass === 'error');
   }
 
   function scheduleSync(delayMs){
@@ -2203,92 +2820,7 @@
   }
 
   function openSyncModal(){
-    if(document.getElementById('syncModal')) return;
-    const configured = isSyncConfigured();
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop';
-    backdrop.id = 'syncModal';
-    backdrop.innerHTML = `
-      <div class="modal-box sync-box">
-        <div class="manage-header">
-          <span>Synchronisation Google Drive</span>
-          <button class="icon-btn" id="closeSyncBtn">✕</button>
-        </div>
-        <div class="sync-body">
-          <p class="backup-desc">Connecte ton script Google Apps Script personnel pour synchroniser automatiquement tes notes dans <strong>Notes/notes-data.json</strong> sur Google Drive entre ton PC et ton smartphone.</p>
-          <div class="sync-field">
-            <label class="sync-label" for="syncUrlInput">URL de l’application Web Apps Script</label>
-            <input class="sync-input" id="syncUrlInput" type="url" placeholder="https://script.google.com/macros/s/…/exec" value="${escapeHtml(syncConfig.scriptUrl)}">
-          </div>
-          <div class="sync-field">
-            <label class="sync-label" for="syncKeyInput">Clé secrète</label>
-            <div class="sync-input-wrap">
-              <input class="sync-input" id="syncKeyInput" type="password" placeholder="Ta clé secrète (32+ caractères)" value="${escapeHtml(syncConfig.secretKey)}">
-              <button class="sync-toggle-btn" id="toggleKeyBtn" type="button">Voir</button>
-            </div>
-          </div>
-          <div class="sync-actions">
-            <button class="sync-btn-primary" id="saveSyncBtn" type="button">${configured ? 'Enregistrer et synchroniser' : 'Connecter et synchroniser'}</button>
-            ${configured ? '<button class="sync-btn-danger" id="disconnectSyncBtn" type="button">Déconnecter</button>' : ''}
-          </div>
-          <div class="sync-status-msg" id="syncModalStatus">${configured && syncConfig.lastSyncAt ? 'Dernière synchro : ' + formatDate(syncConfig.lastSyncAt) : ''}</div>
-        </div>
-      </div>`;
-    document.body.appendChild(backdrop);
-
-    const close = () => { backdrop.remove(); };
-    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) close(); });
-    document.getElementById('closeSyncBtn').addEventListener('click', close);
-
-    const urlInput = document.getElementById('syncUrlInput');
-    const keyInput = document.getElementById('syncKeyInput');
-    const toggleBtn = document.getElementById('toggleKeyBtn');
-    const saveBtn = document.getElementById('saveSyncBtn');
-
-    toggleBtn.addEventListener('click', () => {
-      const hidden = keyInput.type === 'password';
-      keyInput.type = hidden ? 'text' : 'password';
-      toggleBtn.textContent = hidden ? 'Masquer' : 'Voir';
-    });
-
-    saveBtn.addEventListener('click', async () => {
-      const url = urlInput.value.trim();
-      const key = keyInput.value.trim();
-      if(!url || !url.startsWith('https://script.google.com/')){
-        setSyncModalStatus('Indique une URL valide commençant par https://script.google.com/', 'error');
-        return;
-      }
-      if(!key || key.length < 16){
-        setSyncModalStatus('La clé secrète doit contenir au moins 16 caractères (32 recommandés).', 'error');
-        return;
-      }
-      syncConfig.scriptUrl = url;
-      syncConfig.secretKey = key;
-      saveSyncConfig();
-      saveBtn.disabled = true;
-      setSyncModalStatus('Connexion et synchronisation en cours…');
-      const result = await syncNow();
-      saveBtn.disabled = false;
-      if(result.ok){
-        setSyncModalStatus('Synchronisation réussie ! Tes notes sont synchronisées avec Google Drive.', 'ok');
-      } else {
-        setSyncModalStatus('Échec : ' + (result.error || 'vérifie l’URL, la clé secrète et les permissions du déploiement.'), 'error');
-      }
-    });
-
-    const disconnectBtn = document.getElementById('disconnectSyncBtn');
-    if(disconnectBtn){
-      disconnectBtn.addEventListener('click', () => {
-        showConfirm('Déconnecter Google Drive sur cet appareil ? Tes notes locales et ton fichier Drive seront conservés.', 'Déconnecter', () => {
-          syncConfig = { scriptUrl:'', secretKey:'', lastSyncAt:0 };
-          saveSyncConfig();
-          syncState = 'local';
-          syncErrorMsg = '';
-          updateSyncIndicators();
-          close();
-        });
-      });
-    }
+    openSettingsModal('sync');
   }
 
   storageNote.addEventListener('click', () => {
@@ -2311,53 +2843,11 @@
   }
 
   function openBackupModal(){
-    if(document.getElementById('backupModal')) return;
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop';
-    backdrop.id = 'backupModal';
-    backdrop.innerHTML = `
-      <div class="modal-box backup-box">
-        <div class="manage-header">
-          <span>Sauvegarde</span>
-          <button class="icon-btn" id="closeBackupBtn">✕</button>
-        </div>
-        <div class="backup-body">
-          <p class="backup-desc">Exporte tes notes dans un fichier JSON, ou restaure une sauvegarde précédente.</p>
-          <button class="backup-action-btn" id="importActionBtn">
-            <span class="backup-action-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9"/><path d="M6.5 9l3.5 3.5L13.5 9"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>
-            <span class="backup-action-text">
-              <span class="backup-action-title">Importer</span>
-              <span class="backup-action-sub">Restaurer depuis un fichier de sauvegarde</span>
-            </span>
-          </button>
-          <button class="backup-action-btn" id="exportActionBtn">
-            <span class="backup-action-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13V4"/><path d="M6.5 7.5L10 4l3.5 3.5"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>
-            <span class="backup-action-text">
-              <span class="backup-action-title">Sauvegarder (JSON)</span>
-              <span class="backup-action-sub">Télécharger une sauvegarde complète restaurable</span>
-            </span>
-          </button>
-          <button class="backup-action-btn" id="exportMdActionBtn">
-            <span class="backup-action-icon" style="color:var(--accent);"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3.5h7.2l3.8 3.8v9.2a1 1 0 0 1-1 1h-10a1 1 0 0 1-1-1v-12a1 1 0 0 1 1-1Z"/><path d="M11.5 3.5v4h4"/><path d="M7 13v-3.5l1.6 2 1.6-2V13"/><path d="M12.7 9.5V13m0 0-1.2-1.2m1.2 1.2 1.2-1.2"/></svg></span>
-            <span class="backup-action-text">
-              <span class="backup-action-title">Exporter en Markdown (.zip)</span>
-              <span class="backup-action-sub">Un fichier .md par note, classé par dossier</span>
-            </span>
-          </button>
-          <div class="backup-status" id="backupStatus"></div>
-        </div>
-      </div>`;
-    document.body.appendChild(backdrop);
-    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeBackupModal(); });
-    document.getElementById('closeBackupBtn').addEventListener('click', closeBackupModal);
-    document.getElementById('importActionBtn').addEventListener('click', triggerImport);
-    document.getElementById('exportActionBtn').addEventListener('click', exportBackup);
-    document.getElementById('exportMdActionBtn').addEventListener('click', exportMarkdownZip);
+    openSettingsModal('backup');
   }
 
   function closeBackupModal(){
-    const m = document.getElementById('backupModal');
-    if(m) m.remove();
+    closeSettingsModal();
   }
 
   async function exportBackup(){
@@ -2948,6 +3438,7 @@
       }
     });
     folders = folders.filter(f => f.id !== id);
+    if(folderSorts[id]){ delete folderSorts[id]; try{ localStorage.setItem(FOLDER_SORTS_KEY, JSON.stringify(folderSorts)); }catch(e){} }
     deletedIds.folders[id] = now;
     if(currentFolderId === id) selectFolder('all');
     localRevision++;
@@ -3022,10 +3513,13 @@
     reorderNoteInVisibleGroup(id, idx + delta);
   }
 
-  function createNote(){
+  function createNote(opts){
+    opts = opts || {};
     flushPendingSave({ skipSync: true });
     const virtualFolders = ['all','none','favorites','trash'];
-    const folderId = virtualFolders.includes(currentFolderId) ? null : currentFolderId;
+    const folderId = (opts.folderId !== undefined)
+      ? opts.folderId
+      : (virtualFolders.includes(currentFolderId) ? null : currentFolderId);
     const now = Date.now();
     const id = uid();
     notes.unshift({ id, title:'', content:'', folderId, pinned:false, trashed:false, order: nextTopNoteOrder(), createdAt: now, updatedAt: now, syncAt: now });
@@ -3142,6 +3636,32 @@
     }
   }
 
+  function uncheckAllInNote(id){
+    flushPendingSave({ skipSync: true });
+    const n = notes.find(x => x.id === id);
+    if(!n || n.trashed) return;
+    const prevHtml = (selectedNoteId === id) ? editor.innerHTML : (n.content || '');
+    const tmp = document.createElement('div');
+    tmp.innerHTML = prevHtml;
+    const checkedItems = tmp.querySelectorAll('.check-item[data-checked="true"]');
+    if(!checkedItems.length) return;
+    checkedItems.forEach(item => { item.dataset.checked = 'false'; });
+    const nextHtml = tmp.innerHTML;
+    if(selectedNoteId === id){
+      editor.innerHTML = nextHtml;
+    }
+    updateNote(id, { content: nextHtml }, { immediate: true });
+    showToast('Toutes les cases ont été décochées', {
+      actionLabel: 'Annuler',
+      duration: 5000,
+      onAction: () => {
+        if(selectedNoteId === id) editor.innerHTML = prevHtml;
+        updateNote(id, { content: prevHtml }, { immediate: true });
+        showToast('Cases rétablies');
+      }
+    });
+  }
+
   function emptyTrash(){
     const now = Date.now();
     const curTrashed = selectedNoteId && notes.some(n => n.id === selectedNoteId && n.trashed);
@@ -3174,10 +3694,13 @@
     ];
     fixed.forEach(f => folderListEl.appendChild(makeFolderRow(f, false)));
     folderListEl.appendChild(makeManageRow());
-    folderListEl.appendChild(makeTextSizeRow());
-    folderListEl.appendChild(makeSyncRow());
+    folderListEl.appendChild(makeSettingsRow());
     if(deferredInstallPrompt) folderListEl.appendChild(makeInstallRow());
-    folderListEl.appendChild(makeBackupRow());
+    if(folders.length > 0){
+      const sep = document.createElement('div');
+      sep.className = 'sidebar-sep';
+      folderListEl.appendChild(sep);
+    }
 
     folders.forEach(f => {
       const count = notes.filter(n => n.folderId === f.id && !n.trashed).length;
@@ -3213,34 +3736,22 @@
     const row = document.createElement('div');
     row.className = 'folder-item manage-folders-row';
     row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.7"/><path d="M10 3v2.1M10 14.9V17M17 10h-2.1M5.1 10H3M15 5l-1.5 1.5M6.5 13.5L5 15M15 15l-1.5-1.5M6.5 6.5L5 5"/></svg></span>
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 4.8A1.7 1.7 0 0 1 4.3 3.1h3.5l1.6 1.8h6.3a1.7 1.7 0 0 1 1.7 1.7v2.4"/><path d="M2.6 4.8v10.4a1.7 1.7 0 0 0 1.7 1.7h5.2"/><path d="M12.2 15.8l4.5-4.5a1.2 1.2 0 0 1 1.7 1.7l-4.5 4.5-2.4.7.7-2.4Z"/></svg></span>
       <span class="folder-name">Gérer les dossiers</span>
     `;
     row.addEventListener('click', openManageFoldersModal);
     return row;
   }
 
-  function makeTextSizeRow(){
+  function makeSettingsRow(){
     const row = document.createElement('div');
     row.className = 'folder-item';
     row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.9L6.5 3.1h.4l4 13.8"/><path d="M3.8 12.8h5.8"/><path d="M12.9 9.7c.6-.8 1.4-1.2 2.3-1.2 1.4 0 2.3.9 2.3 2.4v6"/><path d="M17.5 12.7c-1.2-.3-2.6-.2-3.5.4-.7.5-1.1 1.1-1.1 1.9 0 1 .8 1.9 1.9 1.9 1.2 0 2.2-.8 2.7-1.8"/></svg></span>
-      <span class="folder-name">Taille du texte</span>
-      <span class="folder-value-badge" id="textSizeBadge">${TEXT_SIZE_LABELS[textSize] || 'Normal'}</span>
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.7"/><path d="M10 3v2.1M10 14.9V17M17 10h-2.1M5.1 10H3M15 5l-1.5 1.5M6.5 13.5L5 15M15 15l-1.5-1.5M6.5 6.5L5 5"/></svg></span>
+      <span class="folder-name">Paramètres</span>
+      <span class="settings-error-dot" id="settingsErrorDot"></span>
     `;
-    row.addEventListener('click', openTextSizeModal);
-    return row;
-  }
-
-  function makeSyncRow(){
-    const row = document.createElement('div');
-    row.className = 'folder-item';
-    row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 0 1-12 4.95"/><path d="M3 10a7 7 0 0 1 12-4.95"/><path d="M15.4 2.9v2.6h-2.6"/><path d="M4.6 17.1v-2.6h2.6"/></svg></span>
-      <span class="folder-name">Synchronisation Drive</span>
-      <span class="sync-dot" id="syncRowDot"></span>
-    `;
-    row.addEventListener('click', openSyncModal);
+    row.addEventListener('click', () => openSettingsModal('display'));
     return row;
   }
 
@@ -3258,17 +3769,6 @@
       deferredInstallPrompt = null;
       renderFolders();
     });
-    return row;
-  }
-
-  function makeBackupRow(){
-    const row = document.createElement('div');
-    row.className = 'folder-item backup-row';
-    row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 4.2c0-.66.54-1.2 1.2-1.2h8.2l4.2 4.2v8.6c0 .66-.54 1.2-1.2 1.2H4.4c-.66 0-1.2-.54-1.2-1.2V4.2Z"/><path d="M6.2 3v3.8h5.8V3"/><path d="M5.8 11.5h8.4V17H5.8z"/></svg></span>
-      <span class="folder-name">Sauvegarde</span>
-    `;
-    row.addEventListener('click', openBackupModal);
     return row;
   }
 
@@ -3342,7 +3842,7 @@
         ? 'La corbeille est vide.'
         : (searchInput.value.trim()
           ? 'Aucune note ne correspond à cette recherche.'
-          : 'Aucune note ici pour l’instant. Crée la première avec le bouton « + Note ».');
+          : 'Aucune note ici pour l’instant. Crée la première avec le bouton en haut à droite.');
       noteItemsEl.appendChild(hint);
       return;
     }
@@ -3409,6 +3909,7 @@
     editor.contentEditable = isReadOnly ? 'false' : 'true';
     if(editorToolbar) editorToolbar.classList.toggle('is-trashed', isReadOnly);
     (folderSelect.closest('.dd') || folderSelect).style.display = isReadOnly ? 'none' : '';
+    if(editorMoreBtn) editorMoreBtn.style.display = isReadOnly ? 'none' : '';
     el('deleteBtn').title = isReadOnly ? 'Supprimer définitivement' : 'Supprimer';
   }
 
@@ -3871,7 +4372,12 @@
     const prev = document.body.getAttribute('data-screen') || 'folders';
     document.body.setAttribute('data-screen', screen);
     if(narrowMq.matches && !handlingPopState && !opts.replace && prev !== screen){
-      try{ history.pushState({ screen }, '', location.pathname + location.search); }catch(e){}
+      try{
+        if(prev === 'folders' && screen === 'editor'){
+          history.pushState({ screen: 'notes' }, '', location.pathname + location.search);
+        }
+        history.pushState({ screen }, '', location.pathname + location.search);
+      }catch(e){}
     }
   }
 
@@ -3911,17 +4417,36 @@
     }
   });
 
+  function syncSortForCurrentFolder(){
+    sortMode = getSortModeForFolder(currentFolderId);
+    sortSelect.value = sortMode;
+    if(sortSelect._ddSync) sortSelect._ddSync();
+  }
+
   function selectFolder(id){
     flushPendingSave();
     currentFolderId = id;
     searchInput.value = '';
     syncSearchClearBtn();
+    syncSortForCurrentFolder();
     renderFolders();
     renderNoteList();
     setScreen('notes');
   }
 
-  el('newNoteBtn').addEventListener('click', createNote);
+  el('newNoteBtn').addEventListener('click', () => createNote());
+  const quickNewNoteBtnEl = el('quickNewNoteBtn');
+  if(quickNewNoteBtnEl){
+    quickNewNoteBtnEl.addEventListener('click', () => {
+      flushPendingSave({ skipSync: true });
+      currentFolderId = 'all';
+      searchInput.value = '';
+      syncSearchClearBtn();
+      syncSortForCurrentFolder();
+      createNote({ folderId: null });
+      setTimeout(() => { titleInput.focus(); }, 60);
+    });
+  }
 
   emptyTrashBtnEl.addEventListener('click', () => {
     if(notes.filter(n => n.trashed).length === 0) return;
@@ -3991,7 +4516,7 @@
   /* ---------------- tri & réorganisation manuelle ---------------- */
   sortSelect.addEventListener('change', () => {
     sortMode = sortSelect.value;
-    try{ localStorage.setItem('carnet-sort', sortMode); }catch(e){}
+    saveFolderSort(currentFolderId, sortMode);
     renderNoteList();
   });
 
@@ -4166,6 +4691,13 @@
     const copyIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="3.5" width="11" height="13" rx="1.6"/><path d="M7.5 7.5h5M7.5 10.5h5M7.5 13.5h3.2"/></svg></span>';
     const upIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15V5"/><path d="M5.5 9.5L10 5l4.5 4.5"/></svg></span>';
     const downIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v10"/><path d="M5.5 10.5L10 15l4.5-4.5"/></svg></span>';
+    const uncheckIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="13" height="13" rx="2.4"/></svg></span>';
+    const noteStats = (selectedNoteId === id)
+      ? { done: editor.querySelectorAll('.check-item[data-checked="true"]').length }
+      : noteInfo(n);
+    const uncheckMenuHtml = noteStats.done > 0
+      ? `<button class="menu-item" type="button" data-act="uncheck-all">${uncheckIco}<span>Tout décocher (${noteStats.done})</span></button>`
+      : '';
     let reorderMenuHtml = '';
     if(sortMode === 'manual' && !searchInput.value.trim()){
       const vis = visibleNotes().filter(x => !!x.pinned === !!n.pinned);
@@ -4182,6 +4714,7 @@
         </div>
         <div class="menu-sep"></div>
         ${reorderMenuHtml}
+        ${uncheckMenuHtml}
         <button class="menu-item" type="button" data-act="pin">${starIco}<span>${n.pinned ? 'Désépingler' : 'Épingler'}</span></button>
         <button class="menu-item" type="button" data-act="duplicate">${dupIco}<span>Dupliquer la note</span></button>
         <button class="menu-item" type="button" data-act="copy">${copyIco}<span>Copier le texte</span></button>
@@ -4210,6 +4743,9 @@
       } else if(btn.dataset.act === 'move-down'){
         closeNoteMenu();
         moveNoteStep(id, 1);
+      } else if(btn.dataset.act === 'uncheck-all'){
+        closeNoteMenu();
+        uncheckAllInNote(id);
       } else if(btn.dataset.act === 'duplicate'){
         closeNoteMenu();
         duplicateNote(id);
@@ -4644,8 +5180,89 @@
     });
   }
 
+  /* ---------------- boutons éditeur (Mode Focus PC & menu options) ---------------- */
+  let focusMode = false;
+  function setFocusMode(on){
+    if(narrowMq.matches) on = false;
+    focusMode = !!on;
+    document.body.classList.toggle('focus-mode', focusMode);
+    if(focusBtn){
+      focusBtn.classList.toggle('is-active', focusMode);
+      focusBtn.setAttribute('aria-pressed', focusMode ? 'true' : 'false');
+      focusBtn.title = focusMode ? 'Quitter le mode Focus (Alt+F)' : 'Mode Focus (Alt+F)';
+    }
+  }
+  if(focusBtn){
+    focusBtn.addEventListener('click', () => setFocusMode(!focusMode));
+  }
+  if(editorMoreBtn){
+    editorMoreBtn.addEventListener('click', () => {
+      if(selectedNoteId){
+        editorMoreBtn.blur();
+        openNoteMenu(selectedNoteId);
+      }
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if(e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'f'){
+      if(!narrowMq.matches && selectedNoteId && !document.querySelector('.modal-backdrop')){
+        e.preventDefault();
+        setFocusMode(!focusMode);
+      }
+    }
+  });
+
+  /* ---------------- redimensionnement des colonnes sur PC ---------------- */
+  function setupColumnResizer(handleEl, key){
+    if(!handleEl) return;
+    let active = null;
+    handleEl.addEventListener('pointerdown', (e) => {
+      if(narrowMq.matches || e.button > 0) return;
+      e.preventDefault();
+      try{ handleEl.setPointerCapture(e.pointerId); }catch(err){}
+      active = {
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startW: colWidths[key]
+      };
+      handleEl.classList.add('is-resizing');
+      document.body.classList.add('is-col-resizing');
+    });
+    handleEl.addEventListener('pointermove', (e) => {
+      if(!active || e.pointerId !== active.pointerId) return;
+      const dx = e.clientX - active.startX;
+      const [minW, maxW] = COL_BOUNDS[key];
+      colWidths[key] = Math.max(minW, Math.min(maxW, Math.round(active.startW + dx)));
+      applyColumnWidths();
+    });
+    function endResize(e){
+      if(!active || (e && e.pointerId !== active.pointerId)) return;
+      try{ handleEl.releasePointerCapture(active.pointerId); }catch(err){}
+      handleEl.classList.remove('is-resizing');
+      document.body.classList.remove('is-col-resizing');
+      active = null;
+      saveColumnWidths();
+    }
+    handleEl.addEventListener('pointerup', endResize);
+    handleEl.addEventListener('pointercancel', endResize);
+    handleEl.addEventListener('dblclick', () => {
+      if(narrowMq.matches) return;
+      colWidths[key] = DEFAULT_COL_WIDTHS[key];
+      applyColumnWidths();
+      saveColumnWidths();
+      showToast('Largeur de colonne réinitialisée');
+    });
+  }
+  setupColumnResizer(resizerFolders, 'folders');
+  setupColumnResizer(resizerList, 'list');
+  window.addEventListener('resize', () => {
+    if(narrowMq.matches && focusMode) setFocusMode(false);
+    applyColumnWidths();
+  });
+
   /* ---------------- boot ---------------- */
   initStorage();
+  syncSortForCurrentFolder();
 })();
 </script>
 </body>
