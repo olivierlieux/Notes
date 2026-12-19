@@ -448,21 +448,21 @@
   }
   /* barres de défilement discrètes : style personnalisé uniquement sur PC (souris),
      sur smartphone on laisse Android/iOS gérer la barre native auto-masquante */
-  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list{ color-scheme:dark; }
+  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content{ color-scheme:dark; }
   @media (pointer: fine){
     @supports not selector(::-webkit-scrollbar){
-      .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.22) transparent; }
+      .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.22) transparent; }
     }
     .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
-    .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar{ width:10px; height:10px; }
+    .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar, .settings-content::-webkit-scrollbar{ width:10px; height:10px; }
     .page-wrap::-webkit-scrollbar-track, .note-items::-webkit-scrollbar-track, .pane-folders::-webkit-scrollbar-track,
-    .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track{ background:transparent; }
+    .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track, .settings-content::-webkit-scrollbar-track{ background:transparent; }
     .page-wrap::-webkit-scrollbar-thumb, .note-items::-webkit-scrollbar-thumb, .pane-folders::-webkit-scrollbar-thumb,
-    .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb{
+    .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb, .settings-content::-webkit-scrollbar-thumb{
       background:rgba(255,255,255,.18); border-radius:999px; border:3px solid transparent; background-clip:content-box;
     }
     .page-wrap::-webkit-scrollbar-thumb:hover, .note-items::-webkit-scrollbar-thumb:hover, .pane-folders::-webkit-scrollbar-thumb:hover,
-    .menu-list::-webkit-scrollbar-thumb:hover, .dd-pop::-webkit-scrollbar-thumb:hover, .manage-list::-webkit-scrollbar-thumb:hover{
+    .menu-list::-webkit-scrollbar-thumb:hover, .dd-pop::-webkit-scrollbar-thumb:hover, .manage-list::-webkit-scrollbar-thumb:hover, .settings-content::-webkit-scrollbar-thumb:hover{
       background:rgba(232,135,30,.7); background-clip:content-box;
     }
   }
@@ -495,7 +495,7 @@
     overscroll-behavior-x:none;
     max-width:100%;
   }
-  .pane-folders, .note-items, .page-wrap, .manage-list, .menu-list{
+  .pane-folders, .note-items, .page-wrap, .manage-list, .menu-list, .settings-content{
     overflow-x:hidden;
     overscroll-behavior-x:none;
     overscroll-behavior-y:contain;
@@ -1754,9 +1754,9 @@
   }
   .settings-panel{
     display:none;
-    padding:14px 16px 18px;
+    padding:14px 16px 16px;
     flex-direction:column;
-    gap:14px;
+    gap:12px;
   }
   .settings-panel.active{ display:flex; }
   .settings-section{
@@ -2024,8 +2024,8 @@
   .manage-box{
     width:100%;
     max-width:440px;
-    height:min(560px, 84vh);
-    max-height:84vh;
+    height:min(600px, 86vh);
+    max-height:86vh;
     padding:0;
     display:flex;
     flex-direction:column;
