@@ -261,7 +261,7 @@
   .editor{
     font-size:16px; line-height:1.7; color:var(--text-onDark); outline:none; min-height:300px;
   }
-  .editor p, .editor div{ margin:0 0 10px; }
+  .editor p, .editor div:not(.check-item){ margin:0; }
   .editor ul{ margin:0 0 10px; padding-left:0; list-style:none; }
   .editor li{ position:relative; padding-left:26px; margin-bottom:6px; }
   .editor li::before{
@@ -428,7 +428,7 @@
   }
   .dd-opt:hover, .dd-opt:focus-visible{ background:rgba(255,255,255,.08); outline:none; }
   .dd-opt.selected{ background:rgba(232,135,30,.14); }
-  .dd-opt .dd-check{ margin-left:auto; padding-left:14px; width:30px; height:16px; color:var(--accent-2); flex:0 0 auto; }
+  .dd-opt .dd-check{ margin-left:auto; padding-left:14px; width:30px; height:16px; color:var(--accent); flex:0 0 auto; }
   .note-menu-box{ border-radius:20px !important; }
 
   @media (max-width: 899px){
@@ -2505,6 +2505,100 @@
     .nm-danger-btn:active{ background:rgba(217,74,62,.26); }
   }
 
+
+  /* ---------- Finitions éditeur, cohérence visuelle & confirmations (v25) ---------- */
+  .title-input{
+    display:block;
+    resize:none;
+    overflow:hidden;
+    line-height:1.25;
+    overflow-wrap:break-word;
+    word-break:break-word;
+    min-height:0;
+  }
+
+  /* Espace naturel quand une liste à puces ou une checklist suit un bloc de texte */
+  .editor > :not(ul) + ul{
+    margin-top:8px;
+  }
+  .editor > :not(.check-item) + .check-item{
+    margin-top:8px;
+  }
+
+  /* Alignement optique des puces sur PC selon la taille du texte */
+  @media (min-width: 900px){
+    :root[data-text-size="normal"] .editor li::before{ top:12.2px; width:5.5px; height:5.5px; }
+    :root[data-text-size="large"] .editor li::before{ top:13.6px; width:6px; height:6px; }
+    :root[data-text-size="xlarge"] .editor li::before{ top:15.5px; width:6.5px; height:6.5px; }
+  }
+
+  /* Boîtes de confirmation harmonisées avec Paramètres / Options de la note */
+  .confirm-box{
+    max-width:360px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.1);
+    padding:20px;
+    box-shadow:0 20px 50px rgba(0,0,0,.5);
+  }
+  .confirm-box p{
+    margin:0 0 18px;
+    font-size:14.5px;
+    line-height:1.55;
+    color:var(--text-onDark);
+  }
+  .confirm-box .modal-actions{
+    display:flex;
+    justify-content:flex-end;
+    gap:9px;
+  }
+  .confirm-box .modal-btn{
+    padding:9px 16px;
+    border-radius:10px;
+    font-size:13.5px;
+    font-weight:500;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .confirm-box .modal-btn.cancel{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.11);
+    color:var(--text-onDark);
+  }
+  .confirm-box .modal-btn.cancel:hover{
+    background:rgba(255,255,255,.11);
+  }
+  .confirm-box .modal-btn.danger{
+    background:rgba(217,74,62,.18);
+    border:1px solid rgba(255,138,122,.32);
+    color:#FF8A7A;
+    font-weight:600;
+  }
+  .confirm-box .modal-btn.danger:hover{
+    background:rgba(217,74,62,.28);
+    border-color:rgba(255,138,122,.48);
+  }
+
+  @media (max-width: 899px){
+    .confirm-box{
+      max-width:none;
+      border-radius:18px !important;
+      padding:20px 18px 18px;
+    }
+    .confirm-box .modal-actions{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+    }
+    .confirm-box .modal-btn{
+      padding:12px 14px;
+      font-size:15px;
+      text-align:center;
+    }
+    :root[data-text-size="large"] .confirm-box p{ font-size:16px; }
+    :root[data-text-size="large"] .confirm-box .modal-btn{ font-size:16px; }
+    :root[data-text-size="xlarge"] .confirm-box p{ font-size:18px; }
+    :root[data-text-size="xlarge"] .confirm-box .modal-btn{ font-size:17.5px; }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -2554,7 +2648,7 @@
       </div>
       <div class="editor-top">
         <div class="editor-top-inner">
-          <input class="title-input" id="titleInput" placeholder="Titre de la note">
+          <textarea class="title-input" id="titleInput" rows="1" placeholder="Titre de la note"></textarea>
           <div class="toolbar" id="editorToolbar">
             <button class="tb-btn tb-edit" data-cmd="bold" title="Gras"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round"><path d="M16.8 8A5.6 5.6 0 0 0 12.2 5.7C8.9 5.7 6.5 8.4 6.5 12s2.4 6.3 5.7 6.3c2.9 0 5-1.8 5.2-4.9h-4.7"/></svg></button>
             <button class="tb-btn tb-edit" data-cmd="italic" title="Italique"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.8 6h6.4"/><path d="M7.8 18h6.4"/><path d="M13 6L11 18"/></svg></button>
@@ -2725,6 +2819,7 @@
     if(persist){
       try{ localStorage.setItem(TEXT_SIZE_KEY, mode); }catch(e){}
     }
+    if(typeof autoSizeTitle === 'function' && selectedNoteId) requestAnimationFrame(autoSizeTitle);
   }
   applyTextSize(textSize, false);
 
@@ -2742,6 +2837,7 @@
     if(persist){
       try{ localStorage.setItem(EDITOR_WIDTH_KEY, mode); }catch(e){}
     }
+    if(typeof autoSizeTitle === 'function' && selectedNoteId) requestAnimationFrame(autoSizeTitle);
   }
   applyEditorWidth(editorWidth, false);
 
@@ -2780,6 +2876,7 @@
     paneFolders.style.flex = `0 0 ${fw}px`;
     paneList.style.width = lw + 'px';
     paneList.style.flex = `0 0 ${lw}px`;
+    if(typeof autoSizeTitle === 'function' && selectedNoteId) autoSizeTitle();
   }
   function saveColumnWidths(){
     try{ localStorage.setItem(COL_WIDTHS_KEY, JSON.stringify(colWidths)); }catch(e){}
@@ -2788,12 +2885,21 @@
 
   function uid(){ return 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
 
+  function closeTopModal(){
+    const modals = document.querySelectorAll('.modal-backdrop');
+    if(!modals.length) return false;
+    const top = modals[modals.length - 1];
+    if(top.id === 'manageFoldersModal') expandedColorFolderId = null;
+    top.remove();
+    return true;
+  }
+
   function showConfirm(message, confirmLabel, onConfirm){
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
-    backdrop.innerHTML = `<div class="modal-box"><p></p><div class="modal-actions">
-      <button class="modal-btn cancel">Annuler</button>
-      <button class="modal-btn danger"></button>
+    backdrop.innerHTML = `<div class="modal-box confirm-box"><p></p><div class="modal-actions">
+      <button class="modal-btn cancel" type="button">Annuler</button>
+      <button class="modal-btn danger" type="button"></button>
     </div></div>`;
     backdrop.querySelector('p').textContent = message;
     backdrop.querySelector('.danger').textContent = confirmLabel;
@@ -4648,7 +4754,7 @@
           <div class="note-card-top">
             <div class="note-card-title">${highlightHtml(n.title, q) || 'Sans titre'}</div>
             ${n.pinned && !inTrash ? '<span class="note-card-pin">★</span>' : ''}
-            ${inTrash ? '' : '<button class="note-card-more" type="button" aria-label="Options de la note" title="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>'}
+            ${inTrash ? '' : '<button class="note-card-more" type="button" aria-label="Options de la note" title="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>'}
           </div>
           <div class="note-card-snippet${q ? ' wrap' : ''}">${snippetHtml(n, q)}</div>
           <div class="note-card-meta">
@@ -4697,6 +4803,8 @@
     emptyEditorState.style.display = 'none';
     editorContent.style.display = 'flex';
     titleInput.value = n.title || '';
+    autoSizeTitle();
+    requestAnimationFrame(autoSizeTitle);
     editor.innerHTML = n.content || '';
     applyEditorReadOnly(!!n.trashed);
     updatePinButton(n);
@@ -4757,7 +4865,22 @@
     }, 500);
   }
 
-  titleInput.addEventListener('input', scheduleSave);
+  function autoSizeTitle(){
+    if(!titleInput) return;
+    titleInput.style.height = 'auto';
+    titleInput.style.height = titleInput.scrollHeight + 'px';
+  }
+
+  titleInput.addEventListener('input', () => {
+    if(/[\r\n]/.test(titleInput.value)){
+      const pos = titleInput.selectionStart;
+      const before = titleInput.value.slice(0, pos).replace(/[\r\n]+/g, ' ');
+      titleInput.value = titleInput.value.replace(/[\r\n]+/g, ' ');
+      try{ titleInput.setSelectionRange(before.length, before.length); }catch(e){}
+    }
+    autoSizeTitle();
+    scheduleSave();
+  });
   titleInput.addEventListener('keydown', (e) => {
     if(e.key === 'Enter' && !titleInput.readOnly){
       e.preventDefault();
@@ -5179,10 +5302,7 @@
       try{ history.pushState({ screen: document.body.getAttribute('data-screen') || 'folders' }, '', location.pathname + location.search); }catch(e){}
       return;
     }
-    const openModal = document.querySelector('.modal-backdrop');
-    if(openModal){
-      openModal.remove();
-      expandedColorFolderId = null;
+    if(closeTopModal()){
       try{ history.pushState({ screen: document.body.getAttribute('data-screen') || 'folders' }, '', location.pathname + location.search); }catch(e){}
       return;
     }
@@ -5633,8 +5753,7 @@
   document.addEventListener('keydown', (e) => {
     if(e.key === 'Escape'){
       if(ddPop){ closeDd(); return; }
-      const openModal = document.querySelector('.modal-backdrop');
-      if(openModal){ openModal.remove(); expandedColorFolderId = null; return; }
+      if(closeTopModal()) return;
       if(document.activeElement === searchInput && searchInput.value){
         searchInput.value = '';
         syncSearchClearBtn();
@@ -6010,6 +6129,7 @@
       focusBtn.setAttribute('aria-pressed', focusMode ? 'true' : 'false');
       focusBtn.title = focusMode ? 'Quitter le mode Focus (Alt+F)' : 'Mode Focus (Alt+F)';
     }
+    if(selectedNoteId) requestAnimationFrame(autoSizeTitle);
   }
   if(focusBtn){
     focusBtn.addEventListener('click', () => setFocusMode(!focusMode));
@@ -6077,6 +6197,7 @@
   window.addEventListener('resize', () => {
     if(narrowMq.matches && focusMode) setFocusMode(false);
     applyColumnWidths();
+    if(selectedNoteId) autoSizeTitle();
   });
 
   /* ---------------- boot ---------------- */
