@@ -3188,10 +3188,10 @@
   }
 
   const FIXED_ICONS = {
-    trash: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 5.8h13.6"/><path d="M7.5 5.8V3.9a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.9"/><path d="M5.4 5.8l.7 10.4a1.3 1.3 0 0 0 1.3 1.2h5.2a1.3 1.3 0 0 0 1.3-1.2l.7-10.4"/><path d="M8.3 9v5"/><path d="M11.7 9v5"/></svg>',
+    trash: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 5.8h13.6"/><path d="M7.5 5.8V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.8"/><path d="M5.4 5.8l.7 10a1.3 1.3 0 0 0 1.3 1.2h5.2a1.3 1.3 0 0 0 1.3-1.2l.7-10"/><path d="M8.3 9v4.8"/><path d="M11.7 9v4.8"/></svg>',
     all: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="11" rx="1.5"/><path d="M6.5 6V4a1 1 0 0 1 1-1H16a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H15"/></svg>',
-    none: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.3A1.7 1.7 0 0 1 4.2 4.6h3.3l1.6 1.6h6.7a1.7 1.7 0 0 1 1.7 1.7v6.4a1.7 1.7 0 0 1-1.7 1.7H4.2a1.7 1.7 0 0 1-1.7-1.7V6.3Z"/></svg>',
-    favorites: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2.8l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L10 2.8Z"/></svg>'
+    none: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 4.8A1.7 1.7 0 0 1 4.3 3.1h3.5l1.6 1.8h6.3a1.7 1.7 0 0 1 1.7 1.7v8.6a1.7 1.7 0 0 1-1.7 1.7H4.3a1.7 1.7 0 0 1-1.7-1.7V4.8Z"/></svg>',
+    favorites: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.00 3.00 L12.00 7.98 L17.36 8.35 L13.24 11.79 L14.55 17.00 L10.00 14.14 L5.45 17.00 L6.76 11.79 L2.64 8.35 L8.00 7.98 Z"/></svg>'
   };
 
   function makeFolderRow(f){
@@ -3213,7 +3213,7 @@
     const row = document.createElement('div');
     row.className = 'folder-item manage-folders-row';
     row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.6"/><path d="M10 3.2v2.1M10 14.7v2.1M16.8 10h-2.1M5.3 10H3.2M15.1 4.9l-1.5 1.5M6.4 13.6l-1.5 1.5M15.1 15.1l-1.5-1.5M6.4 6.4L4.9 4.9"/></svg></span>
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="2.7"/><path d="M10 3v2.1M10 14.9V17M17 10h-2.1M5.1 10H3M15 5l-1.5 1.5M6.5 13.5L5 15M15 15l-1.5-1.5M6.5 6.5L5 5"/></svg></span>
       <span class="folder-name">Gérer les dossiers</span>
     `;
     row.addEventListener('click', openManageFoldersModal);
@@ -3224,7 +3224,7 @@
     const row = document.createElement('div');
     row.className = 'folder-item';
     row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15.5L6.8 5h.4L11 15.5"/><path d="M4.3 12.2h5.4"/><path d="M13 10.2c.6-.7 1.4-1 2.2-1 1.4 0 2.3.8 2.3 2.2v4.1"/><path d="M17.5 12.6c-1.1-.3-2.5-.2-3.4.3-.7.4-1.1 1-1.1 1.6 0 .9.8 1.5 1.8 1.5 1.2 0 2.2-.7 2.7-1.6"/></svg></span>
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 16.9L6.5 3.1h.4l4 13.8"/><path d="M3.8 12.8h5.8"/><path d="M12.9 9.7c.6-.8 1.4-1.2 2.3-1.2 1.4 0 2.3.9 2.3 2.4v6"/><path d="M17.5 12.7c-1.2-.3-2.6-.2-3.5.4-.7.5-1.1 1.1-1.1 1.9 0 1 .8 1.9 1.9 1.9 1.2 0 2.2-.8 2.7-1.8"/></svg></span>
       <span class="folder-name">Taille du texte</span>
       <span class="folder-value-badge" id="textSizeBadge">${TEXT_SIZE_LABELS[textSize] || 'Normal'}</span>
     `;
@@ -3236,7 +3236,7 @@
     const row = document.createElement('div');
     row.className = 'folder-item';
     row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16.2 10a6.2 6.2 0 0 1-10.6 4.4"/><path d="M3.8 10a6.2 6.2 0 0 1 10.6-4.4"/><path d="M14.6 3.5v2.3h-2.3"/><path d="M5.4 16.5v-2.3h2.3"/></svg></span>
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M17 10a7 7 0 0 1-12 4.95"/><path d="M3 10a7 7 0 0 1 12-4.95"/><path d="M15.4 2.9v2.6h-2.6"/><path d="M4.6 17.1v-2.6h2.6"/></svg></span>
       <span class="folder-name">Synchronisation Drive</span>
       <span class="sync-dot" id="syncRowDot"></span>
     `;
@@ -3248,7 +3248,7 @@
     const row = document.createElement('div');
     row.className = 'folder-item install-row';
     row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9"/><path d="M6.5 9l3.5 3.5L13.5 9"/><path d="M3.5 14.5v1.3c0 .7.6 1.2 1.2 1.2h10.6c.7 0 1.2-.5 1.2-1.2v-1.3"/></svg></span>
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v9.2"/><path d="M6.4 8.8L10 12.4l3.6-3.6"/><path d="M3.2 14.3v1.5c0 .7.6 1.2 1.2 1.2h11.2c.6 0 1.2-.5 1.2-1.2v-1.5"/></svg></span>
       <span class="folder-name">Installer l’application</span>
     `;
     row.addEventListener('click', async () => {
@@ -3265,7 +3265,7 @@
     const row = document.createElement('div');
     row.className = 'folder-item backup-row';
     row.innerHTML = `
-      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 4.2c0-.66.55-1.2 1.2-1.2h7.8l3.6 3.6v9.2c0 .66-.55 1.2-1.2 1.2H4.7c-.65 0-1.2-.54-1.2-1.2V4.2Z"/><path d="M6.3 3v3.6h5.4V3"/><path d="M5.8 11.3h8.4v5H5.8z"/></svg></span>
+      <span class="folder-icon"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 4.2c0-.66.54-1.2 1.2-1.2h8.2l4.2 4.2v8.6c0 .66-.54 1.2-1.2 1.2H4.4c-.66 0-1.2-.54-1.2-1.2V4.2Z"/><path d="M6.2 3v3.8h5.8V3"/><path d="M5.8 11.5h8.4V17H5.8z"/></svg></span>
       <span class="folder-name">Sauvegarde</span>
     `;
     row.addEventListener('click', openBackupModal);
