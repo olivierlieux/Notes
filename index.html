@@ -3703,6 +3703,7 @@
     const md = noteToMarkdown(n);
     const filename = safeFileName(n.title, 'Sans titre') + '.md';
     triggerBlobDownload(new Blob([md], { type: 'text/markdown;charset=utf-8' }), filename);
+    showToast('Note exportée en Markdown (.md)');
   }
 
   async function exportMarkdownZip(){
@@ -4399,47 +4400,68 @@
     });
   }
 
-  function archiveNoteWithUndo(id){
+  function syncOpenEditorMeta(id){
+    if(selectedNoteId !== id) return;
+    const cur = notes.find(x => x.id === id);
+    if(!cur) return;
+    updatePinButton(cur);
+    updatedLabel.textContent = cur.trashed
+      ? 'Dans la corbeille'
+      : (cur.archived
+        ? ('Archivée' + (cur.updatedAt ? ' · ' + formatDate(cur.updatedAt) : ''))
+        : (cur.updatedAt ? 'Modifiée ' + formatDate(cur.updatedAt) : ''));
+  }
+
+  function archiveNoteWithUndo(id, opts){
+    opts = opts || {};
     flushPendingSave({ skipSync: true });
     const n = notes.find(x => x.id === id);
     if(!n || n.trashed || n.archived) return;
     const wasPinned = !!n.pinned;
-    if(selectedNoteId === id && currentFolderId !== 'archives'){
+    if(!opts.keepEditor && selectedNoteId === id && currentFolderId !== 'archives'){
       closeEditor();
       leaveEditorScreen();
     }
     updateNote(id, { archived: true, archivedAt: Date.now(), pinned: false }, { keepDate: true, immediate: true });
+    syncOpenEditorMeta(id);
     showToast('Note archivée', {
       actionLabel: 'Annuler',
       duration: 5000,
       onAction: () => {
         updateNote(id, { archived: false, archivedAt: 0, pinned: wasPinned }, { keepDate: true, immediate: true });
+        syncOpenEditorMeta(id);
+        refreshNoteMenu();
         showToast('Archivage annulé');
       }
     });
   }
 
-  function unarchiveNoteWithUndo(id){
+  function unarchiveNoteWithUndo(id, opts){
+    opts = opts || {};
     flushPendingSave({ skipSync: true });
     const n = notes.find(x => x.id === id);
     if(!n || n.trashed || !n.archived) return;
     const prevArchivedAt = n.archivedAt || Date.now();
-    if(selectedNoteId === id && currentFolderId === 'archives'){
+    if(!opts.keepEditor && selectedNoteId === id && currentFolderId === 'archives'){
       closeEditor();
       leaveEditorScreen();
     }
     updateNote(id, { archived: false, archivedAt: 0 }, { keepDate: true, immediate: true });
+    syncOpenEditorMeta(id);
     showToast('Note désarchivée', {
       actionLabel: 'Annuler',
       duration: 5000,
       onAction: () => {
         updateNote(id, { archived: true, archivedAt: prevArchivedAt, pinned: false }, { keepDate: true, immediate: true });
+        syncOpenEditorMeta(id);
+        refreshNoteMenu();
         showToast('Note remise aux archives');
       }
     });
   }
 
-  function duplicateNote(id){
+  function duplicateNote(id, opts){
+    opts = opts || {};
     flushPendingSave({ skipSync: true });
     const src = notes.find(n => n.id === id);
     if(!src) return;
@@ -4464,7 +4486,7 @@
     localRevision++;
     saveLocal();
     renderNoteList(); renderFolders();
-    openEditor(newId);
+    if(opts.openCopy !== false) openEditor(newId);
     scheduleSync(800);
     showToast('Note dupliquée');
   }
@@ -4521,6 +4543,7 @@
       onAction: () => {
         if(selectedNoteId === id) editor.innerHTML = prevHtml;
         updateNote(id, { content: prevHtml }, { immediate: true });
+        refreshNoteMenu();
         showToast('Cases rétablies');
       }
     });
@@ -4775,7 +4798,7 @@
     noteItemsEl.scrollTop = savedScroll;
   }
 
-  function renderAll(){ renderFolders(); renderNoteList(); renderFolderSelect(); }
+  function renderAll(){ renderFolders(); renderNoteList(); renderFolderSelect(); refreshNoteMenu(); }
 
   /* ---------------- editor ---------------- */
   function flushPendingSave(opts){
@@ -5577,14 +5600,17 @@
     if(m) m.remove();
   }
 
-  function openNoteMenu(id){
-    if(document.getElementById('noteMenu')) return;
+  function renderNoteMenu(backdrop, id){
     const n = notes.find(x => x.id === id);
-    if(!n || n.trashed) return;
-    menuOpenedAt = Date.now();
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop note-menu-backdrop';
-    backdrop.id = 'noteMenu';
+    if(!n || n.trashed){
+      closeNoteMenu();
+      return;
+    }
+    const prevBody = backdrop.querySelector('.nm-body');
+    const prevList = backdrop.querySelector('.menu-list');
+    const savedBodyScroll = prevBody ? prevBody.scrollTop : 0;
+    const savedListScroll = prevList ? prevList.scrollTop : 0;
+
     const targets = [{ id:'', name:'Sans dossier', color:null }].concat(folders.map(f => ({ id:f.id, name:f.name, color:f.color })));
     const current = n.folderId || '';
     const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
@@ -5656,43 +5682,68 @@
           <button class="nm-danger-btn" type="button" data-act="trash">${trashSvg}<span>Mettre à la corbeille</span></button>
         </div>
       </div>`;
+
+    const nextBody = backdrop.querySelector('.nm-body');
+    const nextList = backdrop.querySelector('.menu-list');
+    if(nextBody) nextBody.scrollTop = savedBodyScroll;
+    if(nextList) nextList.scrollTop = savedListScroll;
+  }
+
+  function refreshNoteMenu(){
+    const m = document.getElementById('noteMenu');
+    if(!m || !m.dataset.noteId) return;
+    renderNoteMenu(m, m.dataset.noteId);
+  }
+
+  function openNoteMenu(id){
+    if(document.getElementById('noteMenu')) return;
+    const n = notes.find(x => x.id === id);
+    if(!n || n.trashed) return;
+    menuOpenedAt = Date.now();
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop note-menu-backdrop';
+    backdrop.id = 'noteMenu';
+    backdrop.dataset.noteId = id;
+    renderNoteMenu(backdrop, id);
     document.body.appendChild(backdrop);
     backdrop.addEventListener('click', (e) => {
-      if(e.target === backdrop){ if(Date.now() - menuOpenedAt > 450) closeNoteMenu(); return; }
       const btn = e.target.closest('button[data-folder], button[data-act]');
       if(!btn) return;
+      const curNote = notes.find(x => x.id === id);
+      if(!curNote || curNote.trashed){ closeNoteMenu(); return; }
       if(btn.dataset.folder !== undefined){
-        closeNoteMenu();
-        updateNote(id, { folderId: btn.dataset.folder || null }, { keepDate: true, immediate: true });
-        if(selectedNoteId === id) renderFolderSelect();
+        const nextFolderId = btn.dataset.folder || null;
+        if((curNote.folderId || null) !== nextFolderId){
+          updateNote(id, { folderId: nextFolderId }, { keepDate: true, immediate: true });
+          if(selectedNoteId === id) renderFolderSelect();
+          renderNoteMenu(backdrop, id);
+        }
       } else if(btn.dataset.act === 'pin'){
-        closeNoteMenu();
-        const pinned = !n.pinned;
+        const pinned = !curNote.pinned;
         updateNote(id, { pinned }, { keepDate: true, immediate: true });
-        if(selectedNoteId === id) updatePinButton({ ...n, pinned });
+        if(selectedNoteId === id) updatePinButton({ ...curNote, pinned });
+        renderNoteMenu(backdrop, id);
       } else if(btn.dataset.act === 'archive'){
-        closeNoteMenu();
-        archiveNoteWithUndo(id);
+        archiveNoteWithUndo(id, { keepEditor: true });
+        renderNoteMenu(backdrop, id);
       } else if(btn.dataset.act === 'unarchive'){
-        closeNoteMenu();
-        unarchiveNoteWithUndo(id);
+        unarchiveNoteWithUndo(id, { keepEditor: true });
+        renderNoteMenu(backdrop, id);
       } else if(btn.dataset.act === 'move-up'){
-        closeNoteMenu();
         moveNoteStep(id, -1);
+        renderNoteMenu(backdrop, id);
       } else if(btn.dataset.act === 'move-down'){
-        closeNoteMenu();
         moveNoteStep(id, 1);
+        renderNoteMenu(backdrop, id);
       } else if(btn.dataset.act === 'uncheck-all'){
-        closeNoteMenu();
         uncheckAllInNote(id);
+        renderNoteMenu(backdrop, id);
       } else if(btn.dataset.act === 'duplicate'){
-        closeNoteMenu();
-        duplicateNote(id);
+        duplicateNote(id, { openCopy: false });
+        renderNoteMenu(backdrop, id);
       } else if(btn.dataset.act === 'copy'){
-        closeNoteMenu();
         copyNoteText(id);
       } else if(btn.dataset.act === 'export-md'){
-        closeNoteMenu();
         exportSingleNoteMarkdown(id);
       } else if(btn.dataset.act === 'trash'){
         closeNoteMenu();
@@ -5701,7 +5752,7 @@
           leaveEditorScreen();
         }
         trashNoteWithUndo(id);
-      } else {
+      } else if(btn.dataset.act === 'close'){
         closeNoteMenu();
       }
     });
