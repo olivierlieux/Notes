@@ -2809,7 +2809,7 @@
       })),
       notes: notes.map(n => ({
         id: n.id, title: n.title || '', content: n.content || '', folderId: n.folderId || null,
-        pinned: !!n.pinned, trashed: !!n.trashed, trashedAt: n.trashedAt || 0,
+        pinned: !!n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: !!n.trashed, trashedAt: n.trashedAt || 0,
         hideChecked: !!n.hideChecked,
         ...(typeof n.order === 'number' ? { order: n.order } : {}),
         createdAt: n.createdAt || 0, updatedAt: n.updatedAt || n.createdAt || 0, syncAt: n.syncAt || n.updatedAt || n.createdAt || 0
@@ -3023,7 +3023,7 @@
         version: 1,
         exportedAt: new Date().toISOString(),
         folders: folders.map(f => ({ id: f.id, name: f.name, color: f.color, icon: f.icon, order: f.order, createdAt: f.createdAt })),
-        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, pinned: n.pinned, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, ...(typeof n.order === 'number' ? { order: n.order } : {}), createdAt: n.createdAt, updatedAt: n.updatedAt }))
+        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, pinned: n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, ...(typeof n.order === 'number' ? { order: n.order } : {}), createdAt: n.createdAt, updatedAt: n.updatedAt }))
       };
       const json = JSON.stringify(payload, null, 2);
       const filename = `notes-sauvegarde-${dateStamp()}.json`;
@@ -3149,6 +3149,7 @@
     const fm = ['---', `title: ${yamlQuote(title)}`];
     if(folder) fm.push(`folder: ${yamlQuote(folder.name)}`);
     if(n.pinned) fm.push('pinned: true');
+    if(n.archived) fm.push('archived: true');
     if(n.trashed) fm.push('trashed: true');
     if(n.createdAt) fm.push(`created: ${new Date(n.createdAt).toISOString()}`);
     if(n.updatedAt) fm.push(`updated: ${new Date(n.updatedAt).toISOString()}`);
@@ -3287,6 +3288,8 @@
         let dir = '';
         if(n.trashed){
           dir = '_Corbeille/';
+        } else if(n.archived){
+          dir = 'Archives/';
         } else if(n.folderId){
           const f = folders.find(x => x.id === n.folderId);
           dir = f ? (safeFileName(f.name, 'Dossier') + '/') : 'Sans dossier/';
@@ -3902,13 +3905,13 @@
   function createNote(opts){
     opts = opts || {};
     flushPendingSave({ skipSync: true });
-    const virtualFolders = ['all','none','favorites','trash'];
+    const virtualFolders = ['all','none','favorites','archives','trash'];
     const folderId = (opts.folderId !== undefined)
       ? opts.folderId
       : (virtualFolders.includes(currentFolderId) ? null : currentFolderId);
     const now = Date.now();
     const id = uid();
-    notes.unshift({ id, title:'', content:'', folderId, pinned:false, trashed:false, order: nextTopNoteOrder(), createdAt: now, updatedAt: now, syncAt: now });
+    notes.unshift({ id, title:'', content:'', folderId, pinned:false, archived:false, archivedAt:0, trashed:false, order: nextTopNoteOrder(), createdAt: now, updatedAt: now, syncAt: now });
     delete deletedIds.notes[id];
     localRevision++;
     saveLocal();
@@ -3928,7 +3931,7 @@
     saveLocal();
     renderNoteList(); renderFolders();
     if(selectedNoteId === id && !keepDate && !n.trashed){
-      updatedLabel.textContent = 'Modifiée ' + formatDate(n.updatedAt);
+      updatedLabel.textContent = (n.archived ? 'Archivée · ' : 'Modifiée ') + formatDate(n.updatedAt);
     }
     if(!opts.skipSync) scheduleSync(opts.immediate ? 600 : 1800);
   }
@@ -3963,6 +3966,46 @@
     });
   }
 
+  function archiveNoteWithUndo(id){
+    flushPendingSave({ skipSync: true });
+    const n = notes.find(x => x.id === id);
+    if(!n || n.trashed || n.archived) return;
+    const wasPinned = !!n.pinned;
+    if(selectedNoteId === id && currentFolderId !== 'archives'){
+      closeEditor();
+      leaveEditorScreen();
+    }
+    updateNote(id, { archived: true, archivedAt: Date.now(), pinned: false }, { keepDate: true, immediate: true });
+    showToast('Note archivée', {
+      actionLabel: 'Annuler',
+      duration: 5000,
+      onAction: () => {
+        updateNote(id, { archived: false, archivedAt: 0, pinned: wasPinned }, { keepDate: true, immediate: true });
+        showToast('Archivage annulé');
+      }
+    });
+  }
+
+  function unarchiveNoteWithUndo(id){
+    flushPendingSave({ skipSync: true });
+    const n = notes.find(x => x.id === id);
+    if(!n || n.trashed || !n.archived) return;
+    const prevArchivedAt = n.archivedAt || Date.now();
+    if(selectedNoteId === id && currentFolderId === 'archives'){
+      closeEditor();
+      leaveEditorScreen();
+    }
+    updateNote(id, { archived: false, archivedAt: 0 }, { keepDate: true, immediate: true });
+    showToast('Note désarchivée', {
+      actionLabel: 'Annuler',
+      duration: 5000,
+      onAction: () => {
+        updateNote(id, { archived: true, archivedAt: prevArchivedAt, pinned: false }, { keepDate: true, immediate: true });
+        showToast('Note remise aux archives');
+      }
+    });
+  }
+
   function duplicateNote(id){
     flushPendingSave({ skipSync: true });
     const src = notes.find(n => n.id === id);
@@ -3976,6 +4019,8 @@
       content: src.content || '',
       folderId: src.folderId || null,
       pinned: false,
+      archived: !!src.archived,
+      archivedAt: src.archived ? now : 0,
       trashed: false,
       order: nextTopNoteOrder(),
       createdAt: now,
@@ -4068,14 +4113,16 @@
   function renderFolders(){
     const savedScroll = paneFolders ? paneFolders.scrollTop : 0;
     folderListEl.innerHTML = '';
-    const allCount = notes.filter(n => !n.trashed).length;
-    const noneCount = notes.filter(n => !n.folderId && !n.trashed).length;
-    const favCount = notes.filter(n => n.pinned && !n.trashed).length;
+    const allCount = notes.filter(n => !n.trashed && !n.archived).length;
+    const noneCount = notes.filter(n => !n.folderId && !n.trashed && !n.archived).length;
+    const favCount = notes.filter(n => n.pinned && !n.trashed && !n.archived).length;
+    const archiveCount = notes.filter(n => n.archived && !n.trashed).length;
     const trashCount = notes.filter(n => n.trashed).length;
     const fixed = [
       { id:'all', name:'Toutes les notes', color:null, count: allCount, icon:'all' },
       { id:'none', name:'Sans dossier', color:null, count: noneCount, icon:'none' },
       { id:'favorites', name:'Favoris', color:null, count: favCount, icon:'favorites' },
+      { id:'archives', name:'Archives', color:null, count: archiveCount, icon:'archives' },
       { id:'trash', name:'Corbeille', color:null, count: trashCount, icon:'trash' }
     ];
     fixed.forEach(f => folderListEl.appendChild(makeFolderRow(f, false)));
@@ -4089,7 +4136,7 @@
     }
 
     folders.forEach(f => {
-      const count = notes.filter(n => n.folderId === f.id && !n.trashed).length;
+      const count = notes.filter(n => n.folderId === f.id && !n.trashed && !n.archived).length;
       folderListEl.appendChild(makeFolderRow({ id:f.id, name:f.name, color:f.color, count }, true));
     });
     updateSyncIndicators();
@@ -4100,7 +4147,8 @@
     trash: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 5.8h13.6"/><path d="M7.5 5.8V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.8"/><path d="M5.4 5.8l.7 10a1.3 1.3 0 0 0 1.3 1.2h5.2a1.3 1.3 0 0 0 1.3-1.2l.7-10"/><path d="M8.3 9v4.8"/><path d="M11.7 9v4.8"/></svg>',
     all: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="11" height="11" rx="1.5"/><path d="M6.5 6V4a1 1 0 0 1 1-1H16a1 1 0 0 1 1 1V13a1 1 0 0 1-1 1H15"/></svg>',
     none: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 4.8A1.7 1.7 0 0 1 4.3 3.1h3.5l1.6 1.8h6.3a1.7 1.7 0 0 1 1.7 1.7v8.6a1.7 1.7 0 0 1-1.7 1.7H4.3a1.7 1.7 0 0 1-1.7-1.7V4.8Z"/></svg>',
-    favorites: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.00 3.00 L12.00 7.98 L17.36 8.35 L13.24 11.79 L14.55 17.00 L10.00 14.14 L5.45 17.00 L6.76 11.79 L2.64 8.35 L8.00 7.98 Z"/></svg>'
+    favorites: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.00 3.00 L12.00 7.98 L17.36 8.35 L13.24 11.79 L14.55 17.00 L10.00 14.14 L5.45 17.00 L6.76 11.79 L2.64 8.35 L8.00 7.98 Z"/></svg>',
+    archives: '<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="3" width="14.4" height="3.8" rx="1"/><path d="M4.2 6.8v8.8A1.4 1.4 0 0 0 5.6 17h8.8a1.4 1.4 0 0 0 1.4-1.4V6.8"/><path d="M8.2 10.6h3.6"/></svg>'
   };
 
   function makeFolderRow(f){
@@ -4170,6 +4218,7 @@
     if(currentFolderId === 'all') return 'Toutes les notes';
     if(currentFolderId === 'none') return 'Sans dossier';
     if(currentFolderId === 'favorites') return 'Favoris';
+    if(currentFolderId === 'archives') return 'Archives';
     if(currentFolderId === 'trash') return 'Corbeille';
     const f = folders.find(f => f.id === currentFolderId);
     return f ? f.name : 'Toutes les notes';
@@ -4177,17 +4226,25 @@
 
   function visibleNotes(){
     const q = searchInput.value.trim().toLowerCase();
-    let list = notes.filter(n => !n.trashed);
+    let list;
     if(currentFolderId === 'trash'){
       list = notes.filter(n => n.trashed);
-    } else if(q){
-      list = list.filter(n => (n.title||'').toLowerCase().includes(q) || noteInfo(n).text.toLowerCase().includes(q));
-    } else if(currentFolderId === 'none'){
-      list = list.filter(n => !n.folderId);
-    } else if(currentFolderId === 'favorites'){
-      list = list.filter(n => n.pinned);
-    } else if(currentFolderId !== 'all'){
-      list = list.filter(n => n.folderId === currentFolderId);
+    } else if(currentFolderId === 'archives'){
+      list = notes.filter(n => !n.trashed && !!n.archived);
+      if(q){
+        list = list.filter(n => (n.title||'').toLowerCase().includes(q) || noteInfo(n).text.toLowerCase().includes(q));
+      }
+    } else {
+      list = notes.filter(n => !n.trashed && !n.archived);
+      if(q){
+        list = list.filter(n => (n.title||'').toLowerCase().includes(q) || noteInfo(n).text.toLowerCase().includes(q));
+      } else if(currentFolderId === 'none'){
+        list = list.filter(n => !n.folderId);
+      } else if(currentFolderId === 'favorites'){
+        list = list.filter(n => n.pinned);
+      } else if(currentFolderId !== 'all'){
+        list = list.filter(n => n.folderId === currentFolderId);
+      }
     }
     const titleOf = (n) => (n.title || 'Sans titre').trim();
     const cmps = {
@@ -4216,9 +4273,11 @@
     listTitleEl.textContent = searchInput.value.trim() ? 'Résultats' : currentFolderName();
     const list = visibleNotes();
     const inTrash = currentFolderId === 'trash';
-    newNoteBtnEl.style.display = inTrash ? 'none' : '';
+    const inArchives = currentFolderId === 'archives';
+    newNoteBtnEl.style.display = (inTrash || inArchives) ? 'none' : '';
     emptyTrashBtnEl.style.display = inTrash ? '' : 'none';
     searchRow.style.display = inTrash ? 'none' : '';
+    searchInput.placeholder = inArchives ? 'Rechercher dans les archives…' : 'Rechercher…';
     const q = inTrash ? '' : searchInput.value.trim();
     noteItemsEl.innerHTML = '';
     if(list.length === 0){
@@ -4226,9 +4285,13 @@
       hint.className = 'empty-hint';
       hint.textContent = inTrash
         ? 'La corbeille est vide.'
-        : (searchInput.value.trim()
-          ? 'Aucune note ne correspond à cette recherche.'
-          : 'Aucune note ici pour l’instant. Crée la première avec le bouton en haut à droite.');
+        : (inArchives
+          ? (searchInput.value.trim()
+            ? 'Aucune note archivée ne correspond à cette recherche.'
+            : 'Aucune note archivée pour l’instant.')
+          : (searchInput.value.trim()
+            ? 'Aucune note ne correspond à cette recherche.'
+            : 'Aucune note ici pour l’instant. Crée la première avec le bouton en haut à droite.'));
       noteItemsEl.appendChild(hint);
       return;
     }
@@ -4312,7 +4375,9 @@
     updatePinButton(n);
     updatedLabel.textContent = n.trashed
       ? 'Dans la corbeille'
-      : (n.updatedAt ? 'Modifiée ' + formatDate(n.updatedAt) : '');
+      : (n.archived
+        ? ('Archivée' + (n.updatedAt ? ' · ' + formatDate(n.updatedAt) : ''))
+        : (n.updatedAt ? 'Modifiée ' + formatDate(n.updatedAt) : ''));
     renderFolderSelect();
     renderNoteList();
     hideLinkPill();
@@ -4321,6 +4386,7 @@
   }
 
   const RESTORE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 11a7 7 0 1 1 2 5"/><path d="M5.2 6.2V11H10"/></svg>';
+  const UNARCHIVE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="5" width="15" height="3.8" rx="1"/><path d="M6 8.8v8.8A1.4 1.4 0 0 0 7.4 19h9.2a1.4 1.4 0 0 0 1.4-1.4V8.8"/><path d="M12 16.2v-4.7"/><path d="M9.7 13.7L12 11.4l2.3 2.3"/></svg>';
   const STAR_PATH = 'M12 5l2.2 4.7 5.1.5-3.9 3.6 1.2 5.2L12 16.4 7.4 19l1.2-5.2-3.9-3.6 5.1-.5z';
 
   function updatePinButton(n){
@@ -4328,6 +4394,10 @@
       pinBtn.innerHTML = RESTORE_ICON;
       pinBtn.title = 'Restaurer';
       pinBtn.style.color = '';
+    } else if(n.archived){
+      pinBtn.innerHTML = UNARCHIVE_ICON;
+      pinBtn.title = 'Désarchiver';
+      pinBtn.style.color = '#E8871E';
     } else {
       const filled = !!n.pinned;
       pinBtn.innerHTML = `<svg viewBox="0 0 24 24" fill="${filled ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${STAR_PATH}"/></svg>`;
@@ -4454,6 +4524,8 @@
       restoreNote(id);
       leaveEditorScreen();
       showToast('Note restaurée');
+    } else if(n.archived){
+      unarchiveNoteWithUndo(selectedNoteId);
     } else {
       const pinned = !n.pinned;
       updateNote(selectedNoteId, { pinned }, { keepDate: true, immediate: true });
@@ -5078,6 +5150,8 @@
     const upIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15V5"/><path d="M5.5 9.5L10 5l4.5 4.5"/></svg></span>';
     const downIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v10"/><path d="M5.5 10.5L10 15l4.5-4.5"/></svg></span>';
     const uncheckIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="13" height="13" rx="2.4"/></svg></span>';
+    const archiveIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="3" width="14.4" height="3.8" rx="1"/><path d="M4.2 6.8v8.8A1.4 1.4 0 0 0 5.6 17h8.8a1.4 1.4 0 0 0 1.4-1.4V6.8"/><path d="M8.2 10.6h3.6"/></svg></span>';
+    const unarchiveIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.8" y="3" width="14.4" height="3.8" rx="1"/><path d="M4.2 6.8v8.8A1.4 1.4 0 0 0 5.6 17h8.8a1.4 1.4 0 0 0 1.4-1.4V6.8"/><path d="M10 14.2V9.5"/><path d="M7.8 11.5L10 9.3l2.2 2.2"/></svg></span>';
     const noteStats = (selectedNoteId === id)
       ? { done: editor.querySelectorAll('.check-item[data-checked="true"]').length }
       : noteInfo(n);
@@ -5101,7 +5175,8 @@
         <div class="menu-sep"></div>
         ${reorderMenuHtml}
         ${uncheckMenuHtml}
-        <button class="menu-item" type="button" data-act="pin">${starIco}<span>${n.pinned ? 'Désépingler' : 'Épingler'}</span></button>
+        ${n.archived ? '' : `<button class="menu-item" type="button" data-act="pin">${starIco}<span>${n.pinned ? 'Désépingler' : 'Épingler'}</span></button>`}
+        <button class="menu-item" type="button" data-act="${n.archived ? 'unarchive' : 'archive'}">${n.archived ? unarchiveIco : archiveIco}<span>${n.archived ? 'Désarchiver' : 'Archiver'}</span></button>
         <button class="menu-item" type="button" data-act="duplicate">${dupIco}<span>Dupliquer la note</span></button>
         <button class="menu-item" type="button" data-act="copy">${copyIco}<span>Copier le texte</span></button>
         <button class="menu-item" type="button" data-act="export-md">${mdIco}<span>Exporter en Markdown (.md)</span></button>
@@ -5123,6 +5198,12 @@
         const pinned = !n.pinned;
         updateNote(id, { pinned }, { keepDate: true, immediate: true });
         if(selectedNoteId === id) updatePinButton({ ...n, pinned });
+      } else if(btn.dataset.act === 'archive'){
+        closeNoteMenu();
+        archiveNoteWithUndo(id);
+      } else if(btn.dataset.act === 'unarchive'){
+        closeNoteMenu();
+        unarchiveNoteWithUndo(id);
       } else if(btn.dataset.act === 'move-up'){
         closeNoteMenu();
         moveNoteStep(id, -1);
@@ -5225,7 +5306,7 @@
     if((mod || e.altKey) && !e.shiftKey && e.key.toLowerCase() === 'n'){
       if(document.querySelector('.modal-backdrop')) return;
       e.preventDefault();
-      if(currentFolderId === 'trash') currentFolderId = 'all';
+      if(currentFolderId === 'trash' || currentFolderId === 'archives') currentFolderId = 'all';
       createNote();
       titleInput.focus();
     }
