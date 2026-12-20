@@ -2599,6 +2599,29 @@
     :root[data-text-size="xlarge"] .confirm-box .modal-btn{ font-size:17.5px; }
   }
 
+
+  /* ---------- Liens cliquables & suppression du fond orange au retour arrière sur mobile (v27) ---------- */
+  .editor a{
+    cursor:pointer;
+  }
+  .editor a:hover{
+    filter:brightness(1.12);
+  }
+  @media (max-width: 899px){
+    body[data-screen="folders"] .folder-item.active,
+    body[data-screen="folders"] .folder-item.active:hover{
+      background:transparent;
+      color:var(--muted-onDark);
+    }
+    body[data-screen="folders"] .folder-item.active .folder-icon,
+    body[data-screen="folders"] .folder-item.active:hover .folder-icon{
+      color:var(--muted-onDark);
+    }
+    body[data-screen="folders"] .folder-item.active:active{
+      background:rgba(255,255,255,.07);
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -4829,6 +4852,7 @@
     autoSizeTitle();
     requestAnimationFrame(autoSizeTitle);
     editor.innerHTML = n.content || '';
+    linkifyElementTextNodes(editor);
     applyEditorReadOnly(!!n.trashed);
     updatePinButton(n);
     updatedLabel.textContent = n.trashed
@@ -4867,6 +4891,9 @@
   function closeEditor(){
     flushPendingSave();
     selectedNoteId = null;
+    if(noteItemsEl){
+      noteItemsEl.querySelectorAll('.note-card.active').forEach(c => c.classList.remove('active'));
+    }
     hideLinkPill();
     editorContent.style.display = 'none';
     emptyEditorState.style.display = 'flex';
@@ -4910,23 +4937,183 @@
       editor.focus();
     }
   });
-  editor.addEventListener('input', scheduleSave);
+  editor.addEventListener('input', (e) => {
+    if(editor.contentEditable !== 'false' && (!e || !e.isComposing)){
+      if(e && e.inputType === 'insertText' && (e.data === ' ' || e.data === '\u00A0')){
+        linkifyTypedUrlBeforeCaret();
+      } else if(e && e.inputType === 'insertParagraph'){
+        const curBlock = currentTopBlock();
+        const prevBlock = curBlock && curBlock.previousElementSibling;
+        if(prevBlock) linkifyElementTextNodes(prevBlock);
+      }
+    }
+    scheduleSave();
+  });
+  editor.addEventListener('blur', () => {
+    if(editor.contentEditable === 'false') return;
+    if(linkifyElementTextNodes(editor)) scheduleSave();
+  });
 
-  /* collage propre : texte net, retours à la ligne conservés, URLs rendues cliquables */
+  /* détection & conversion automatique des liens web (http://, https://, www.) */
+  const WEB_URL_RE = /(?:https?:\/\/|www\.)[^\s<>"']+/gi;
+
+  function trimTrailingUrlPunct(raw){
+    let url = raw;
+    let trail = '';
+    while(url.length > 0){
+      const ch = url[url.length - 1];
+      if(/[.,;:!?\]}]/.test(ch)){
+        trail = ch + trail;
+        url = url.slice(0, -1);
+      } else if(ch === ')'){
+        const opens = (url.match(/\(/g) || []).length;
+        const closes = (url.match(/\)/g) || []).length;
+        if(closes > opens){
+          trail = ch + trail;
+          url = url.slice(0, -1);
+        } else {
+          break;
+        }
+      } else {
+        break;
+      }
+    }
+    return { cleanUrl: url, trail };
+  }
+
+  function isValidWebUrl(cleanUrl){
+    if(/^www\./i.test(cleanUrl)){
+      return /^www\.[^\s.]+\.[a-z]{2,}/i.test(cleanUrl);
+    }
+    return /^https?:\/\/[^\s/]+/i.test(cleanUrl);
+  }
+
+  function normalizeWebHref(cleanUrl){
+    return /^www\./i.test(cleanUrl) ? ('https://' + cleanUrl) : cleanUrl;
+  }
+
   function linkifyInlineHtml(line){
-    const urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
     let out = '';
     let last = 0;
-    line.replace(urlRegex, (match, _g1, offset) => {
-      out += escapeHtml(line.slice(last, offset));
-      const cleanUrl = match.replace(/[.,);!?]+$/, '');
-      const trail = match.slice(cleanUrl.length);
-      out += `<a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cleanUrl)}</a>` + escapeHtml(trail);
+    const src = String(line || '');
+    WEB_URL_RE.lastIndex = 0;
+    src.replace(WEB_URL_RE, (match, offset) => {
+      if(offset > 0 && /[a-zA-Z0-9@]/.test(src[offset - 1])) return match;
+      const { cleanUrl, trail } = trimTrailingUrlPunct(match);
+      if(!isValidWebUrl(cleanUrl)) return match;
+      const href = normalizeWebHref(cleanUrl);
+      out += escapeHtml(src.slice(last, offset));
+      out += `<a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cleanUrl)}</a>` + escapeHtml(trail);
       last = offset + match.length;
       return match;
     });
-    out += escapeHtml(line.slice(last));
+    out += escapeHtml(src.slice(last));
     return out;
+  }
+
+  function linkifyTextNode(textNode){
+    if(!textNode || textNode.nodeType !== 3) return false;
+    const text = textNode.nodeValue || '';
+    if(!/(?:https?:\/\/|www\.)/i.test(text)) return false;
+    let last = 0;
+    let found = false;
+    const frag = document.createDocumentFragment();
+    WEB_URL_RE.lastIndex = 0;
+    let m;
+    while((m = WEB_URL_RE.exec(text)) !== null){
+      const match = m[0];
+      const offset = m.index;
+      if(offset > 0 && /[a-zA-Z0-9@]/.test(text[offset - 1])) continue;
+      const { cleanUrl, trail } = trimTrailingUrlPunct(match);
+      if(!isValidWebUrl(cleanUrl)) continue;
+      found = true;
+      if(offset > last) frag.appendChild(document.createTextNode(text.slice(last, offset)));
+      const a = document.createElement('a');
+      a.href = normalizeWebHref(cleanUrl);
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = cleanUrl;
+      frag.appendChild(a);
+      if(trail) frag.appendChild(document.createTextNode(trail));
+      last = offset + match.length;
+    }
+    if(!found) return false;
+    if(last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+    textNode.parentNode.replaceChild(frag, textNode);
+    return true;
+  }
+
+  function linkifyElementTextNodes(rootEl){
+    if(!rootEl) return false;
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, {
+      acceptNode(node){
+        const parent = node.parentElement;
+        if(!parent) return NodeFilter.FILTER_REJECT;
+        if(parent.closest('a, code, pre, script, style, textarea, .check-box')) return NodeFilter.FILTER_REJECT;
+        return /(?:https?:\/\/|www\.)/i.test(node.nodeValue || '') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    const toProcess = [];
+    let cur;
+    while((cur = walker.nextNode())) toProcess.push(cur);
+    let changed = false;
+    toProcess.forEach((tn) => {
+      if(linkifyTextNode(tn)) changed = true;
+    });
+    return changed;
+  }
+
+  function linkifyTypedUrlBeforeCaret(){
+    const sel = window.getSelection();
+    if(!sel || !sel.rangeCount || !sel.isCollapsed) return false;
+    const node = sel.anchorNode;
+    if(!node || node.nodeType !== 3 || !editor.contains(node)) return false;
+    const parent = node.parentElement;
+    if(!parent || parent.closest('a, code, pre, .check-box')) return false;
+    const text = node.nodeValue || '';
+    const caret = sel.anchorOffset;
+    const beforeCaret = text.slice(0, caret);
+    const spaceMatch = beforeCaret.match(/^(.*?)(\S+)([ \u00A0]+)$/);
+    if(!spaceMatch) return false;
+    const prefix = spaceMatch[1];
+    const token = spaceMatch[2];
+    const spaces = spaceMatch[3];
+    if(prefix.length > 0 && /[a-zA-Z0-9@]/.test(prefix[prefix.length - 1])) return false;
+    const urlHead = token.match(/^(?:https?:\/\/|www\.)[^\s<>"']+/i);
+    if(!urlHead || urlHead[0].length !== token.length) return false;
+    const { cleanUrl, trail } = trimTrailingUrlPunct(token);
+    if(!isValidWebUrl(cleanUrl)) return false;
+
+    const afterCaret = text.slice(caret);
+    const frag = document.createDocumentFragment();
+    if(prefix) frag.appendChild(document.createTextNode(prefix));
+    const a = document.createElement('a');
+    a.href = normalizeWebHref(cleanUrl);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = cleanUrl;
+    frag.appendChild(a);
+    const tailText = trail + spaces + afterCaret;
+    const tailNode = document.createTextNode(tailText);
+    frag.appendChild(tailNode);
+    node.parentNode.replaceChild(frag, node);
+
+    const nextRange = document.createRange();
+    nextRange.setStart(tailNode, trail.length + spaces.length);
+    nextRange.collapse(true);
+    sel.removeAllRanges();
+    sel.addRange(nextRange);
+    return true;
+  }
+
+  function openExternalUrl(url){
+    if(!url || !/^https?:\/\//i.test(url)) return;
+    hideLinkPill();
+    if(document.activeElement === editor){
+      try{ editor.blur(); }catch(err){}
+    }
+    window.open(url, '_blank', 'noopener,noreferrer');
+    setTimeout(hideLinkPill, 0);
   }
 
   function insertHtmlFragmentAtSelection(htmlStr){
@@ -5209,16 +5396,27 @@
       return;
     }
     const a = e.target.closest('a[href]');
-    if(a && /^https?:\/\//i.test(a.href)){
-      if(e.ctrlKey || e.metaKey){
+    if(a){
+      const rawHref = (a.getAttribute('href') || '').trim();
+      const targetUrl = /^https?:\/\//i.test(rawHref)
+        ? rawHref
+        : (/^www\./i.test(rawHref) ? ('https://' + rawHref) : (/^https?:\/\//i.test(a.href) ? a.href : ''));
+      if(targetUrl){
+        const sel = window.getSelection();
+        const hasSelection = !!(sel && !sel.isCollapsed && sel.toString().trim().length > 0);
+        if(hasSelection) return;
+        if(e.altKey){
+          e.preventDefault();
+          showLinkPillFor(targetUrl);
+          return;
+        }
         e.preventDefault();
-        window.open(a.href, '_blank', 'noopener,noreferrer');
+        e.stopPropagation();
+        openExternalUrl(targetUrl);
         return;
       }
-      showLinkPillFor(a.href);
-    } else {
-      setTimeout(updateLinkPill, 0);
     }
+    setTimeout(updateLinkPill, 0);
   });
 
   editor.addEventListener('keydown', (e) => {
@@ -5338,6 +5536,7 @@
         closeEditor();
         document.body.setAttribute('data-screen', 'notes');
       } else if(current === 'notes'){
+        if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
         document.body.setAttribute('data-screen', 'folders');
       }
     } finally {
@@ -5433,6 +5632,7 @@
   }
 
   el('backToFolders').addEventListener('click', () => {
+    if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
     if(narrowMq.matches && history.state && history.state.screen === 'notes'){ history.back(); }
     else { document.body.setAttribute('data-screen','folders'); }
   });
@@ -6037,21 +6237,9 @@
 
   /* ---------------- partage Android (Web Share Target) ---------------- */
   function linkifyTextToHtml(rawText){
-    const urlRegex = /(https?:\/\/[^\s<>"']+)/gi;
-    return rawText.split(/\r?\n/).map((line) => {
+    return String(rawText || '').split(/\r?\n/).map((line) => {
       if(!line.trim()) return '<div><br></div>';
-      let out = '';
-      let last = 0;
-      line.replace(urlRegex, (match, _g1, offset) => {
-        out += escapeHtml(line.slice(last, offset));
-        const cleanUrl = match.replace(/[.,);!?]+$/, '');
-        const trail = match.slice(cleanUrl.length);
-        out += `<a href="${escapeHtml(cleanUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cleanUrl)}</a>` + escapeHtml(trail);
-        last = offset + match.length;
-        return match;
-      });
-      out += escapeHtml(line.slice(last));
-      return `<div>${out}</div>`;
+      return `<div>${linkifyInlineHtml(line)}</div>`;
     }).join('');
   }
 
@@ -6086,8 +6274,9 @@
     }
     if(rawUrl && (!rawText || !rawText.includes(rawUrl))){
       if(htmlParts.length) htmlParts.push('<div><br></div>');
-      if(/^https?:\/\//i.test(rawUrl)){
-        htmlParts.push(`<div><a href="${escapeHtml(rawUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rawUrl)}</a></div>`);
+      if(/^(?:https?:\/\/|www\.)/i.test(rawUrl) && isValidWebUrl(rawUrl)){
+        const href = normalizeWebHref(rawUrl);
+        htmlParts.push(`<div><a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(rawUrl)}</a></div>`);
       } else {
         htmlParts.push(`<div>${escapeHtml(rawUrl)}</div>`);
       }
