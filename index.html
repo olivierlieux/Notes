@@ -268,7 +268,7 @@
     content:''; position:absolute; left:5.5px; top:13.6px; transform:translateY(-50%);
     width:6px; height:6px; border-radius:50%; background:var(--text-onDark);
   }
-  .editor a{ color:var(--accent-2); }
+  .editor a{ color:var(--accent); }
   .check-item{ display:flex; align-items:center; gap:9px; margin-bottom:8px; min-height:22px; }
   .check-box{
     width:17px; height:17px; border:1.5px solid var(--muted-onDark); border-radius:5px; flex:0 0 17px;
@@ -446,12 +446,31 @@
     .modal-backdrop.sheet{ align-items:flex-end; padding:0; }
     .modal-backdrop.sheet .modal-box{ max-width:none; border-radius:16px 16px 0 0; padding-bottom:env(safe-area-inset-bottom,0px); }
   }
-  /* barres de défilement discrètes : style personnalisé uniquement sur PC (souris),
+  /* barres de défilement auto-masquantes sur PC (apparaissent au défilement ou au bord droit, puis s'effacent après ~2 s),
      sur smartphone on laisse Android/iOS gérer la barre native auto-masquante */
+  @property --sb-alpha{
+    syntax:'<number>';
+    inherits:true;
+    initial-value:0;
+  }
   .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body{ color-scheme:dark; }
   @media (pointer: fine){
+    .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body{
+      --sb-alpha:0;
+      transition:--sb-alpha .45s ease;
+    }
+    .page-wrap.sb-visible, .note-items.sb-visible, .pane-folders.sb-visible, .menu-list.sb-visible,
+    .dd-pop.sb-visible, .manage-list.sb-visible, .settings-content.sb-visible, .nm-body.sb-visible,
+    .page-wrap.sb-hover, .note-items.sb-hover, .pane-folders.sb-hover, .menu-list.sb-hover,
+    .dd-pop.sb-hover, .manage-list.sb-hover, .settings-content.sb-hover, .nm-body.sb-hover{
+      --sb-alpha:0.24;
+      transition:--sb-alpha .14s ease;
+    }
     @supports not selector(::-webkit-scrollbar){
-      .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body{ scrollbar-width:thin; scrollbar-color:rgba(255,255,255,.22) transparent; }
+      .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body{
+        scrollbar-width:thin;
+        scrollbar-color:rgba(255,255,255,var(--sb-alpha)) transparent;
+      }
     }
     .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
     .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar, .settings-content::-webkit-scrollbar, .nm-body::-webkit-scrollbar{ width:10px; height:10px; }
@@ -459,11 +478,11 @@
     .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track, .settings-content::-webkit-scrollbar-track, .nm-body::-webkit-scrollbar-track{ background:transparent; }
     .page-wrap::-webkit-scrollbar-thumb, .note-items::-webkit-scrollbar-thumb, .pane-folders::-webkit-scrollbar-thumb,
     .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb, .settings-content::-webkit-scrollbar-thumb, .nm-body::-webkit-scrollbar-thumb{
-      background:rgba(255,255,255,.18); border-radius:999px; border:3px solid transparent; background-clip:content-box;
+      background:rgba(255,255,255,var(--sb-alpha)); border-radius:999px; border:3px solid transparent; background-clip:content-box;
     }
     .page-wrap::-webkit-scrollbar-thumb:hover, .note-items::-webkit-scrollbar-thumb:hover, .pane-folders::-webkit-scrollbar-thumb:hover,
     .menu-list::-webkit-scrollbar-thumb:hover, .dd-pop::-webkit-scrollbar-thumb:hover, .manage-list::-webkit-scrollbar-thumb:hover, .settings-content::-webkit-scrollbar-thumb:hover, .nm-body::-webkit-scrollbar-thumb:hover{
-      background:rgba(232,135,30,.7); background-clip:content-box;
+      background:rgba(232,135,30,.75); background-clip:content-box;
     }
   }
 
@@ -542,7 +561,7 @@
     max-width:100%;
   }
   .editor a{
-    color:var(--accent-2);
+    color:var(--accent);
     text-decoration:underline;
     text-underline-offset:2px;
     word-break:break-all;
@@ -672,8 +691,8 @@
     max-width:min(280px, calc(100vw - 32px));
     padding:9px 14px;
     border-radius:999px;
-    background:var(--accent-2);
-    color:#FFFFFF;
+    background:var(--accent);
+    color:var(--accent-ink);
     text-decoration:none;
     font-size:13.5px;
     font-weight:600;
@@ -6439,6 +6458,70 @@
     applyColumnWidths();
     if(selectedNoteId) autoSizeTitle();
   });
+
+  /* ---------------- barres de défilement auto-masquantes sur PC ---------------- */
+  (function initAutoHideScrollbars(){
+    const fineMq = window.matchMedia('(pointer: fine)');
+    const SB_SEL = '.page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body';
+    const HIDE_DELAY_MS = 1800;
+    const hideTimers = new WeakMap();
+    let hoveredSbEl = null;
+
+    function revealScrollbar(elNode){
+      if(!elNode || !fineMq.matches) return;
+      if(elNode.scrollHeight <= elNode.clientHeight + 1) return;
+      elNode.classList.add('sb-visible');
+      const prev = hideTimers.get(elNode);
+      if(prev) clearTimeout(prev);
+      const t = setTimeout(() => {
+        hideTimers.delete(elNode);
+        if(elNode !== hoveredSbEl) elNode.classList.remove('sb-visible');
+      }, HIDE_DELAY_MS);
+      hideTimers.set(elNode, t);
+    }
+
+    document.addEventListener('scroll', (e) => {
+      if(!fineMq.matches) return;
+      const target = e.target;
+      if(target && target.nodeType === 1 && target.matches && target.matches(SB_SEL)){
+        revealScrollbar(target);
+      }
+    }, true);
+
+    document.addEventListener('pointermove', (e) => {
+      if(!fineMq.matches || e.pointerType !== 'mouse') return;
+      const candidate = e.target && e.target.closest ? e.target.closest(SB_SEL) : null;
+      let nextHovered = null;
+      if(candidate && candidate.scrollHeight > candidate.clientHeight + 1){
+        const rect = candidate.getBoundingClientRect();
+        if(e.clientX >= rect.right - 18 && e.clientX <= rect.right + 2){
+          nextHovered = candidate;
+        }
+      }
+      if(nextHovered !== hoveredSbEl){
+        if(hoveredSbEl){
+          const prevEl = hoveredSbEl;
+          prevEl.classList.remove('sb-hover');
+          revealScrollbar(prevEl);
+        }
+        hoveredSbEl = nextHovered;
+        if(hoveredSbEl){
+          hoveredSbEl.classList.add('sb-hover');
+          const prevT = hideTimers.get(hoveredSbEl);
+          if(prevT){ clearTimeout(prevT); hideTimers.delete(hoveredSbEl); }
+        }
+      }
+    }, { passive: true });
+
+    document.addEventListener('pointerleave', () => {
+      if(hoveredSbEl){
+        const prevEl = hoveredSbEl;
+        hoveredSbEl = null;
+        prevEl.classList.remove('sb-hover');
+        revealScrollbar(prevEl);
+      }
+    });
+  })();
 
   /* ---------------- boot ---------------- */
   initStorage();
