@@ -3653,6 +3653,81 @@
     :root[data-text-size="xlarge"] .folder-item{ font-size:19.5px; }
   }
 
+
+  /* ---------- Ajustement v38 : alignement vertical strict (compteurs <-> Nouveau dossier ; ⋮ <-> ⌄ <-> Nouvelle note) ---------- */
+  .folder-count{
+    text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+
+  @media (min-width: 900px){
+    /* Colonne Dossiers : compteurs centrés sur l'axe exact de l'icône Nouveau dossier (36px depuis le bord droit interne -> centre à 18px) */
+    .folder-item:has(.folder-count){
+      padding-right:0 !important;
+    }
+    .folder-count{
+      width:36px;
+      flex:0 0 36px;
+    }
+
+    /* Colonne Liste : Nouvelle note (centre 18px), flèche ⌄ du tri (1+10+7 = 18px) et ⋮ de la carte (12-8+14 = 18px) sur le même axe */
+    .sort-wrap .dd-btn{
+      padding-right:10px;
+    }
+    .note-card-more{
+      width:28px;
+      margin:-4px -8px -4px 0;
+    }
+  }
+
+  @media (max-width: 899px){
+    /* Écran Dossiers : compteurs centrés sur le bord droit des boutons d'en-tête (40px -> centre à 20px) */
+    .folder-item:has(.folder-count){
+      padding-right:0 !important;
+    }
+    .folder-count{
+      width:40px;
+      flex:0 0 40px;
+    }
+
+    /* Écran Liste : même marge droite de 16px partout -> Nouvelle note (20px), flèche ⌄ (1+11+8 = 20px) et ⋮ (14-14+20 = 20px) alignés */
+    .note-items{
+      padding:6px 16px 24px;
+    }
+    .sort-wrap .dd-btn{
+      padding-right:11px;
+    }
+    :root[data-text-size="normal"] .note-card{
+      padding:12px 14px;
+    }
+    .note-card-more{
+      width:40px;
+      margin:-8px -14px -8px 0;
+    }
+  }
+
+
+  /* ---------- Ajustement v39 : icônes actives de la barre d'outils en trait orange sans carré plein ---------- */
+  .tb-btn.is-active{
+    background:transparent;
+    color:var(--accent);
+  }
+  .tb-btn.is-active:hover{
+    background:rgba(232,135,30,.12);
+    color:var(--accent);
+  }
+  @media (hover: none){
+    .tb-btn.is-active:hover{
+      background:transparent;
+    }
+    .tb-btn:active{
+      background:rgba(255,255,255,.08);
+    }
+    .tb-btn.is-active:active{
+      background:rgba(232,135,30,.16);
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
