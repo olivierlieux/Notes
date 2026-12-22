@@ -3354,6 +3354,178 @@
     }
   }
 
+
+  /* ---------- Ajustements v32 : en-têtes sans contour alignés, icônes barre d'outils agrandies, étoile favoris centrée ---------- */
+
+  /* 1. En-têtes sans contour, même taille (20px PC / 22px mobile) et même hauteur verticale sur les 3 colonnes PC */
+  .hdr-icon-ghost{
+    background:transparent;
+    border:none;
+    color:var(--text-onDark);
+  }
+  .hdr-icon-ghost:hover{
+    background:rgba(255,255,255,.08);
+    border:none;
+  }
+  .hdr-icon-btn.is-active{
+    background:rgba(232,135,30,.18);
+    border:none;
+    color:var(--accent);
+  }
+  .hdr-icon-btn svg{
+    width:20px;
+    height:20px;
+  }
+
+  @media (min-width: 900px){
+    .pane-folders{
+      padding-top:16px;
+    }
+    .folders-header{
+      min-height:34px;
+    }
+    .list-header{
+      padding-top:16px;
+    }
+    .list-title-row{
+      min-height:34px;
+    }
+    .editor-header{
+      padding:16px 22px 12px;
+      min-height:62px;
+    }
+    .focus-btn{
+      width:34px;
+      height:34px;
+      border-radius:9px;
+      border:none;
+      background:transparent;
+      color:var(--text-onDark);
+    }
+    .focus-btn:hover{
+      background:rgba(255,255,255,.08);
+      color:var(--text-onDark);
+    }
+    .focus-btn.is-active{
+      background:rgba(232,135,30,.18);
+      border:none;
+      color:var(--accent);
+    }
+    .focus-btn svg{
+      width:20px;
+      height:20px;
+    }
+    .editor-more-btn{
+      width:34px;
+      height:34px;
+      border-radius:9px;
+    }
+    .editor-more-btn svg{
+      width:20px;
+      height:20px;
+    }
+  }
+
+  @media (max-width: 899px){
+    .hdr-icon-btn svg{
+      width:22px;
+      height:22px;
+    }
+    .editor-more-btn svg{
+      width:22px;
+      height:22px;
+    }
+  }
+
+  @media (hover: none){
+    .hdr-icon-ghost:hover{ background:transparent; }
+    .hdr-icon-ghost:active{ background:rgba(255,255,255,.1); }
+    .hdr-icon-btn.is-active:hover{ background:rgba(232,135,30,.18); }
+  }
+
+  /* 2. Icônes de la barre d'outils de rédaction légèrement agrandies (PC & smartphone) */
+  .toolbar{
+    gap:5px;
+  }
+  .tb-btn{
+    width:42px;
+    height:42px;
+  }
+  .tb-btn svg{
+    width:25px;
+    height:25px;
+  }
+  .tb-sep{
+    height:22px;
+    margin:0 5px;
+  }
+  @media (max-width: 899px){
+    .tb-btn{
+      width:42px;
+      height:42px;
+    }
+    .tb-btn svg{
+      width:25px;
+      height:25px;
+    }
+  }
+  @media (max-width: 560px){
+    .toolbar:not(.is-trashed){
+      gap:4px;
+      padding:6px 2px 10px;
+    }
+    .toolbar:not(.is-trashed) .tb-btn{
+      flex:0 0 42px;
+      width:42px;
+      min-width:42px;
+      max-width:42px;
+      height:42px;
+    }
+    .toolbar:not(.is-trashed) .tb-btn svg{
+      width:25px;
+      height:25px;
+    }
+    .tb-scroll-hint svg{
+      width:20px;
+      height:20px;
+    }
+  }
+
+  /* 3. Étoile favoris agrandie et parfaitement centrée avec le titre et les 3 points */
+  .note-card-top{
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .note-card-title{
+    line-height:1.3;
+  }
+  .note-card-pin{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 auto;
+    width:15.5px;
+    height:15.5px;
+    color:var(--accent);
+  }
+  .note-card-pin svg{
+    width:100%;
+    height:100%;
+    display:block;
+  }
+  @media (min-width: 900px){
+    :root[data-text-size="normal"] .note-card-pin{ width:14.5px; height:14.5px; }
+    :root[data-text-size="large"] .note-card-pin{ width:15.5px; height:15.5px; }
+    :root[data-text-size="xlarge"] .note-card-pin{ width:16.5px; height:16.5px; }
+  }
+  @media (max-width: 899px){
+    .note-card-pin{ width:17px; height:17px; }
+    :root[data-text-size="normal"] .note-card-pin{ width:16px; height:16px; }
+    :root[data-text-size="large"] .note-card-pin{ width:17.5px; height:17.5px; }
+    :root[data-text-size="xlarge"] .note-card-pin{ width:19px; height:19px; }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -3363,8 +3535,8 @@
     <div class="folders-header">
       <div class="brand">Notes</div>
       <div class="header-actions">
-        <button class="hdr-icon-btn hdr-icon-ghost" id="newFolderBtn" type="button" aria-label="Nouveau dossier" title="Nouveau dossier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/><path d="M12 10.5v5"/><path d="M9.5 13h5"/></svg></button>
-        <button class="hdr-icon-btn hdr-icon-primary quick-note-mobile" id="quickNewNoteBtn" type="button" aria-label="Nouvelle note" title="Nouvelle note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L12.2 15.8 8.5 17l1.2-3.7L18.4 3.6Z"/></svg></button>
+        <button class="hdr-icon-btn hdr-icon-ghost" id="newFolderBtn" type="button" aria-label="Nouveau dossier" title="Nouveau dossier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.3a2 2 0 0 1 2-2h4.1l2 2H19a2 2 0 0 1 2 2v9.4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6.3Z"/><path d="M12 10.6v5.2"/><path d="M9.4 13.2h5.2"/></svg></button>
+        <button class="hdr-icon-btn hdr-icon-primary quick-note-mobile" id="quickNewNoteBtn" type="button" aria-label="Nouvelle note" title="Nouvelle note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 4.4H6.2a2 2 0 0 0-2 2v11.4a2 2 0 0 0 2 2h11.4a2 2 0 0 0 2-2v-5.3"/><path d="M17.4 4.3a1.9 1.9 0 0 1 2.7 2.7L12.6 14.5l-3.4 1 1-3.4 7.2-7.8Z"/></svg></button>
       </div>
     </div>
     <div class="new-folder-row" id="newFolderRow"></div>
@@ -3381,9 +3553,9 @@
         <button class="back-btn" id="backToFolders" aria-label="Retour aux dossiers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <div class="list-title" id="listTitle">Toutes les notes</div>
         <div class="list-title-actions">
-          <button class="hdr-icon-btn hdr-icon-ghost" id="selectModeBtn" type="button" aria-label="Sélection multiple" title="Sélection multiple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="7" height="7" rx="1.6"/><path d="M5.5 8l1.2 1.2L8.8 7"/><path d="M14 8h6.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><path d="M14 17h6.5"/></svg></button>
-          <button class="hdr-icon-btn hdr-icon-ghost" id="templatesBtn" type="button" aria-label="Modèles de notes" title="Modèles de notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2.2"/><path d="M4 9h16"/><path d="M9.5 9v11.5"/></svg></button>
-          <button class="hdr-icon-btn hdr-icon-primary" id="newNoteBtn" type="button" aria-label="Nouvelle note" title="Nouvelle note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-6"/><path d="M18.4 3.6a2.1 2.1 0 0 1 3 3L12.2 15.8 8.5 17l1.2-3.7L18.4 3.6Z"/></svg></button>
+          <button class="hdr-icon-btn hdr-icon-ghost" id="selectModeBtn" type="button" aria-label="Sélection multiple" title="Sélection multiple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7.5" width="12.5" height="12.5" rx="2.4"/><path d="M6.8 13.8l2.1 2.1 4.1-4.3"/><path d="M8 4.2h10.2a2.3 2.3 0 0 1 2.3 2.3v10.2"/></svg></button>
+          <button class="hdr-icon-btn hdr-icon-ghost" id="templatesBtn" type="button" aria-label="Modèles de notes" title="Modèles de notes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="2.2"/><path d="M4.2 9.4h15.6"/><path d="M9.6 9.4v10.4"/></svg></button>
+          <button class="hdr-icon-btn hdr-icon-primary" id="newNoteBtn" type="button" aria-label="Nouvelle note" title="Nouvelle note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 4.4H6.2a2 2 0 0 0-2 2v11.4a2 2 0 0 0 2 2h11.4a2 2 0 0 0 2-2v-5.3"/><path d="M17.4 4.3a1.9 1.9 0 0 1 2.7 2.7L12.6 14.5l-3.4 1 1-3.4 7.2-7.8Z"/></svg></button>
           <button class="new-note-btn" id="emptyTrashBtn" style="display:none; background:var(--danger); color:#fff;">Vider</button>
         </div>
       </div>
@@ -3409,7 +3581,7 @@
     <div id="editorContent" style="display:none; flex:1; flex-direction:column; min-height:0;">
       <div class="editor-header">
         <button class="back-btn" id="backToList" aria-label="Retour à la liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <button class="focus-btn" id="focusBtn" type="button" aria-label="Mode Focus" aria-pressed="false" title="Mode Focus (Alt+F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/></svg></button>
+        <button class="focus-btn" id="focusBtn" type="button" aria-label="Mode Focus" aria-pressed="false" title="Mode Focus (Alt+F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.2" width="17" height="15.6" rx="2.3"/><path d="M9.4 4.2v15.6"/></svg></button>
         <select id="folderSelect"></select>
         <div class="spacer"></div>
         <div class="updated-label" id="updatedLabel"></div>
@@ -5683,7 +5855,7 @@
         <div class="note-card-body">
           <div class="note-card-top">
             <div class="note-card-title">${highlightHtml(n.title, q) || 'Sans titre'}</div>
-            ${n.pinned && !inTrash ? '<span class="note-card-pin">★</span>' : ''}
+            ${n.pinned && !inTrash ? '<span class="note-card-pin" aria-label="Épinglée"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.00 3.20 L14.54 9.31 L21.14 9.84 L16.11 14.14 L17.64 20.58 L12.00 17.13 L6.36 20.58 L7.89 14.14 L2.86 9.84 L9.46 9.31 Z"/></svg></span>' : ''}
             ${(inTrash || selectionMode) ? '' : '<button class="note-card-more" type="button" aria-label="Options de la note" title="Options"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg></button>'}
           </div>
           <div class="note-card-snippet${q ? ' wrap' : ''}">${snippetHtml(n, q)}</div>
