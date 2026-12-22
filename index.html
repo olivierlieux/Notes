@@ -3646,27 +3646,7 @@
   }
 
 
-  /* ---------- Ajustement v36 : alignement exact de la taille du texte Dossiers = Contenu des notes (PC & smartphone) ---------- */
-  @media (min-width: 900px){
-    :root[data-text-size="normal"] .folder-item{ font-size:14.5px; padding:8px 10px; }
-    :root[data-text-size="normal"] .folder-icon{ width:17px; height:17px; flex:0 0 17px; }
-    :root[data-text-size="normal"] .folder-icon svg{ width:17px; height:17px; }
-    :root[data-text-size="normal"] .folder-count,
-    :root[data-text-size="normal"] .folder-value-badge{ font-size:12px; }
-
-    :root[data-text-size="large"] .folder-item{ font-size:16px; padding:9px 10px; }
-    :root[data-text-size="large"] .folder-icon{ width:18px; height:18px; flex:0 0 18px; }
-    :root[data-text-size="large"] .folder-icon svg{ width:18px; height:18px; }
-    :root[data-text-size="large"] .folder-count,
-    :root[data-text-size="large"] .folder-value-badge{ font-size:12.5px; }
-
-    :root[data-text-size="xlarge"] .folder-item{ font-size:18px; padding:10px 11px; }
-    :root[data-text-size="xlarge"] .folder-icon{ width:19px; height:19px; flex:0 0 19px; }
-    :root[data-text-size="xlarge"] .folder-icon svg{ width:19px; height:19px; }
-    :root[data-text-size="xlarge"] .folder-count,
-    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:13.5px; }
-  }
-
+  /* ---------- Ajustement v37 : alignement Dossiers = Contenu des notes conservé sur smartphone uniquement (PC revenu à la v35) ---------- */
   @media (max-width: 899px){
     :root[data-text-size="normal"] .folder-item{ font-size:15.5px; }
     :root[data-text-size="large"] .folder-item{ font-size:17.5px; }
