@@ -4364,6 +4364,385 @@
     }
   }
 
+
+  /* ---------- Nouveautés v45 : Fenêtres flottantes de création (style NextUp sans cadres) & correction sélection note ---------- */
+
+  /* 1. Sélection de note sans cadre et sans dépassement à gauche */
+  .note-card{
+    border-left:none !important;
+  }
+  .note-card.is-selected{
+    background:rgba(232,135,30,.15) !important;
+    box-shadow:none !important;
+  }
+  @media (hover: none){
+    .note-swipe-wrap .note-card.is-selected:hover{
+      background:rgba(232,135,30,.15) !important;
+    }
+  }
+
+  /* Boutons d'en-tête dans les fenêtres Dossiers / Étiquettes (+ et ✕) */
+  .manage-header-acts{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    flex:0 0 auto;
+  }
+  .manage-add-btn{
+    color:var(--accent);
+    width:32px;
+    height:32px;
+    border-radius:8px;
+  }
+  .manage-add-btn:hover{
+    background:rgba(232,135,30,.14);
+    color:var(--accent);
+  }
+  .manage-add-btn svg{
+    width:18px;
+    height:18px;
+    display:block;
+  }
+
+  /* 2. Fenêtre flottante de création (Dossier / Étiquette) — style NextUp sans cadres */
+  .modal-backdrop.float-add-overlay{
+    position:fixed;
+    inset:0;
+    z-index:105;
+    background:rgba(0,0,0,.48);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    animation:floatOverlayIn .15s ease-out;
+  }
+  @keyframes floatOverlayIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+  }
+  .float-add-sheet{
+    width:100%;
+    max-width:460px;
+    background:#242424;
+    border:none;
+    border-radius:18px;
+    box-shadow:0 22px 56px rgba(0,0,0,.58);
+    padding:16px 18px 14px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    animation:floatSheetIn .16s cubic-bezier(.22,.61,.36,1);
+  }
+  @keyframes floatSheetIn{
+    from{ opacity:0; transform:translateY(10px) scale(.985); }
+    to{ opacity:1; transform:none; }
+  }
+  .float-add-handle{
+    display:none;
+  }
+  .float-add-input-row{
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-height:36px;
+  }
+  .float-add-ico{
+    flex:0 0 auto;
+    width:22px;
+    height:22px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--accent);
+    transition:color .15s ease;
+  }
+  .float-add-ico svg{
+    width:20px;
+    height:20px;
+    display:block;
+  }
+  .float-add-input{
+    flex:1;
+    min-width:0;
+    background:transparent;
+    border:none;
+    outline:none;
+    color:var(--text-onDark);
+    font-family:var(--sans);
+    font-size:17px;
+    font-weight:500;
+    line-height:1.35;
+    padding:4px 0;
+  }
+  .float-add-input::placeholder{
+    color:var(--muted);
+    font-weight:400;
+  }
+  .float-add-close{
+    flex:0 0 28px;
+    width:28px;
+    height:28px;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,.07);
+    color:var(--muted-onDark);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    padding:0;
+    transition:background .15s ease, color .15s ease;
+  }
+  .float-add-close svg{
+    width:13px;
+    height:13px;
+    display:block;
+  }
+
+  /* Bandeau de pastilles (couleurs ou étiquettes) sans cadres */
+  .float-add-pills{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    overflow-x:auto;
+    scrollbar-width:none;
+    padding:2px 0;
+    -webkit-overflow-scrolling:touch;
+  }
+  .float-add-pills::-webkit-scrollbar{ display:none; }
+  .float-add-pills.wrap-pills{
+    flex-wrap:wrap;
+    max-height:152px;
+    overflow-y:auto;
+    overflow-x:hidden;
+  }
+  .float-color-pill{
+    flex:0 0 auto;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    border:2px solid transparent;
+    background:rgba(255,255,255,.06);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    padding:0;
+    transition:transform .12s ease, background .12s ease;
+  }
+  .float-color-pill span{
+    width:16px;
+    height:16px;
+    border-radius:50%;
+    display:block;
+  }
+  .float-color-pill.is-selected{
+    background:rgba(255,255,255,.16);
+    transform:scale(1.06);
+  }
+  .float-color-pill.is-selected span{
+    box-shadow:0 0 0 2px #242424, 0 0 0 3.6px rgba(255,255,255,.88);
+  }
+
+  .float-tag-pill{
+    flex:0 0 auto;
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    padding:6px 12px;
+    border-radius:999px;
+    border:1.5px solid transparent;
+    background:#2E2E2E;
+    color:var(--muted-onDark);
+    font-family:var(--sans);
+    font-size:13.5px;
+    font-weight:500;
+    line-height:1.25;
+    cursor:pointer;
+    transition:background .12s ease, color .12s ease;
+    white-space:nowrap;
+  }
+  .float-tag-pill.is-on{
+    background:rgba(232,135,30,.18);
+    color:var(--text-onDark);
+  }
+  .float-tag-pill .t-hash{
+    color:var(--accent);
+    font-weight:600;
+  }
+  .float-tag-pill .t-chk{
+    color:var(--accent);
+    font-size:12px;
+    font-weight:700;
+  }
+  .float-empty-hint{
+    font-size:13px;
+    color:var(--muted);
+    padding:2px 2px;
+  }
+
+  /* Barre d'action du bas + bouton circulaire orange */
+  .float-add-foot{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding-top:2px;
+  }
+  .float-add-meta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    min-width:0;
+  }
+  .float-add-hint{
+    font-size:12.5px;
+    color:var(--muted);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .float-add-link{
+    background:none;
+    border:none;
+    color:var(--accent);
+    font-family:var(--sans);
+    font-size:13.5px;
+    font-weight:600;
+    cursor:pointer;
+    padding:6px 10px;
+    margin-left:-10px;
+    border-radius:9px;
+    transition:background .14s ease;
+  }
+  .float-add-send{
+    flex:0 0 38px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    border:none;
+    background:var(--accent);
+    color:var(--accent-ink);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    padding:0;
+    transition:opacity .15s ease, transform .12s ease, filter .15s ease;
+  }
+  .float-add-send:disabled{
+    opacity:.32;
+    cursor:default;
+    pointer-events:none;
+  }
+  .float-add-send svg{
+    width:19px;
+    height:19px;
+    display:block;
+  }
+
+  @media (hover: hover) and (pointer: fine){
+    .float-add-close:hover{ background:rgba(255,255,255,.14); color:var(--text-onDark); }
+    .float-color-pill:hover{ background:rgba(255,255,255,.13); }
+    .float-tag-pill:hover{ background:#363636; color:var(--text-onDark); }
+    .float-tag-pill.is-on:hover{ background:rgba(232,135,30,.24); }
+    .float-add-link:hover{ background:rgba(232,135,30,.14); }
+    .float-add-send:hover{ filter:brightness(1.07); }
+  }
+
+  @media (min-width: 900px){
+    :root[data-text-size="xlarge"] .float-add-input{ font-size:18.5px; }
+    :root[data-text-size="xlarge"] .float-tag-pill{ font-size:14.5px; }
+  }
+
+  @media (max-width: 899px){
+    .modal-backdrop.float-add-overlay{
+      align-items:flex-end;
+      justify-content:center;
+      padding:0;
+      top:var(--vv-top, 0px);
+      height:var(--vvh, 100%);
+      bottom:auto;
+    }
+    .float-add-sheet{
+      max-width:none;
+      background:#222222;
+      border-radius:22px 22px 0 0;
+      padding:10px 16px calc(14px + env(safe-area-inset-bottom, 0px));
+      gap:14px;
+      box-shadow:0 -12px 36px rgba(0,0,0,.55);
+      animation:floatSheetMobIn .18s cubic-bezier(.22,.61,.36,1);
+    }
+    @keyframes floatSheetMobIn{
+      from{ transform:translateY(28px); opacity:.6; }
+      to{ transform:none; opacity:1; }
+    }
+    .float-add-handle{
+      display:block;
+      width:38px;
+      height:4px;
+      border-radius:999px;
+      background:rgba(255,255,255,.18);
+      margin:0 auto 2px;
+      flex:0 0 auto;
+    }
+    .float-add-input-row{
+      gap:12px;
+    }
+    .float-add-ico svg{
+      width:21px;
+      height:21px;
+    }
+    .float-add-input{
+      font-size:18px;
+    }
+    .float-add-close{
+      width:32px;
+      height:32px;
+      flex:0 0 32px;
+    }
+    .float-color-pill{
+      width:36px;
+      height:36px;
+    }
+    .float-color-pill span{
+      width:19px;
+      height:19px;
+    }
+    .float-color-pill.is-selected span{
+      box-shadow:0 0 0 2px #222222, 0 0 0 3.8px rgba(255,255,255,.9);
+    }
+    .float-tag-pill{
+      font-size:14.5px;
+      padding:7px 13px;
+      background:#2A2A2A;
+    }
+    .float-add-link{
+      font-size:14.5px;
+    }
+    .float-add-send{
+      flex:0 0 44px;
+      width:44px;
+      height:44px;
+    }
+    .float-add-send svg{
+      width:21px;
+      height:21px;
+    }
+    .manage-add-btn{
+      width:38px;
+      height:38px;
+    }
+    .manage-add-btn svg{
+      width:20px;
+      height:20px;
+    }
+    :root[data-text-size="large"] .float-add-input{ font-size:19px; }
+    :root[data-text-size="large"] .float-tag-pill{ font-size:15px; }
+    :root[data-text-size="xlarge"] .float-add-input{ font-size:20.5px; }
+    :root[data-text-size="xlarge"] .float-tag-pill{ font-size:16px; }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -4738,6 +5117,7 @@
 
   function openManageFoldersModal(){
     if(document.getElementById('manageFoldersModal')) return;
+    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'manageFoldersModal';
@@ -4745,7 +5125,10 @@
       <div class="modal-box manage-box">
         <div class="manage-header">
           <span>Dossiers</span>
-          <button class="icon-btn" id="closeManageBtn" aria-label="Fermer">✕</button>
+          <span class="manage-header-acts">
+            <button class="icon-btn manage-add-btn" id="manageAddFolderBtn" type="button" aria-label="Nouveau dossier" title="Nouveau dossier">${plusSvg}</button>
+            <button class="icon-btn" id="closeManageBtn" aria-label="Fermer">✕</button>
+          </span>
         </div>
         <div class="manage-sub">Glisse la poignée ou maintiens un dossier pour changer l’ordre. Touche la pastille pour modifier sa couleur.</div>
         <div class="manage-list" id="manageList"></div>
@@ -4753,6 +5136,7 @@
     document.body.appendChild(backdrop);
     backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeManageModal(); });
     document.getElementById('closeManageBtn').addEventListener('click', closeManageModal);
+    document.getElementById('manageAddFolderBtn').addEventListener('click', () => openCreateFolderSheet());
     setupManageDrag(document.getElementById('manageList'));
     renderManageList();
   }
@@ -4765,6 +5149,7 @@
 
   function openManageTagsModal(){
     if(document.getElementById('manageTagsModal')) return;
+    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'manageTagsModal';
@@ -4772,7 +5157,10 @@
       <div class="modal-box manage-box">
         <div class="manage-header">
           <span>Étiquettes</span>
-          <button class="icon-btn" id="closeManageTagsBtn" aria-label="Fermer">✕</button>
+          <span class="manage-header-acts">
+            <button class="icon-btn manage-add-btn" id="manageAddTagBtn" type="button" aria-label="Nouvelle étiquette" title="Nouvelle étiquette">${plusSvg}</button>
+            <button class="icon-btn" id="closeManageTagsBtn" aria-label="Fermer">✕</button>
+          </span>
         </div>
         <div class="manage-sub">Touche une étiquette pour afficher ses notes, ou utilise le crayon et la corbeille pour la renommer ou la supprimer partout.</div>
         <div class="manage-list" id="manageTagsList"></div>
@@ -4780,6 +5168,10 @@
     document.body.appendChild(backdrop);
     backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeManageTagsModal(); });
     document.getElementById('closeManageTagsBtn').addEventListener('click', closeManageTagsModal);
+    document.getElementById('manageAddTagBtn').addEventListener('click', () => {
+      closeManageTagsModal();
+      openCreateTagSheet();
+    });
     renderManageTagsList();
   }
 
@@ -5092,6 +5484,7 @@
       })),
       notes: notes.map(n => ({
         id: n.id, title: n.title || '', content: n.content || '', folderId: n.folderId || null,
+        tags: getNoteTags(n),
         pinned: !!n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: !!n.trashed, trashedAt: n.trashedAt || 0,
         hideChecked: !!n.hideChecked,
         ...(Array.isArray(n.versions) && n.versions.length ? { versions: n.versions.slice(0, 3) } : {}),
@@ -5100,6 +5493,7 @@
       })),
       templates: templates.map(t => ({
         id: t.id, name: t.name || 'Modèle', title: t.title || '', content: t.content || '',
+        tags: getNoteTags(t),
         createdAt: t.createdAt || 0, updatedAt: t.updatedAt || t.createdAt || 0, syncAt: t.syncAt || t.updatedAt || t.createdAt || 0
       })),
       deletedIds: {
@@ -5232,6 +5626,7 @@
       renderNoteList();
       renderFolderSelect();
       renderManageList();
+      if(typeof renderManageTagsList === 'function') renderManageTagsList();
 
       // Rafraîchit la note ouverte uniquement si l'utilisateur n'est pas en train de taper dedans
       if(selectedNoteId && localRevision === revAtStart && !saveTimer){
@@ -5326,8 +5721,8 @@
         version: 1,
         exportedAt: new Date().toISOString(),
         folders: folders.map(f => ({ id: f.id, name: f.name, color: f.color, icon: f.icon, order: f.order, createdAt: f.createdAt })),
-        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, pinned: n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, ...(Array.isArray(n.versions) && n.versions.length ? { versions: n.versions.slice(0, 3) } : {}), ...(typeof n.order === 'number' ? { order: n.order } : {}), createdAt: n.createdAt, updatedAt: n.updatedAt })),
-        templates: templates.map(t => ({ id: t.id, name: t.name, title: t.title, content: t.content, createdAt: t.createdAt, updatedAt: t.updatedAt }))
+        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, tags: getNoteTags(n), pinned: n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, ...(Array.isArray(n.versions) && n.versions.length ? { versions: n.versions.slice(0, 3) } : {}), ...(typeof n.order === 'number' ? { order: n.order } : {}), createdAt: n.createdAt, updatedAt: n.updatedAt })),
+        templates: templates.map(t => ({ id: t.id, name: t.name, title: t.title, content: t.content, tags: getNoteTags(t), createdAt: t.createdAt, updatedAt: t.updatedAt }))
       };
       const json = JSON.stringify(payload, null, 2);
       const filename = `notes-sauvegarde-${dateStamp()}.json`;
@@ -5701,6 +6096,7 @@
     infoCache.clear();
     renderAll();
     renderManageList();
+    if(typeof renderManageTagsList === 'function') renderManageTagsList();
     if(isSyncConfigured()){
       await syncNow({ forceReplace: true });
     }
@@ -6103,9 +6499,11 @@
     }
   }
 
-  function createFolder(name){
+  function createFolder(name, customColor){
     const now = Date.now();
-    const color = FOLDER_COLORS[folders.length % FOLDER_COLORS.length];
+    const color = (customColor && FOLDER_COLORS.includes(customColor))
+      ? customColor
+      : FOLDER_COLORS[folders.length % FOLDER_COLORS.length];
     const maxOrder = folders.reduce((m,f) => Math.max(m, f.order ?? 0), -1);
     const id = uid();
     folders.push({ id, name, color, createdAt: now, updatedAt: now, syncAt: now, order: maxOrder + 1 });
@@ -7685,26 +8083,79 @@
     });
   });
 
-  function openNewFolderInput(){
-    const row = el('newFolderRow');
-    row.innerHTML = '<input class="new-folder-input" id="newFolderInput" placeholder="Nom du dossier">';
-    const input = el('newFolderInput');
-    input.focus();
-    let done = false;
-    function commit(cancel){
-      if(done) return;
-      done = true;
-      const name = input.value.trim();
-      row.innerHTML = '';
-      if(!cancel && name) createFolder(name);
+  function openCreateFolderSheet(){
+    if(document.getElementById('createFolderSheet')) return;
+    let selectedColor = FOLDER_COLORS[folders.length % FOLDER_COLORS.length];
+    const folderSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6.2h-2l-1.7-1.8H5.6A2.2 2.2 0 0 0 3.4 6.6v10.6a2.2 2.2 0 0 0 2.2 2.2h12.8a2.2 2.2 0 0 0 2.2-2.2v-5.6"/><path d="M18.2 4.4v5.2M15.6 7h5.2"/></svg>';
+    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
+    const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-backdrop float-add-overlay';
+    overlay.id = 'createFolderSheet';
+    overlay.innerHTML = `
+      <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="Nouveau dossier">
+        <div class="float-add-handle" aria-hidden="true"></div>
+        <div class="float-add-input-row">
+          <span class="float-add-ico" id="floatFolderIco" style="color:${selectedColor};">${folderSvg}</span>
+          <input class="float-add-input" id="floatFolderInput" type="text" placeholder="Nom du dossier…" maxlength="50" autocomplete="off">
+          <button class="float-add-close" type="button" data-close-sheet="1" aria-label="Fermer">${closeSvg}</button>
+        </div>
+        <div class="float-add-pills" id="floatFolderColors" role="radiogroup" aria-label="Couleur du dossier">
+          ${FOLDER_COLORS.map(c => `<button class="float-color-pill${c === selectedColor ? ' is-selected' : ''}" type="button" data-fcolor="${c}" aria-label="Couleur ${c}" aria-pressed="${c === selectedColor}"><span style="background:${c};"></span></button>`).join('')}
+        </div>
+        <div class="float-add-foot">
+          <div class="float-add-meta"><span class="float-add-hint">Nouveau dossier</span></div>
+          <button class="float-add-send" id="floatFolderSend" type="button" aria-label="Créer le dossier" title="Créer le dossier" disabled>${sendSvg}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+    syncVisualViewportVars();
+
+    const inp = overlay.querySelector('#floatFolderInput');
+    const sendBtn = overlay.querySelector('#floatFolderSend');
+    const icoEl = overlay.querySelector('#floatFolderIco');
+
+    function syncSend(){
+      sendBtn.disabled = !inp.value.trim();
     }
-    input.addEventListener('keydown', (e) => {
-      if(e.key === 'Enter'){ e.preventDefault(); commit(false); }
-      if(e.key === 'Escape'){ commit(true); }
+    function submit(){
+      const name = inp.value.trim();
+      if(!name){ inp.focus(); return; }
+      overlay.remove();
+      createFolder(name, selectedColor);
+      showToast(`Dossier « ${name} » créé`);
+    }
+
+    inp.addEventListener('input', syncSend);
+    inp.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){ e.preventDefault(); submit(); }
     });
-    input.addEventListener('blur', () => commit(false));
+    sendBtn.addEventListener('click', submit);
+    overlay.addEventListener('click', (e) => {
+      if(e.target === overlay || e.target.closest('[data-close-sheet]')){
+        overlay.remove();
+        return;
+      }
+      const cBtn = e.target.closest('[data-fcolor]');
+      if(cBtn){
+        selectedColor = cBtn.dataset.fcolor;
+        if(icoEl) icoEl.style.color = selectedColor;
+        overlay.querySelectorAll('[data-fcolor]').forEach(b => {
+          const on = b.dataset.fcolor === selectedColor;
+          b.classList.toggle('is-selected', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        inp.focus();
+      }
+    });
+    requestAnimationFrame(() => { if(inp) inp.focus(); });
   }
-  document.getElementById('newFolderBtn').addEventListener('click', openNewFolderInput);
+
+  function openNewFolderInput(){
+    openCreateFolderSheet();
+  }
+  document.getElementById('newFolderBtn').addEventListener('click', openCreateFolderSheet);
 
   function syncSearchClearBtn(){
     if(searchClearBtn) searchClearBtn.classList.toggle('show', searchInput.value.length > 0);
@@ -8485,8 +8936,20 @@
     }
   }
 
+  function syncVisualViewportVars(){
+    if(window.visualViewport && narrowMq.matches){
+      document.documentElement.style.setProperty('--vvh', Math.max(220, Math.round(window.visualViewport.height)) + 'px');
+      document.documentElement.style.setProperty('--vv-top', Math.max(0, Math.round(window.visualViewport.offsetTop)) + 'px');
+    } else {
+      document.documentElement.style.removeProperty('--vvh');
+      document.documentElement.style.removeProperty('--vv-top');
+    }
+  }
+  syncVisualViewportVars();
+
   if(window.visualViewport){
     window.visualViewport.addEventListener('resize', () => {
+      syncVisualViewportVars();
       if(!narrowMq.matches){ appEl.style.height = ''; appEl.style.top = ''; positionLinkPill(); return; }
       const kbOpen = (window.innerHeight - window.visualViewport.height) > 100;
       if(kbOpen){
@@ -8500,6 +8963,7 @@
       positionLinkPill();
     });
     window.visualViewport.addEventListener('scroll', () => {
+      syncVisualViewportVars();
       if(narrowMq.matches){
         resetWindowScroll();
         positionLinkPill();
@@ -10234,49 +10698,63 @@
     opts = opts || {};
     const targetIds = (noteIds || []).filter(Boolean);
     if(!targetIds.length) return;
+    if(document.getElementById('tagsModal')) return;
     const isMulti = targetIds.length > 1;
+    const tagSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
     const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop';
-    backdrop.id = 'tagsModal';
+    const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
 
-    function renderModal(){
+    const backdrop = document.createElement('div');
+    backdrop.className = 'modal-backdrop float-add-overlay';
+    backdrop.id = 'tagsModal';
+    backdrop.innerHTML = `
+      <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="Étiquettes">
+        <div class="float-add-handle" aria-hidden="true"></div>
+        <div class="float-add-input-row">
+          <span class="float-add-ico">${tagSvg}</span>
+          <input class="float-add-input" id="modalTagInput" type="text" placeholder="Nouvelle étiquette…" maxlength="30" autocomplete="off">
+          <button class="float-add-close" type="button" data-close-tags="1" aria-label="Fermer">${closeSvg}</button>
+        </div>
+        <div class="float-add-pills wrap-pills" id="floatTagPills"></div>
+        <div class="float-add-foot">
+          <div class="float-add-meta" id="floatTagMeta"></div>
+          <button class="float-add-send" id="modalTagAddBtn" type="button" aria-label="Ajouter l’étiquette" title="Ajouter l’étiquette" disabled>${sendSvg}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(backdrop);
+    syncVisualViewportVars();
+
+    const inp = backdrop.querySelector('#modalTagInput');
+    const pillsEl = backdrop.querySelector('#floatTagPills');
+    const metaEl = backdrop.querySelector('#floatTagMeta');
+    const sendBtn = backdrop.querySelector('#modalTagAddBtn');
+
+    function renderPillsAndMeta(){
       const targetNotes = targetIds.map(id => notes.find(x => x.id === id)).filter(x => x && !x.trashed);
       if(!targetNotes.length){ backdrop.remove(); return; }
       const known = getAllKnownTags();
-      const pillsHtml = known.length
-        ? `<div class="tag-modal-pills">${known.map(tag => {
-            const onCount = targetNotes.filter(n => noteHasTag(n, tag)).length;
-            const allOn = onCount === targetNotes.length;
-            const someOn = onCount > 0 && !allOn;
-            return `<button class="tag-toggle-pill${allOn ? ' is-on' : ''}" type="button" data-toggle-tag="${escapeHtml(tag)}"><span class="t-hash">#</span><span>${escapeHtml(tag)}</span>${allOn ? '<span class="t-chk">✓</span>' : (someOn ? '<span class="t-chk">·</span>' : '')}</button>`;
-          }).join('')}</div>`
-        : '<div class="manage-empty" style="padding:14px 4px;">Aucune étiquette existante. Crée la première ci-dessus.</div>';
+      const filterQ = normalizeTagName(inp.value).toLowerCase();
+      const filtered = filterQ ? known.filter(t => t.toLowerCase().includes(filterQ)) : known;
 
-      backdrop.innerHTML = `<div class="modal-box sub-modal-box">
-        <div class="nm-header">
-          <div class="nm-title">${isMulti ? `Étiquettes (${targetNotes.length} notes)` : 'Étiquettes de la note'}</div>
-          <div class="nm-header-actions">
-            ${known.length ? '<button class="nm-header-link" type="button" data-manage-tags="1" title="Renommer ou supprimer des étiquettes">Gérer</button>' : ''}
-            <button class="nm-close" type="button" data-close-tags="1" aria-label="Fermer">${closeSvg}</button>
-          </div>
-        </div>
-        <div class="sub-modal-body" style="gap:12px;">
-          <div class="tag-modal-input-row">
-            <input class="tag-modal-input" id="modalTagInput" type="text" placeholder="Créer ou ajouter une étiquette…" maxlength="30" autocomplete="off">
-            <button class="tag-modal-add-btn" id="modalTagAddBtn" type="button">Ajouter</button>
-          </div>
-          ${pillsHtml}
-        </div>
-      </div>`;
-      const inp = backdrop.querySelector('#modalTagInput');
-      if(inp){
-        inp.addEventListener('keydown', (e) => {
-          if(e.key === 'Enter'){
-            e.preventDefault();
-            submitModalTag(inp.value);
-          }
-        });
+      if(sendBtn) sendBtn.disabled = !normalizeTagName(inp.value);
+
+      if(filtered.length){
+        pillsEl.innerHTML = filtered.map(tag => {
+          const onCount = targetNotes.filter(n => noteHasTag(n, tag)).length;
+          const allOn = onCount === targetNotes.length;
+          const someOn = onCount > 0 && !allOn;
+          return `<button class="float-tag-pill${allOn ? ' is-on' : ''}" type="button" data-toggle-tag="${escapeHtml(tag)}"><span class="t-hash">#</span><span>${escapeHtml(tag)}</span>${allOn ? '<span class="t-chk">✓</span>' : (someOn ? '<span class="t-chk">·</span>' : '')}</button>`;
+        }).join('');
+      } else if(known.length === 0){
+        pillsEl.innerHTML = '<span class="float-empty-hint">Saisis un nom puis valide pour créer ta première étiquette.</span>';
+      } else {
+        pillsEl.innerHTML = `<span class="float-empty-hint">Appuie sur la flèche orange pour créer « #${escapeHtml(normalizeTagName(inp.value))} ».</span>`;
+      }
+
+      if(metaEl){
+        const manageBtn = known.length ? '<button class="float-add-link" type="button" data-manage-tags="1" title="Renommer ou supprimer des étiquettes">Gérer</button>' : '';
+        const ctxHint = isMulti ? `<span class="float-add-hint">${targetNotes.length} notes</span>` : (!known.length ? '<span class="float-add-hint">Étiquettes</span>' : '');
+        metaEl.innerHTML = manageBtn + ctxHint;
       }
     }
 
@@ -10305,9 +10783,9 @@
         }
         scheduleSync(600);
       }
-      renderModal();
-      const inp = backdrop.querySelector('#modalTagInput');
-      if(inp) inp.focus();
+      inp.value = '';
+      renderPillsAndMeta();
+      inp.focus();
     }
 
     function toggleModalTag(tag){
@@ -10332,11 +10810,18 @@
         renderNoteTagsBar(notes.find(x => x.id === selectedNoteId));
       }
       scheduleSync(600);
-      renderModal();
+      renderPillsAndMeta();
     }
 
-    renderModal();
-    document.body.appendChild(backdrop);
+    inp.addEventListener('input', renderPillsAndMeta);
+    inp.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){
+        e.preventDefault();
+        submitModalTag(inp.value);
+      }
+    });
+    sendBtn.addEventListener('click', () => submitModalTag(inp.value));
+
     backdrop.addEventListener('click', (e) => {
       if(e.target === backdrop || e.target.closest('[data-close-tags]')){
         backdrop.remove();
@@ -10348,18 +10833,74 @@
         openManageTagsModal();
         return;
       }
-      if(e.target.closest('#modalTagAddBtn')){
-        const inp = backdrop.querySelector('#modalTagInput');
-        if(inp) submitModalTag(inp.value);
-        return;
-      }
       const pill = e.target.closest('[data-toggle-tag]');
       if(pill){
         toggleModalTag(pill.dataset.toggleTag);
       }
     });
-    const firstInp = backdrop.querySelector('#modalTagInput');
-    if(firstInp && !narrowMq.matches) firstInp.focus();
+
+    renderPillsAndMeta();
+    requestAnimationFrame(() => { if(inp) inp.focus(); });
+  }
+
+  function openCreateTagSheet(){
+    const openNote = selectedNoteId ? notes.find(x => x.id === selectedNoteId && !x.trashed) : null;
+    if(openNote && !narrowMq.matches){
+      openTagsModal([openNote.id]);
+      return;
+    }
+    if(document.getElementById('createTagSheet')) return;
+    const tagSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
+    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
+    const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-backdrop float-add-overlay';
+    overlay.id = 'createTagSheet';
+    overlay.innerHTML = `
+      <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="Nouvelle étiquette">
+        <div class="float-add-handle" aria-hidden="true"></div>
+        <div class="float-add-input-row">
+          <span class="float-add-ico">${tagSvg}</span>
+          <input class="float-add-input" id="floatNewTagInput" type="text" placeholder="Nom de l’étiquette…" maxlength="30" autocomplete="off">
+          <button class="float-add-close" type="button" data-close-sheet="1" aria-label="Fermer">${closeSvg}</button>
+        </div>
+        <div class="float-add-foot">
+          <div class="float-add-meta"><span class="float-add-hint">Créera une note avec cette étiquette</span></div>
+          <button class="float-add-send" id="floatNewTagSend" type="button" aria-label="Créer l’étiquette" title="Créer l’étiquette" disabled>${sendSvg}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+    syncVisualViewportVars();
+
+    const inp = overlay.querySelector('#floatNewTagInput');
+    const sendBtn = overlay.querySelector('#floatNewTagSend');
+
+    function syncSend(){
+      sendBtn.disabled = !normalizeTagName(inp.value);
+    }
+    function submit(){
+      const tag = normalizeTagName(inp.value);
+      if(!tag){ inp.focus(); return; }
+      const existing = getAllKnownTags().find(t => t.toLowerCase() === tag.toLowerCase());
+      const finalTag = existing || tag;
+      overlay.remove();
+      currentFolderId = 'tag:' + finalTag;
+      syncSortForCurrentFolder();
+      createNote({ tags: [finalTag] });
+      setTimeout(() => { titleInput.focus(); }, 60);
+      showToast(`Étiquette « #${finalTag} » créée`);
+    }
+
+    inp.addEventListener('input', syncSend);
+    inp.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter'){ e.preventDefault(); submit(); }
+    });
+    sendBtn.addEventListener('click', submit);
+    overlay.addEventListener('click', (e) => {
+      if(e.target === overlay || e.target.closest('[data-close-sheet]')) overlay.remove();
+    });
+    requestAnimationFrame(() => { if(inp) inp.focus(); });
   }
 
 
