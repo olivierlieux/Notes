@@ -446,45 +446,47 @@
     .modal-backdrop.sheet{ align-items:flex-end; padding:0; }
     .modal-backdrop.sheet .modal-box{ max-width:none; border-radius:16px 16px 0 0; padding-bottom:env(safe-area-inset-bottom,0px); }
   }
-  /* barres de défilement verticales auto-masquantes : n'apparaissent que lors d'un défilement haut/bas */
-  @property --sb-alpha{
-    syntax:'<number>';
-    inherits:true;
-    initial-value:0;
+  /* barres de défilement natives totalement masquées partout (PC & smartphone) :
+     remplacées par un indicateur flottant fin (#appScrollThumb) qui n'apparaît QUE pendant un défilement vertical */
+  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop, .float-add-pills.wrap-pills{
+    color-scheme:dark;
+    scrollbar-width:none !important;
+    -ms-overflow-style:none;
   }
-  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop{ color-scheme:dark; }
+  .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
+  .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar, .settings-content::-webkit-scrollbar, .nm-body::-webkit-scrollbar,
+  .sub-modal-body::-webkit-scrollbar, .wikilink-pop::-webkit-scrollbar, .tag-suggest-pop::-webkit-scrollbar, .float-add-pills.wrap-pills::-webkit-scrollbar{
+    display:none !important;
+    width:0 !important;
+    height:0 !important;
+  }
+  .app-scroll-thumb{
+    position:fixed;
+    top:0;
+    left:0;
+    width:4px;
+    height:36px;
+    border-radius:999px;
+    background:rgba(255,255,255,.32);
+    z-index:115;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .26s ease, background .15s ease;
+    will-change:top, height, opacity;
+  }
+  .app-scroll-thumb.show{
+    opacity:1;
+    transition:opacity .1s ease, background .15s ease;
+  }
   @media (pointer: fine){
-    .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop{
-      --sb-alpha:0;
-      transition:--sb-alpha .4s ease;
+    .app-scroll-thumb.show{
+      pointer-events:auto;
+      cursor:grab;
     }
-    .page-wrap.sb-visible, .note-items.sb-visible, .pane-folders.sb-visible, .menu-list.sb-visible,
-    .dd-pop.sb-visible, .manage-list.sb-visible, .settings-content.sb-visible, .nm-body.sb-visible,
-    .sub-modal-body.sb-visible, .wikilink-pop.sb-visible, .tag-suggest-pop.sb-visible{
-      --sb-alpha:0.28;
-      transition:--sb-alpha .12s ease;
-    }
-    @supports not selector(::-webkit-scrollbar){
-      .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop{
-        scrollbar-width:thin;
-        scrollbar-color:rgba(255,255,255,var(--sb-alpha)) transparent;
-      }
-    }
-    .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
-    .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar, .settings-content::-webkit-scrollbar, .nm-body::-webkit-scrollbar,
-    .sub-modal-body::-webkit-scrollbar, .wikilink-pop::-webkit-scrollbar, .tag-suggest-pop::-webkit-scrollbar{ width:10px; height:10px; }
-    .page-wrap::-webkit-scrollbar-track, .note-items::-webkit-scrollbar-track, .pane-folders::-webkit-scrollbar-track,
-    .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track, .settings-content::-webkit-scrollbar-track, .nm-body::-webkit-scrollbar-track,
-    .sub-modal-body::-webkit-scrollbar-track, .wikilink-pop::-webkit-scrollbar-track, .tag-suggest-pop::-webkit-scrollbar-track{ background:transparent; }
-    .page-wrap::-webkit-scrollbar-thumb, .note-items::-webkit-scrollbar-thumb, .pane-folders::-webkit-scrollbar-thumb,
-    .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb, .settings-content::-webkit-scrollbar-thumb, .nm-body::-webkit-scrollbar-thumb,
-    .sub-modal-body::-webkit-scrollbar-thumb, .wikilink-pop::-webkit-scrollbar-thumb, .tag-suggest-pop::-webkit-scrollbar-thumb{
-      background:rgba(255,255,255,var(--sb-alpha)); border-radius:999px; border:3px solid transparent; background-clip:content-box;
-    }
-    .page-wrap.sb-visible::-webkit-scrollbar-thumb:hover, .note-items.sb-visible::-webkit-scrollbar-thumb:hover, .pane-folders.sb-visible::-webkit-scrollbar-thumb:hover,
-    .menu-list.sb-visible::-webkit-scrollbar-thumb:hover, .dd-pop.sb-visible::-webkit-scrollbar-thumb:hover, .manage-list.sb-visible::-webkit-scrollbar-thumb:hover, .settings-content.sb-visible::-webkit-scrollbar-thumb:hover, .nm-body.sb-visible::-webkit-scrollbar-thumb:hover,
-    .sub-modal-body.sb-visible::-webkit-scrollbar-thumb:hover, .wikilink-pop.sb-visible::-webkit-scrollbar-thumb:hover, .tag-suggest-pop.sb-visible::-webkit-scrollbar-thumb:hover{
-      background:rgba(232,135,30,.75); background-clip:content-box;
+    .app-scroll-thumb.show:hover,
+    .app-scroll-thumb.is-dragging{
+      background:rgba(232,135,30,.75);
+      cursor:grabbing;
     }
   }
 
@@ -5367,6 +5369,49 @@
     :root[data-text-size="xlarge"] .batch-link-btn{ font-size:16px; }
   }
 
+
+  /* ---------- Ajustements v50 : Tout sélectionner & Terminer en icônes sur la 2e ligne de la barre flottante ---------- */
+  .batch-bar{
+    gap:7px;
+    padding:11px 15px 8px;
+  }
+  .batch-act-btn{
+    width:34px;
+    height:34px;
+  }
+  .batch-act-btn.is-active{
+    color:var(--accent);
+  }
+  .batch-act-btn:first-child{
+    margin-left:-8px;
+  }
+  .batch-act-btn:last-child{
+    margin-right:-10px;
+  }
+  @media (hover: hover) and (pointer: fine){
+    .batch-act-btn.is-active:hover{ background:rgba(232,135,30,.14); color:var(--accent); }
+  }
+  @media (hover: none){
+    .batch-act-btn.is-active:hover{ background:transparent; color:var(--accent); }
+    .batch-act-btn.is-active:active{ background:rgba(232,135,30,.18); }
+  }
+  @media (max-width: 899px){
+    .batch-bar{
+      gap:8px;
+      padding:13px 18px 9px;
+    }
+    .batch-act-btn{
+      width:40px;
+      height:40px;
+    }
+    .batch-act-btn:first-child{
+      margin-left:-10px;
+    }
+    .batch-act-btn:last-child{
+      margin-right:-12px;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -5406,10 +5451,6 @@
     <div class="batch-bar" id="batchBar">
       <div class="batch-bar-top">
         <span class="batch-count" id="batchCount">0 sélectionnée</span>
-        <div class="batch-top-links">
-          <button class="batch-link-btn" id="batchSelectAllBtn" type="button">Tout sélectionner</button>
-          <button class="batch-link-btn" id="batchCancelBtn" type="button">Terminer</button>
-        </div>
       </div>
       <div class="batch-actions" id="batchActions"></div>
     </div>
@@ -5534,8 +5575,6 @@
   const batchBarEl = el('batchBar');
   const batchCountEl = el('batchCount');
   const batchActionsEl = el('batchActions');
-  const batchSelectAllBtn = el('batchSelectAllBtn');
-  const batchCancelBtn = el('batchCancelBtn');
   const undoBtnEl = el('undoBtn');
   const redoBtnEl = el('redoBtn');
   const imageBtnEl = el('imageBtn');
@@ -10026,23 +10065,100 @@
 
   /* ---------------- barres de défilement auto-masquantes sur PC ---------------- */
   (function initAutoHideScrollbars(){
-    const SB_SEL = '.page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop';
-    const HIDE_DELAY_MS = 900;
-    const hideTimers = new WeakMap();
-    const lastScrollTops = new WeakMap();
+    const SB_SEL = '.page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop, .float-add-pills.wrap-pills';
+    const HIDE_DELAY_MS = 700;
 
-    function revealScrollbar(elNode){
-      if(!elNode) return;
-      if(elNode.scrollHeight <= elNode.clientHeight + 1) return;
-      elNode.classList.add('sb-visible');
-      const prev = hideTimers.get(elNode);
-      if(prev) clearTimeout(prev);
-      const t = setTimeout(() => {
-        hideTimers.delete(elNode);
-        elNode.classList.remove('sb-visible');
-      }, HIDE_DELAY_MS);
-      hideTimers.set(elNode, t);
+    const thumb = document.createElement('div');
+    thumb.className = 'app-scroll-thumb';
+    thumb.id = 'appScrollThumb';
+    thumb.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(thumb);
+
+    const lastScrollTops = new WeakMap();
+    let activeEl = null;
+    let hideTimer = null;
+    let userScrollArmedUntil = 0;
+    let touchStart = null;
+    let dragState = null;
+
+    function hideThumbNow(){
+      clearTimeout(hideTimer);
+      hideTimer = null;
+      thumb.classList.remove('show', 'is-dragging');
+      if(!dragState) activeEl = null;
     }
+
+    function positionThumb(elNode){
+      if(!elNode || !document.body.contains(elNode)) return false;
+      const rect = elNode.getBoundingClientRect();
+      if(rect.width < 20 || rect.height < 40) return false;
+      const maxScroll = elNode.scrollHeight - elNode.clientHeight;
+      if(maxScroll <= 2) return false;
+
+      const padY = 6;
+      const trackH = Math.max(24, rect.height - padY * 2);
+      const ratio = elNode.clientHeight / elNode.scrollHeight;
+      const thumbH = Math.max(30, Math.min(trackH, Math.round(trackH * ratio)));
+      const progress = Math.max(0, Math.min(1, elNode.scrollTop / maxScroll));
+      const top = Math.round(rect.top + padY + (trackH - thumbH) * progress);
+      const left = Math.round(rect.right - 7);
+
+      thumb.style.top = top + 'px';
+      thumb.style.left = left + 'px';
+      thumb.style.height = thumbH + 'px';
+      return true;
+    }
+
+    function showThumbFor(elNode){
+      if(!positionThumb(elNode)){
+        hideThumbNow();
+        return;
+      }
+      activeEl = elNode;
+      thumb.classList.add('show');
+      clearTimeout(hideTimer);
+      if(!dragState){
+        hideTimer = setTimeout(() => {
+          hideTimer = null;
+          thumb.classList.remove('show');
+          activeEl = null;
+        }, HIDE_DELAY_MS);
+      }
+    }
+
+    // Arme l'affichage uniquement sur une vraie interaction de défilement vertical
+    document.addEventListener('touchstart', (e) => {
+      if(e.touches.length === 1){
+        touchStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      } else {
+        touchStart = null;
+      }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchmove', (e) => {
+      if(!touchStart || e.touches.length !== 1) return;
+      const dx = Math.abs(e.touches[0].clientX - touchStart.x);
+      const dy = Math.abs(e.touches[0].clientY - touchStart.y);
+      if(dy > 3 && dy >= dx){
+        userScrollArmedUntil = Date.now() + 1400;
+      }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('touchend', () => {
+      touchStart = null;
+    }, { passive: true, capture: true });
+
+    document.addEventListener('wheel', (e) => {
+      if(Math.abs(e.deltaY) > 0){
+        userScrollArmedUntil = Date.now() + 1200;
+      }
+    }, { passive: true, capture: true });
+
+    document.addEventListener('keydown', (e) => {
+      if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)){
+        userScrollArmedUntil = Date.now() + 800;
+      }
+    }, { capture: true });
 
     document.addEventListener('scroll', (e) => {
       const target = e.target;
@@ -10050,10 +10166,65 @@
       const curTop = target.scrollTop;
       const prevTop = lastScrollTops.get(target);
       lastScrollTops.set(target, curTop);
-      if(prevTop !== undefined && Math.abs(curTop - prevTop) > 0){
-        revealScrollbar(target);
+      const moved = (prevTop === undefined) ? (curTop > 0) : (Math.abs(curTop - prevTop) > 0);
+      if(!moved) return;
+
+      const now = Date.now();
+      const inMomentum = (target === activeEl && thumb.classList.contains('show'));
+      if(dragState && dragState.el === target){
+        positionThumb(target);
+        return;
+      }
+      if(now <= userScrollArmedUntil || inMomentum){
+        userScrollArmedUntil = Math.max(userScrollArmedUntil, now + 500);
+        showThumbFor(target);
       }
     }, true);
+
+    // Glisser la poignée à la souris sur PC quand elle est visible
+    thumb.addEventListener('pointerdown', (e) => {
+      if(e.button > 0 || !activeEl || !thumb.classList.contains('show')) return;
+      e.preventDefault();
+      e.stopPropagation();
+      try{ thumb.setPointerCapture(e.pointerId); }catch(err){}
+      const rect = activeEl.getBoundingClientRect();
+      const trackH = Math.max(24, rect.height - 12);
+      const thumbH = thumb.offsetHeight || 36;
+      dragState = {
+        pointerId: e.pointerId,
+        el: activeEl,
+        startY: e.clientY,
+        startScroll: activeEl.scrollTop,
+        scrollablePx: Math.max(1, activeEl.scrollHeight - activeEl.clientHeight),
+        travelPx: Math.max(1, trackH - thumbH)
+      };
+      clearTimeout(hideTimer);
+      thumb.classList.add('is-dragging');
+    });
+
+    thumb.addEventListener('pointermove', (e) => {
+      if(!dragState || e.pointerId !== dragState.pointerId) return;
+      e.preventDefault();
+      const dy = e.clientY - dragState.startY;
+      dragState.el.scrollTop = dragState.startScroll + (dy / dragState.travelPx) * dragState.scrollablePx;
+      positionThumb(dragState.el);
+    });
+
+    function endThumbDrag(e){
+      if(!dragState || (e && e.pointerId !== dragState.pointerId)) return;
+      try{ thumb.releasePointerCapture(dragState.pointerId); }catch(err){}
+      const elRef = dragState.el;
+      dragState = null;
+      thumb.classList.remove('is-dragging');
+      showThumbFor(elRef);
+    }
+    thumb.addEventListener('pointerup', endThumbDrag);
+    thumb.addEventListener('pointercancel', endThumbDrag);
+
+    window.addEventListener('resize', hideThumbNow);
+    document.addEventListener('visibilitychange', () => {
+      if(document.visibilityState === 'hidden') hideThumbNow();
+    });
   })();
 
   /* =====================================================================
@@ -10576,30 +10747,39 @@
     const count = selectedNoteIds.size;
     const allSel = visList.length > 0 && count === visList.length;
     if(batchCountEl) batchCountEl.textContent = count > 1 ? `${count} sélectionnées` : `${count} sélectionnée`;
-    if(batchSelectAllBtn) batchSelectAllBtn.textContent = allSel ? 'Tout désélectionner' : 'Tout sélectionner';
 
     const inTrash = currentFolderId === 'trash';
     const inArchives = currentFolderId === 'archives';
     const dis = count === 0 ? ' disabled' : '';
 
+    const selectAllSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.2 12.6l4.4 6.2L16.4 5.2"/><path d="M11.6 17.5l1.2 1.6L20.8 6.2" opacity="0.7"/></svg>';
     const folderSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 6.6A2.2 2.2 0 0 1 5.6 4.4h3.9l2 2.1h6.9a2.2 2.2 0 0 1 2.2 2.2v8.5a2.2 2.2 0 0 1-2.2 2.2H5.6a2.2 2.2 0 0 1-2.2-2.2V6.6Z"/></svg>';
     const tagSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
     const archiveSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4.2" rx="1.2"/><path d="M5 8.7v9.2a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7V8.7"/><path d="M9.8 13.2h4.4"/></svg>';
     const unarchiveSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4.2" rx="1.2"/><path d="M5 8.7v9.2a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7V8.7"/><path d="M12 16.6v-4.8"/><path d="M9.6 14.1L12 11.7l2.4 2.4"/></svg>';
     const restoreSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 12a6.4 6.4 0 1 1 1.9 4.5"/><path d="M5.6 7.6V12H10"/></svg>';
     const trashSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 6.8h14.4"/><path d="M9.3 6.8V5.2a.9.9 0 0 1 .9-.9h3.6a.9.9 0 0 1 .9.9v1.6"/><path d="M6.8 6.8l.7 11.1a1.4 1.4 0 0 0 1.4 1.3h6.2a1.4 1.4 0 0 0 1.4-1.3l.7-11.1"/><path d="M10.2 10.6v5.2"/><path d="M13.8 10.6v5.2"/></svg>';
+    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg>';
+
+    const selAllTitle = allSel ? 'Tout désélectionner' : 'Tout sélectionner';
+    const selAllBtn = `<button class="batch-act-btn${allSel ? ' is-active' : ''}" type="button" data-batch="select-all" title="${selAllTitle}" aria-label="${selAllTitle}" aria-pressed="${allSel}">${selectAllSvg}</button>`;
+    const cancelBtn = `<button class="batch-act-btn" type="button" data-batch="cancel" title="Terminer la sélection" aria-label="Terminer la sélection">${closeSvg}</button>`;
 
     if(inTrash){
       batchActionsEl.innerHTML = `
+        ${selAllBtn}
         <button class="batch-act-btn" type="button" data-batch="restore" title="Restaurer" aria-label="Restaurer"${dis}>${restoreSvg}</button>
         <button class="batch-act-btn danger" type="button" data-batch="perm-delete" title="Supprimer définitivement" aria-label="Supprimer définitivement"${dis}>${trashSvg}</button>
+        ${cancelBtn}
       `;
     } else {
       batchActionsEl.innerHTML = `
+        ${selAllBtn}
         <button class="batch-act-btn" type="button" data-batch="move" title="Déplacer vers un dossier" aria-label="Déplacer vers un dossier"${dis}>${folderSvg}</button>
         <button class="batch-act-btn" type="button" data-batch="tags" title="Étiquettes" aria-label="Étiquettes"${dis}>${tagSvg}</button>
         <button class="batch-act-btn" type="button" data-batch="${inArchives ? 'unarchive' : 'archive'}" title="${inArchives ? 'Désarchiver' : 'Archiver'}" aria-label="${inArchives ? 'Désarchiver' : 'Archiver'}"${dis}>${inArchives ? unarchiveSvg : archiveSvg}</button>
         <button class="batch-act-btn danger" type="button" data-batch="trash" title="Mettre à la corbeille" aria-label="Mettre à la corbeille"${dis}>${trashSvg}</button>
+        ${cancelBtn}
       `;
     }
   }
@@ -10655,24 +10835,27 @@
       }
     });
   }
-  if(batchCancelBtn) batchCancelBtn.addEventListener('click', () => exitSelectionMode());
-  if(batchSelectAllBtn){
-    batchSelectAllBtn.addEventListener('click', () => {
-      const list = visibleNotes();
-      if(selectedNoteIds.size === list.length){
-        selectedNoteIds.clear();
-      } else {
-        list.forEach(n => selectedNoteIds.add(n.id));
-      }
-      renderNoteList();
-    });
-  }
   if(batchActionsEl){
     batchActionsEl.addEventListener('click', (e) => {
       const btn = e.target.closest('[data-batch]');
-      if(!btn || !selectedNoteIds.size) return;
-      const ids = Array.from(selectedNoteIds);
+      if(!btn) return;
       const act = btn.dataset.batch;
+      if(act === 'cancel'){
+        exitSelectionMode();
+        return;
+      }
+      if(act === 'select-all'){
+        const list = visibleNotes();
+        if(selectedNoteIds.size === list.length){
+          selectedNoteIds.clear();
+        } else {
+          list.forEach(n => selectedNoteIds.add(n.id));
+        }
+        renderNoteList();
+        return;
+      }
+      if(!selectedNoteIds.size) return;
+      const ids = Array.from(selectedNoteIds);
       const now = Date.now();
       if(act === 'move'){
         openBatchFolderPicker(ids);
