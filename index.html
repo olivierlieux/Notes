@@ -5412,6 +5412,96 @@
     }
   }
 
+
+  /* ---------- Ajustements v51 : Icônes + et × en pastilles douces (Proposition 1) harmonisées sur les fenêtres modales ---------- */
+  .manage-header-acts{
+    gap:8px;
+    margin-right:0;
+  }
+  .manage-add-btn,
+  .manage-close-btn{
+    width:32px;
+    height:32px;
+    min-width:0;
+    min-height:0;
+    padding:0;
+    border-radius:50%;
+    border:none;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex:0 0 32px;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, transform .12s ease;
+  }
+  .manage-add-btn{
+    background:rgba(232,135,30,.18);
+    color:var(--accent);
+  }
+  .manage-close-btn{
+    background:rgba(255,255,255,.09);
+    color:#D4D4D3;
+  }
+  .manage-add-btn svg{
+    width:17px;
+    height:17px;
+    display:block;
+  }
+  .manage-close-btn svg{
+    width:15px;
+    height:15px;
+    display:block;
+  }
+  .nm-close{
+    width:32px;
+    height:32px;
+    flex:0 0 32px;
+    background:rgba(255,255,255,.09);
+    color:#D4D4D3;
+  }
+  .nm-close svg{
+    width:15px;
+    height:15px;
+  }
+  @media (hover: hover) and (pointer: fine){
+    .manage-add-btn:hover{ background:rgba(232,135,30,.28); color:var(--accent); }
+    .manage-close-btn:hover,
+    .nm-close:hover{ background:rgba(255,255,255,.16); color:var(--text-onDark); }
+  }
+  @media (hover: none){
+    .manage-add-btn:hover{ background:rgba(232,135,30,.18); color:var(--accent); }
+    .manage-add-btn:active{ background:rgba(232,135,30,.30); color:var(--accent); }
+    .manage-close-btn:hover,
+    .nm-close:hover{ background:rgba(255,255,255,.09); color:#D4D4D3; }
+    .manage-close-btn:active,
+    .nm-close:active{ background:rgba(255,255,255,.18); color:var(--text-onDark); }
+  }
+  @media (max-width: 899px){
+    .manage-header-acts{
+      gap:9px;
+      margin-right:0;
+    }
+    .manage-add-btn,
+    .manage-close-btn,
+    .nm-close{
+      width:36px;
+      height:36px;
+      min-width:0;
+      min-height:0;
+      flex:0 0 36px;
+      border-radius:50%;
+    }
+    .manage-add-btn svg{
+      width:19px;
+      height:19px;
+    }
+    .manage-close-btn svg,
+    .nm-close svg{
+      width:17px;
+      height:17px;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -5785,8 +5875,8 @@
 
   function openManageFoldersModal(){
     if(document.getElementById('manageFoldersModal')) return;
-    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>';
-    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg>';
+    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'manageFoldersModal';
@@ -5836,8 +5926,8 @@
 
   function openManageTagsModal(){
     if(document.getElementById('manageTagsModal')) return;
-    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>';
-    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg>';
+    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'manageTagsModal';
@@ -5908,7 +5998,7 @@
       <div class="modal-box settings-box">
         <div class="manage-header">
           <span>Paramètres</span>
-          <button class="icon-btn manage-close-btn" id="closeSettingsBtn" type="button" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg></button>
+          <button class="icon-btn manage-close-btn" id="closeSettingsBtn" type="button" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
         </div>
         <div class="settings-tabs" role="tablist">
           <button class="settings-tab${tab === 'display' ? ' active' : ''}" type="button" role="tab" data-tab="display" aria-selected="${tab === 'display'}">Affichage</button>
