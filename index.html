@@ -446,42 +446,44 @@
     .modal-backdrop.sheet{ align-items:flex-end; padding:0; }
     .modal-backdrop.sheet .modal-box{ max-width:none; border-radius:16px 16px 0 0; padding-bottom:env(safe-area-inset-bottom,0px); }
   }
-  /* barres de défilement auto-masquantes sur PC (apparaissent au défilement ou au bord droit, puis s'effacent après ~2 s),
-     sur smartphone on laisse Android/iOS gérer la barre native auto-masquante */
+  /* barres de défilement verticales auto-masquantes : n'apparaissent que lors d'un défilement haut/bas */
   @property --sb-alpha{
     syntax:'<number>';
     inherits:true;
     initial-value:0;
   }
-  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body{ color-scheme:dark; }
+  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop{ color-scheme:dark; }
   @media (pointer: fine){
-    .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body{
+    .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop{
       --sb-alpha:0;
-      transition:--sb-alpha .45s ease;
+      transition:--sb-alpha .4s ease;
     }
     .page-wrap.sb-visible, .note-items.sb-visible, .pane-folders.sb-visible, .menu-list.sb-visible,
     .dd-pop.sb-visible, .manage-list.sb-visible, .settings-content.sb-visible, .nm-body.sb-visible,
-    .page-wrap.sb-hover, .note-items.sb-hover, .pane-folders.sb-hover, .menu-list.sb-hover,
-    .dd-pop.sb-hover, .manage-list.sb-hover, .settings-content.sb-hover, .nm-body.sb-hover{
-      --sb-alpha:0.24;
-      transition:--sb-alpha .14s ease;
+    .sub-modal-body.sb-visible, .wikilink-pop.sb-visible, .tag-suggest-pop.sb-visible{
+      --sb-alpha:0.28;
+      transition:--sb-alpha .12s ease;
     }
     @supports not selector(::-webkit-scrollbar){
-      .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body{
+      .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop{
         scrollbar-width:thin;
         scrollbar-color:rgba(255,255,255,var(--sb-alpha)) transparent;
       }
     }
     .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
-    .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar, .settings-content::-webkit-scrollbar, .nm-body::-webkit-scrollbar{ width:10px; height:10px; }
+    .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar, .settings-content::-webkit-scrollbar, .nm-body::-webkit-scrollbar,
+    .sub-modal-body::-webkit-scrollbar, .wikilink-pop::-webkit-scrollbar, .tag-suggest-pop::-webkit-scrollbar{ width:10px; height:10px; }
     .page-wrap::-webkit-scrollbar-track, .note-items::-webkit-scrollbar-track, .pane-folders::-webkit-scrollbar-track,
-    .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track, .settings-content::-webkit-scrollbar-track, .nm-body::-webkit-scrollbar-track{ background:transparent; }
+    .menu-list::-webkit-scrollbar-track, .dd-pop::-webkit-scrollbar-track, .manage-list::-webkit-scrollbar-track, .settings-content::-webkit-scrollbar-track, .nm-body::-webkit-scrollbar-track,
+    .sub-modal-body::-webkit-scrollbar-track, .wikilink-pop::-webkit-scrollbar-track, .tag-suggest-pop::-webkit-scrollbar-track{ background:transparent; }
     .page-wrap::-webkit-scrollbar-thumb, .note-items::-webkit-scrollbar-thumb, .pane-folders::-webkit-scrollbar-thumb,
-    .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb, .settings-content::-webkit-scrollbar-thumb, .nm-body::-webkit-scrollbar-thumb{
+    .menu-list::-webkit-scrollbar-thumb, .dd-pop::-webkit-scrollbar-thumb, .manage-list::-webkit-scrollbar-thumb, .settings-content::-webkit-scrollbar-thumb, .nm-body::-webkit-scrollbar-thumb,
+    .sub-modal-body::-webkit-scrollbar-thumb, .wikilink-pop::-webkit-scrollbar-thumb, .tag-suggest-pop::-webkit-scrollbar-thumb{
       background:rgba(255,255,255,var(--sb-alpha)); border-radius:999px; border:3px solid transparent; background-clip:content-box;
     }
-    .page-wrap::-webkit-scrollbar-thumb:hover, .note-items::-webkit-scrollbar-thumb:hover, .pane-folders::-webkit-scrollbar-thumb:hover,
-    .menu-list::-webkit-scrollbar-thumb:hover, .dd-pop::-webkit-scrollbar-thumb:hover, .manage-list::-webkit-scrollbar-thumb:hover, .settings-content::-webkit-scrollbar-thumb:hover, .nm-body::-webkit-scrollbar-thumb:hover{
+    .page-wrap.sb-visible::-webkit-scrollbar-thumb:hover, .note-items.sb-visible::-webkit-scrollbar-thumb:hover, .pane-folders.sb-visible::-webkit-scrollbar-thumb:hover,
+    .menu-list.sb-visible::-webkit-scrollbar-thumb:hover, .dd-pop.sb-visible::-webkit-scrollbar-thumb:hover, .manage-list.sb-visible::-webkit-scrollbar-thumb:hover, .settings-content.sb-visible::-webkit-scrollbar-thumb:hover, .nm-body.sb-visible::-webkit-scrollbar-thumb:hover,
+    .sub-modal-body.sb-visible::-webkit-scrollbar-thumb:hover, .wikilink-pop.sb-visible::-webkit-scrollbar-thumb:hover, .tag-suggest-pop.sb-visible::-webkit-scrollbar-thumb:hover{
       background:rgba(232,135,30,.75); background-clip:content-box;
     }
   }
@@ -5114,6 +5116,257 @@
     }
   }
 
+
+  /* ---------- Ajustements v49 : Fenêtres Dossiers/Étiquettes ajustées au contenu + icônes +/× harmonisées + barre de sélection flottante ---------- */
+
+  /* 1. Fenêtres Dossiers et Étiquettes ajustées à leur contenu (plus de vide en bas) */
+  .manage-box{
+    height:auto !important;
+    max-height:min(600px, 86vh);
+  }
+  .manage-box .manage-list{
+    flex:0 1 auto;
+    padding:14px 16px 16px;
+  }
+  @media (max-width: 899px){
+    .manage-box{
+      height:auto !important;
+      max-height:min(540px, 82vh);
+    }
+    .manage-box .manage-list{
+      padding:14px 16px 16px;
+    }
+  }
+
+  /* 2. Icônes + et × dans l'en-tête des fenêtres modales : style épuré et même taille visuelle que le titre */
+  .manage-header{
+    gap:12px;
+  }
+  .manage-header > span:first-child{
+    line-height:1.2;
+  }
+  .manage-header-acts{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    margin-right:-4px;
+  }
+  .manage-add-btn,
+  .manage-close-btn{
+    width:32px;
+    height:32px;
+    padding:0;
+    border-radius:9px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    border:none;
+    cursor:pointer;
+    flex:0 0 auto;
+    transition:background .15s ease, color .15s ease;
+  }
+  .manage-add-btn{
+    color:var(--accent);
+  }
+  .manage-close-btn{
+    color:var(--text-onDark);
+  }
+  .manage-add-btn svg,
+  .manage-close-btn svg{
+    width:1.22em;
+    height:1.22em;
+    display:block;
+  }
+  @media (hover: hover) and (pointer: fine){
+    .manage-add-btn:hover{ background:rgba(232,135,30,.14); color:var(--accent); }
+    .manage-close-btn:hover{ background:rgba(255,255,255,.08); color:var(--text-onDark); }
+  }
+  @media (hover: none){
+    .manage-add-btn:hover{ background:transparent; }
+    .manage-add-btn:active{ background:rgba(232,135,30,.18); }
+    .manage-close-btn:hover{ background:transparent; }
+    .manage-close-btn:active{ background:rgba(255,255,255,.1); }
+  }
+  @media (max-width: 899px){
+    .manage-add-btn,
+    .manage-close-btn{
+      width:38px;
+      height:38px;
+      border-radius:10px;
+    }
+    .manage-add-btn svg,
+    .manage-close-btn svg{
+      width:1.22em;
+      height:1.22em;
+    }
+  }
+
+  /* 3. Barre de sélection multiple flottante en bas (style Création de dossier) + icônes alignées avec le texte */
+  @media (min-width: 900px){
+    .pane-list{
+      position:relative;
+    }
+  }
+  .pane-list.is-selecting .note-items{
+    padding-bottom:132px;
+  }
+  .batch-bar{
+    position:absolute;
+    left:12px;
+    right:12px;
+    bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+    z-index:20;
+    max-width:480px;
+    margin:0 auto;
+    display:none;
+    flex-direction:column;
+    gap:8px;
+    padding:12px 15px 9px;
+    background:#242424;
+    border:none;
+    border-top:none;
+    border-radius:20px;
+    box-shadow:0 16px 44px rgba(0,0,0,.6);
+    animation:floatSheetIn .16s cubic-bezier(.22,.61,.36,1);
+  }
+  .batch-bar.show{
+    display:flex;
+  }
+  .batch-bar-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-width:0;
+  }
+  .batch-count{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--text-onDark);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    min-width:0;
+  }
+  .batch-top-links{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    flex:0 0 auto;
+  }
+  .batch-link-btn{
+    background:none;
+    border:none;
+    color:var(--accent);
+    font-family:var(--sans);
+    font-size:12px;
+    font-weight:600;
+    cursor:pointer;
+    padding:2px 0;
+    border-radius:6px;
+    white-space:nowrap;
+  }
+  .batch-link-btn:hover{
+    background:none;
+    filter:brightness(1.12);
+  }
+  .batch-actions{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:4px;
+  }
+  .batch-act-btn{
+    flex:0 0 auto;
+    width:36px;
+    height:36px;
+    padding:0;
+    border:none;
+    border-radius:10px;
+    background:transparent;
+    color:var(--text-onDark);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    transition:background .15s ease, color .15s ease, opacity .15s ease;
+  }
+  .batch-act-btn svg{
+    width:23px;
+    height:23px;
+    flex:0 0 23px;
+    display:block;
+  }
+  .batch-act-btn:first-child{
+    margin-left:-9px;
+  }
+  .batch-act-btn:last-child{
+    margin-right:-10px;
+  }
+  .batch-act-btn.danger{
+    background:transparent;
+    border:none;
+    color:#FF8A7A;
+  }
+  .batch-act-btn:disabled{
+    opacity:.32;
+    pointer-events:none;
+  }
+  @media (hover: hover) and (pointer: fine){
+    .batch-act-btn:hover{ background:rgba(255,255,255,.08); }
+    .batch-act-btn.danger:hover{ background:rgba(217,74,62,.16); }
+  }
+  @media (hover: none){
+    .batch-act-btn:hover{ background:transparent; }
+    .batch-act-btn:active{ background:rgba(255,255,255,.1); }
+    .batch-act-btn.danger:hover{ background:transparent; }
+    .batch-act-btn.danger:active{ background:rgba(217,74,62,.2); }
+  }
+  @media (max-width: 899px){
+    .pane-list.is-selecting .note-items{
+      padding-bottom:140px;
+    }
+    .batch-bar{
+      left:12px;
+      right:12px;
+      bottom:calc(12px + env(safe-area-inset-bottom, 0px));
+      padding:14px 18px 10px;
+      gap:10px;
+      border-radius:20px;
+    }
+    .batch-count{
+      font-size:14px;
+    }
+    .batch-top-links{
+      gap:14px;
+    }
+    .batch-link-btn{
+      font-size:14px;
+      padding:2px 0;
+    }
+    .batch-act-btn{
+      width:40px;
+      height:40px;
+      padding:0;
+    }
+    .batch-act-btn svg{
+      width:25px;
+      height:25px;
+      flex:0 0 25px;
+    }
+    .batch-act-btn:first-child{
+      margin-left:-10px;
+    }
+    .batch-act-btn:last-child{
+      margin-right:-11px;
+    }
+    :root[data-text-size="large"] .batch-count,
+    :root[data-text-size="large"] .batch-link-btn{ font-size:15px; }
+    :root[data-text-size="xlarge"] .batch-count,
+    :root[data-text-size="xlarge"] .batch-link-btn{ font-size:16px; }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -5153,7 +5406,7 @@
     <div class="batch-bar" id="batchBar">
       <div class="batch-bar-top">
         <span class="batch-count" id="batchCount">0 sélectionnée</span>
-        <div style="display:flex; gap:6px; align-items:center;">
+        <div class="batch-top-links">
           <button class="batch-link-btn" id="batchSelectAllBtn" type="button">Tout sélectionner</button>
           <button class="batch-link-btn" id="batchCancelBtn" type="button">Terminer</button>
         </div>
@@ -5493,7 +5746,8 @@
 
   function openManageFoldersModal(){
     if(document.getElementById('manageFoldersModal')) return;
-    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>';
+    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg>';
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'manageFoldersModal';
@@ -5503,7 +5757,7 @@
           <span>Dossiers</span>
           <span class="manage-header-acts">
             <button class="icon-btn manage-add-btn" id="manageAddFolderBtn" type="button" aria-label="Nouveau dossier" title="Nouveau dossier">${plusSvg}</button>
-            <button class="icon-btn" id="closeManageBtn" aria-label="Fermer">✕</button>
+            <button class="icon-btn manage-close-btn" id="closeManageBtn" type="button" aria-label="Fermer" title="Fermer">${closeSvg}</button>
           </span>
         </div>
         <div class="manage-sub">Touche pour ouvrir, maintiens pour déplacer. Glisse à gauche pour modifier, à droite pour supprimer, touche la pastille pour la couleur.</div>
@@ -5543,7 +5797,8 @@
 
   function openManageTagsModal(){
     if(document.getElementById('manageTagsModal')) return;
-    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+    const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4.5v15M4.5 12h15"/></svg>';
+    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg>';
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'manageTagsModal';
@@ -5553,7 +5808,7 @@
           <span>Étiquettes</span>
           <span class="manage-header-acts">
             <button class="icon-btn manage-add-btn" id="manageAddTagBtn" type="button" aria-label="Nouvelle étiquette" title="Nouvelle étiquette">${plusSvg}</button>
-            <button class="icon-btn" id="closeManageTagsBtn" aria-label="Fermer">✕</button>
+            <button class="icon-btn manage-close-btn" id="closeManageTagsBtn" type="button" aria-label="Fermer" title="Fermer">${closeSvg}</button>
           </span>
         </div>
         <div class="manage-sub">Touche pour ouvrir, maintiens pour déplacer. Glisse à gauche pour modifier, à droite pour supprimer.</div>
@@ -5614,7 +5869,7 @@
       <div class="modal-box settings-box">
         <div class="manage-header">
           <span>Paramètres</span>
-          <button class="icon-btn" id="closeSettingsBtn" aria-label="Fermer">✕</button>
+          <button class="icon-btn manage-close-btn" id="closeSettingsBtn" type="button" aria-label="Fermer" title="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.05" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.8 5.8l12.4 12.4M18.2 5.8L5.8 18.2"/></svg></button>
         </div>
         <div class="settings-tabs" role="tablist">
           <button class="settings-tab${tab === 'display' ? ' active' : ''}" type="button" role="tab" data-tab="display" aria-selected="${tab === 'display'}">Affichage</button>
@@ -9771,66 +10026,34 @@
 
   /* ---------------- barres de défilement auto-masquantes sur PC ---------------- */
   (function initAutoHideScrollbars(){
-    const fineMq = window.matchMedia('(pointer: fine)');
-    const SB_SEL = '.page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body';
-    const HIDE_DELAY_MS = 1800;
+    const SB_SEL = '.page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop';
+    const HIDE_DELAY_MS = 900;
     const hideTimers = new WeakMap();
-    let hoveredSbEl = null;
+    const lastScrollTops = new WeakMap();
 
     function revealScrollbar(elNode){
-      if(!elNode || !fineMq.matches) return;
+      if(!elNode) return;
       if(elNode.scrollHeight <= elNode.clientHeight + 1) return;
       elNode.classList.add('sb-visible');
       const prev = hideTimers.get(elNode);
       if(prev) clearTimeout(prev);
       const t = setTimeout(() => {
         hideTimers.delete(elNode);
-        if(elNode !== hoveredSbEl) elNode.classList.remove('sb-visible');
+        elNode.classList.remove('sb-visible');
       }, HIDE_DELAY_MS);
       hideTimers.set(elNode, t);
     }
 
     document.addEventListener('scroll', (e) => {
-      if(!fineMq.matches) return;
       const target = e.target;
-      if(target && target.nodeType === 1 && target.matches && target.matches(SB_SEL)){
+      if(!target || target.nodeType !== 1 || !target.matches || !target.matches(SB_SEL)) return;
+      const curTop = target.scrollTop;
+      const prevTop = lastScrollTops.get(target);
+      lastScrollTops.set(target, curTop);
+      if(prevTop !== undefined && Math.abs(curTop - prevTop) > 0){
         revealScrollbar(target);
       }
     }, true);
-
-    document.addEventListener('pointermove', (e) => {
-      if(!fineMq.matches || e.pointerType !== 'mouse') return;
-      const candidate = e.target && e.target.closest ? e.target.closest(SB_SEL) : null;
-      let nextHovered = null;
-      if(candidate && candidate.scrollHeight > candidate.clientHeight + 1){
-        const rect = candidate.getBoundingClientRect();
-        if(e.clientX >= rect.right - 18 && e.clientX <= rect.right + 2){
-          nextHovered = candidate;
-        }
-      }
-      if(nextHovered !== hoveredSbEl){
-        if(hoveredSbEl){
-          const prevEl = hoveredSbEl;
-          prevEl.classList.remove('sb-hover');
-          revealScrollbar(prevEl);
-        }
-        hoveredSbEl = nextHovered;
-        if(hoveredSbEl){
-          hoveredSbEl.classList.add('sb-hover');
-          const prevT = hideTimers.get(hoveredSbEl);
-          if(prevT){ clearTimeout(prevT); hideTimers.delete(hoveredSbEl); }
-        }
-      }
-    }, { passive: true });
-
-    document.addEventListener('pointerleave', () => {
-      if(hoveredSbEl){
-        const prevEl = hoveredSbEl;
-        hoveredSbEl = null;
-        prevEl.classList.remove('sb-hover');
-        revealScrollbar(prevEl);
-      }
-    });
   })();
 
   /* =====================================================================
@@ -10337,6 +10560,7 @@
     selectionMode = false;
     selectedNoteIds.clear();
     if(batchBarEl) batchBarEl.classList.remove('show');
+    if(paneList) paneList.classList.remove('is-selecting');
     if(!skipRender) renderNoteList();
   }
 
@@ -10344,9 +10568,11 @@
     if(!batchBarEl || !batchActionsEl) return;
     if(!selectionMode){
       batchBarEl.classList.remove('show');
+      if(paneList) paneList.classList.remove('is-selecting');
       return;
     }
     batchBarEl.classList.add('show');
+    if(paneList) paneList.classList.add('is-selecting');
     const count = selectedNoteIds.size;
     const allSel = visList.length > 0 && count === visList.length;
     if(batchCountEl) batchCountEl.textContent = count > 1 ? `${count} sélectionnées` : `${count} sélectionnée`;
@@ -10356,17 +10582,24 @@
     const inArchives = currentFolderId === 'archives';
     const dis = count === 0 ? ' disabled' : '';
 
+    const folderSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.4 6.6A2.2 2.2 0 0 1 5.6 4.4h3.9l2 2.1h6.9a2.2 2.2 0 0 1 2.2 2.2v8.5a2.2 2.2 0 0 1-2.2 2.2H5.6a2.2 2.2 0 0 1-2.2-2.2V6.6Z"/></svg>';
+    const tagSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
+    const archiveSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4.2" rx="1.2"/><path d="M5 8.7v9.2a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7V8.7"/><path d="M9.8 13.2h4.4"/></svg>';
+    const unarchiveSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="4.2" rx="1.2"/><path d="M5 8.7v9.2a1.7 1.7 0 0 0 1.7 1.7h10.6a1.7 1.7 0 0 0 1.7-1.7V8.7"/><path d="M12 16.6v-4.8"/><path d="M9.6 14.1L12 11.7l2.4 2.4"/></svg>';
+    const restoreSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.6 12a6.4 6.4 0 1 1 1.9 4.5"/><path d="M5.6 7.6V12H10"/></svg>';
+    const trashSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.8 6.8h14.4"/><path d="M9.3 6.8V5.2a.9.9 0 0 1 .9-.9h3.6a.9.9 0 0 1 .9.9v1.6"/><path d="M6.8 6.8l.7 11.1a1.4 1.4 0 0 0 1.4 1.3h6.2a1.4 1.4 0 0 0 1.4-1.3l.7-11.1"/><path d="M10.2 10.6v5.2"/><path d="M13.8 10.6v5.2"/></svg>';
+
     if(inTrash){
       batchActionsEl.innerHTML = `
-        <button class="batch-act-btn" type="button" data-batch="restore"${dis}>Restaurer</button>
-        <button class="batch-act-btn danger" type="button" data-batch="perm-delete"${dis}>Supprimer</button>
+        <button class="batch-act-btn" type="button" data-batch="restore" title="Restaurer" aria-label="Restaurer"${dis}>${restoreSvg}</button>
+        <button class="batch-act-btn danger" type="button" data-batch="perm-delete" title="Supprimer définitivement" aria-label="Supprimer définitivement"${dis}>${trashSvg}</button>
       `;
     } else {
       batchActionsEl.innerHTML = `
-        <button class="batch-act-btn" type="button" data-batch="move"${dis}>Dossier</button>
-        <button class="batch-act-btn" type="button" data-batch="tags"${dis}>Étiquettes</button>
-        <button class="batch-act-btn" type="button" data-batch="${inArchives ? 'unarchive' : 'archive'}"${dis}>${inArchives ? 'Désarchiver' : 'Archiver'}</button>
-        <button class="batch-act-btn danger" type="button" data-batch="trash"${dis}>Corbeille</button>
+        <button class="batch-act-btn" type="button" data-batch="move" title="Déplacer vers un dossier" aria-label="Déplacer vers un dossier"${dis}>${folderSvg}</button>
+        <button class="batch-act-btn" type="button" data-batch="tags" title="Étiquettes" aria-label="Étiquettes"${dis}>${tagSvg}</button>
+        <button class="batch-act-btn" type="button" data-batch="${inArchives ? 'unarchive' : 'archive'}" title="${inArchives ? 'Désarchiver' : 'Archiver'}" aria-label="${inArchives ? 'Désarchiver' : 'Archiver'}"${dis}>${inArchives ? unarchiveSvg : archiveSvg}</button>
+        <button class="batch-act-btn danger" type="button" data-batch="trash" title="Mettre à la corbeille" aria-label="Mettre à la corbeille"${dis}>${trashSvg}</button>
       `;
     }
   }
