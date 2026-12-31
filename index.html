@@ -496,7 +496,7 @@
     height:100%;
     overflow:hidden;
     overscroll-behavior:none;
-    touch-action:pan-y;
+    touch-action:pan-x pan-y;
     -webkit-text-size-adjust:100%;
   }
   #app{
@@ -4956,6 +4956,68 @@
     }
   }
 
+
+  /* ---------- Ajustements v47 : alignement gauche pastille couleur = icône dossier + fluidité slide horizontal ---------- */
+  .toolbar{
+    touch-action:pan-x;
+    overscroll-behavior-x:contain;
+  }
+  .float-add-sheet .float-add-pills{
+    touch-action:pan-x;
+    overscroll-behavior-x:contain;
+  }
+  .float-add-sheet .float-add-pills.wrap-pills{
+    touch-action:pan-y;
+  }
+  .float-add-sheet #floatFolderColors{
+    margin-left:-5px;
+    padding:3px 4px 3px 1px;
+    gap:6px;
+  }
+  .float-color-pill{
+    width:30px;
+    height:30px;
+    border:none;
+    background:transparent;
+  }
+  .float-color-pill span{
+    width:18px;
+    height:18px;
+  }
+  .float-color-pill.is-selected{
+    background:transparent;
+    transform:none;
+  }
+  .float-color-pill.is-selected span{
+    box-shadow:0 0 0 2px #242424, 0 0 0 3.4px rgba(255,255,255,.9);
+  }
+  @media (hover: hover) and (pointer: fine){
+    .float-color-pill:hover{
+      background:rgba(255,255,255,.1);
+    }
+    .float-color-pill.is-selected:hover{
+      background:transparent;
+    }
+  }
+  @media (max-width: 899px){
+    .float-add-sheet #floatFolderColors{
+      margin-left:-5px;
+      padding:3px 4px 3px 1px;
+      gap:6px;
+    }
+    .float-color-pill{
+      width:32px;
+      height:34px;
+    }
+    .float-color-pill span{
+      width:20px;
+      height:20px;
+    }
+    .float-color-pill.is-selected span{
+      box-shadow:0 0 0 2px #242424, 0 0 0 3.6px rgba(255,255,255,.9);
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -6539,7 +6601,7 @@
       if(e.button > 0) return;
       const wrap = e.target.closest('.manage-swipe-wrap');
       if(!wrap) return;
-      if(e.target.closest('[data-act="color"], .color-palette')) return;
+      if(e.target.closest('.color-palette')) return;
       // Si un champ texte est actuellement en cours d'édition active, on laisse la saisie libre
       const activeInp = e.target.closest('input');
       if(activeInp && !activeInp.readOnly) return;
@@ -6582,7 +6644,7 @@
       st.lastY = e.clientY;
 
       if(st.mode === 'pending'){
-        if(Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15){
+        if(Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.1){
           const canSlide = (dx > 0 && opts.allowRightSwipe) || (dx < 0 && opts.allowLeftSwipe);
           cancelHoldTimer();
           if(!canSlide){
