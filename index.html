@@ -5018,6 +5018,102 @@
     }
   }
 
+
+  /* ---------- Ajustements v48 : Dossiers & Étiquettes harmonisés (même contour, sans cadre/fond orange, ouverture au clic + slide gauche modifier) ---------- */
+  .manage-tag-row.is-current,
+  .manage-swipe-wrap > .manage-tag-row.is-current{
+    background:#2F2F2F !important;
+    border-color:rgba(255,255,255,.08) !important;
+  }
+  .manage-swipe-wrap > .manage-row,
+  .manage-swipe-wrap > .manage-tag-row{
+    min-height:50px;
+    padding:10px 14px;
+    border-radius:11px;
+    background:#2F2F2F;
+    border:1px solid rgba(255,255,255,.08);
+    box-sizing:border-box;
+  }
+  .manage-swipe-wrap > .manage-row .manage-row-main{
+    min-height:28px;
+    gap:12px;
+  }
+  .manage-swipe-wrap > .manage-tag-row{
+    gap:10px;
+  }
+  .manage-folder-open,
+  .manage-tag-open{
+    flex:1;
+    min-width:0;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:none;
+    border:none;
+    padding:3px 2px;
+    color:var(--text-onDark);
+    font-family:var(--sans);
+    font-size:14.5px;
+    font-weight:500;
+    line-height:1.3;
+    text-align:left;
+    cursor:pointer;
+  }
+  .manage-folder-open{
+    gap:0;
+  }
+  .manage-folder-name,
+  .manage-tag-name{
+    flex:1;
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .manage-swipe-wrap .manage-name-input{
+    font-size:14.5px;
+    font-weight:500;
+    line-height:1.3;
+    padding:3px 2px;
+  }
+  .manage-tag-open:hover .manage-tag-name,
+  .manage-folder-open:hover .manage-folder-name{
+    color:var(--text-onDark);
+  }
+  @media (hover: hover) and (pointer: fine){
+    .manage-swipe-wrap > .manage-row:hover,
+    .manage-swipe-wrap > .manage-tag-row:hover{
+      background:#353535;
+    }
+  }
+  @media (max-width: 899px){
+    .manage-swipe-wrap > .manage-row,
+    .manage-swipe-wrap > .manage-tag-row{
+      min-height:58px;
+      padding:12px 14px;
+    }
+    .manage-swipe-wrap > .manage-row .manage-row-main{
+      min-height:32px;
+    }
+    .manage-folder-open,
+    .manage-tag-open,
+    .manage-swipe-wrap .manage-name-input{
+      font-size:16px;
+      line-height:1.3;
+      padding:5px 2px;
+    }
+    :root[data-text-size="large"] .manage-folder-open,
+    :root[data-text-size="large"] .manage-tag-open,
+    :root[data-text-size="large"] .manage-swipe-wrap .manage-name-input{
+      font-size:17px;
+    }
+    :root[data-text-size="xlarge"] .manage-folder-open,
+    :root[data-text-size="xlarge"] .manage-tag-open,
+    :root[data-text-size="xlarge"] .manage-swipe-wrap .manage-name-input{
+      font-size:18.5px;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -5370,7 +5466,7 @@
     const modals = document.querySelectorAll('.modal-backdrop');
     if(!modals.length) return false;
     const top = modals[modals.length - 1];
-    if(top.id === 'manageFoldersModal') expandedColorFolderId = null;
+    if(top.id === 'manageFoldersModal'){ expandedColorFolderId = null; editingManageFolderId = null; }
     if(top.id === 'manageTagsModal') editingManageTagKey = null;
     top.remove();
     return true;
@@ -5393,6 +5489,7 @@
   }
 
   let expandedColorFolderId = null;
+  let editingManageFolderId = null;
 
   function openManageFoldersModal(){
     if(document.getElementById('manageFoldersModal')) return;
@@ -5409,7 +5506,7 @@
             <button class="icon-btn" id="closeManageBtn" aria-label="Fermer">✕</button>
           </span>
         </div>
-        <div class="manage-sub">Maintiens un dossier pour le déplacer, glisse à droite pour le supprimer. Touche la pastille pour sa couleur.</div>
+        <div class="manage-sub">Touche pour ouvrir, maintiens pour déplacer. Glisse à gauche pour modifier, à droite pour supprimer, touche la pastille pour la couleur.</div>
         <div class="manage-list" id="manageList"></div>
       </div>`;
     document.body.appendChild(backdrop);
@@ -5418,13 +5515,19 @@
     document.getElementById('manageAddFolderBtn').addEventListener('click', () => openCreateFolderSheet());
     setupManageGestures(document.getElementById('manageList'), {
       allowRightSwipe: true,
-      allowLeftSwipe: false,
+      allowLeftSwipe: true,
       onSwipeRight: (folderId) => {
+        editingManageFolderId = null;
         const f = folders.find(x => x.id === folderId);
         if(!f) return;
         showConfirm(`Supprimer le dossier « ${f.name} » ? Les notes qu'il contient seront conservées dans "Sans dossier".`, 'Supprimer', () => {
           deleteFolder(f.id);
         });
+      },
+      onSwipeLeft: (folderId) => {
+        expandedColorFolderId = null;
+        editingManageFolderId = folderId;
+        renderManageList();
       },
       onReorder: (folderId, targetIdx) => reorderFolder(folderId, targetIdx)
     });
@@ -5435,6 +5538,7 @@
     const m = document.getElementById('manageFoldersModal');
     if(m) m.remove();
     expandedColorFolderId = null;
+    editingManageFolderId = null;
   }
 
   function openManageTagsModal(){
@@ -5452,7 +5556,7 @@
             <button class="icon-btn" id="closeManageTagsBtn" aria-label="Fermer">✕</button>
           </span>
         </div>
-        <div class="manage-sub">Touche pour filtrer, maintiens pour déplacer. Glisse à gauche pour modifier, à droite pour supprimer.</div>
+        <div class="manage-sub">Touche pour ouvrir, maintiens pour déplacer. Glisse à gauche pour modifier, à droite pour supprimer.</div>
         <div class="manage-list" id="manageTagsList"></div>
       </div>`;
     document.body.appendChild(backdrop);
@@ -6731,10 +6835,13 @@
     const savedScroll = list.scrollTop;
     list.innerHTML = '';
     if(folders.length === 0){
+      editingManageFolderId = null;
       list.innerHTML = '<div class="manage-empty">Aucun dossier pour l’instant. Appuie sur <strong>+</strong> en haut à droite pour en créer un.</div>';
       return;
     }
     folders.forEach((f) => {
+      const isEditing = editingManageFolderId === f.id;
+
       const wrap = document.createElement('div');
       wrap.className = 'manage-swipe-wrap';
       wrap.dataset.key = f.id;
@@ -6746,64 +6853,77 @@
       const row = document.createElement('div');
       row.className = 'manage-row';
       row.dataset.id = f.id;
-      row.innerHTML = `
-        <div class="manage-row-main">
-          <button class="manage-color-dot" type="button" data-act="color" style="background:${f.color}" title="Changer la couleur" aria-label="Changer la couleur"></button>
-          <input class="manage-name-input" data-act="name" type="search" value="${escapeHtml(f.name)}" readonly autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Nom du dossier">
-        </div>
-        ${expandedColorFolderId === f.id ? `<div class="color-palette">${FOLDER_COLORS.map(c => `<button class="color-swatch${c === f.color ? ' is-selected' : ''}" type="button" data-color="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}</div>` : ''}
-      `;
+
+      if(isEditing){
+        row.innerHTML = `
+          <div class="manage-row-main">
+            <button class="manage-color-dot" type="button" data-act="color" style="background:${f.color}" title="Changer la couleur" aria-label="Changer la couleur"></button>
+            <input class="manage-name-input" data-act="name" type="search" value="${escapeHtml(f.name)}" maxlength="50" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Renommer le dossier">
+          </div>`;
+
+        const nameInput = row.querySelector('[data-act="name"]');
+        let nameDone = false;
+        const commitName = () => {
+          if(nameDone) return;
+          nameDone = true;
+          editingManageFolderId = null;
+          const v = nameInput.value.trim();
+          if(v && v !== f.name){
+            updateFolder(f.id, { name: v });
+          } else {
+            renderManageList();
+          }
+        };
+        nameInput.addEventListener('blur', commitName);
+        nameInput.addEventListener('keydown', (e) => {
+          if(e.key === 'Enter'){
+            e.preventDefault();
+            nameInput.blur();
+          } else if(e.key === 'Escape'){
+            e.preventDefault();
+            e.stopPropagation();
+            nameDone = true;
+            editingManageFolderId = null;
+            renderManageList();
+          }
+        });
+        setTimeout(() => { nameInput.focus(); nameInput.select(); }, 0);
+      } else {
+        row.innerHTML = `
+          <div class="manage-row-main">
+            <button class="manage-color-dot" type="button" data-act="color" style="background:${f.color}" title="Changer la couleur" aria-label="Changer la couleur"></button>
+            <button class="manage-folder-open" type="button" data-act="folder-open" title="Ouvrir le dossier ${escapeHtml(f.name)}">
+              <span class="manage-folder-name">${escapeHtml(f.name)}</span>
+            </button>
+          </div>
+          ${expandedColorFolderId === f.id ? `<div class="color-palette">${FOLDER_COLORS.map(c => `<button class="color-swatch${c === f.color ? ' is-selected' : ''}" type="button" data-color="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}</div>` : ''}
+        `;
+
+        row.addEventListener('click', (e) => {
+          if(e.target.closest('[data-act="color"], .color-palette, input')) return;
+          closeManageModal();
+          selectFolder(f.id);
+        });
+
+        if(expandedColorFolderId === f.id){
+          row.querySelectorAll('.color-swatch').forEach(sw => {
+            sw.addEventListener('click', (e) => {
+              e.stopPropagation();
+              updateFolder(f.id, { color: sw.dataset.color });
+              expandedColorFolderId = null;
+              renderManageList();
+            });
+          });
+        }
+      }
+
       row.querySelector('[data-act="color"]').addEventListener('click', (e) => {
         e.stopPropagation();
+        editingManageFolderId = null;
         expandedColorFolderId = expandedColorFolderId === f.id ? null : f.id;
         renderManageList();
       });
 
-      const nameInput = row.querySelector('[data-act="name"]');
-      let nameDone = false;
-      const startRename = () => {
-        if(!nameInput.readOnly) return;
-        nameDone = false;
-        nameInput.readOnly = false;
-        nameInput.focus();
-        try{ nameInput.setSelectionRange(nameInput.value.length, nameInput.value.length); }catch(err){}
-      };
-      const commitName = () => {
-        if(nameDone || nameInput.readOnly) return;
-        nameDone = true;
-        nameInput.readOnly = true;
-        const v = nameInput.value.trim();
-        if(v && v !== f.name){
-          updateFolder(f.id, { name: v });
-        } else {
-          nameInput.value = f.name;
-        }
-      };
-      nameInput.addEventListener('click', startRename);
-      nameInput.addEventListener('blur', commitName);
-      nameInput.addEventListener('keydown', (e) => {
-        if(e.key === 'Enter'){
-          e.preventDefault();
-          nameInput.blur();
-        } else if(e.key === 'Escape'){
-          e.preventDefault();
-          e.stopPropagation();
-          nameDone = true;
-          nameInput.value = f.name;
-          nameInput.readOnly = true;
-          nameInput.blur();
-        }
-      });
-
-      if(expandedColorFolderId === f.id){
-        row.querySelectorAll('.color-swatch').forEach(sw => {
-          sw.addEventListener('click', () => {
-            updateFolder(f.id, { color: sw.dataset.color });
-            expandedColorFolderId = null;
-            renderManageList();
-          });
-        });
-      }
       wrap.appendChild(row);
       list.appendChild(wrap);
     });
@@ -11729,7 +11849,6 @@
       list.innerHTML = '<div class="manage-empty">Aucune étiquette pour l’instant. Appuie sur <strong>+</strong> en haut à droite pour en créer une.</div>';
       return;
     }
-    const activeViewKey = isTagView(currentFolderId) ? getTagFromView(currentFolderId).toLowerCase() : '';
 
     stats.forEach(st => {
       const totalNotes = st.activeCount + st.archivedCount;
@@ -11751,7 +11870,7 @@
       wrap.appendChild(bg);
 
       const row = document.createElement('div');
-      row.className = 'manage-tag-row' + (activeViewKey === tagKey ? ' is-current' : '');
+      row.className = 'manage-tag-row';
 
       if(isEditing){
         row.innerHTML = `
@@ -11788,13 +11907,14 @@
         setTimeout(() => { inp.focus(); inp.select(); }, 0);
       } else {
         row.innerHTML = `
-          <button class="manage-tag-open" type="button" data-act="tag-open" title="Afficher les notes #${escapeHtml(st.tag)}">
+          <button class="manage-tag-open" type="button" data-act="tag-open" title="Ouvrir les notes #${escapeHtml(st.tag)}">
             <span class="manage-tag-hash" aria-hidden="true">#</span>
             <span class="manage-tag-name">${escapeHtml(st.tag)}</span>
           </button>
           <span class="manage-tag-count" title="${escapeHtml(countTitle)}">${escapeHtml(badgeText)}</span>`;
 
-        row.querySelector('[data-act="tag-open"]').addEventListener('click', () => {
+        row.addEventListener('click', (e) => {
+          if(e.target.closest('input')) return;
           closeManageTagsModal();
           selectFolder('tag:' + st.tag);
         });
