@@ -4743,6 +4743,219 @@
     :root[data-text-size="xlarge"] .float-tag-pill{ font-size:16px; }
   }
 
+
+  /* ---------- Nouveautés v46 : Fenêtres flottantes arrondies épurées + gestes Dossiers & Étiquettes (slide + maintien) ---------- */
+
+  /* Masque la croix native des champs type="search" (utilisés pour éviter la barre autofill clé/CB sur Android) */
+  .float-add-input::-webkit-search-decoration,
+  .float-add-input::-webkit-search-cancel-button,
+  .float-add-input::-webkit-search-results-button,
+  .float-add-input::-webkit-search-results-decoration,
+  .manage-name-input::-webkit-search-decoration,
+  .manage-name-input::-webkit-search-cancel-button,
+  .manage-name-input::-webkit-search-results-button,
+  .manage-name-input::-webkit-search-results-decoration{
+    -webkit-appearance:none;
+    appearance:none;
+    display:none;
+  }
+
+  /* Fenêtres flottantes aux 4 bords arrondis (PC & smartphone), bouton rond orange inline, sans croix ni phrase */
+  .float-add-sheet{
+    border-radius:20px;
+    padding:12px 14px 12px 16px;
+    gap:12px;
+    background:#242424;
+    box-shadow:0 18px 48px rgba(0,0,0,.58);
+  }
+  .float-add-input-row{
+    gap:11px;
+    min-height:40px;
+  }
+  .float-add-send{
+    flex:0 0 36px;
+    width:36px;
+    height:36px;
+  }
+  .float-add-send svg{
+    width:18px;
+    height:18px;
+  }
+  .float-add-sheet .float-add-pills{
+    padding:0 2px 2px;
+  }
+  @media (max-width: 899px){
+    .modal-backdrop.float-add-overlay{
+      align-items:flex-end;
+      justify-content:center;
+      padding:12px 12px 12px;
+      top:var(--vv-top, 0px);
+      height:var(--vvh, 100%);
+      bottom:auto;
+    }
+    .float-add-sheet{
+      max-width:480px;
+      width:100%;
+      background:#242424;
+      border-radius:20px;
+      padding:11px 12px 11px 16px;
+      gap:12px;
+      box-shadow:0 16px 44px rgba(0,0,0,.6);
+    }
+    .float-add-input-row{
+      min-height:42px;
+      gap:11px;
+    }
+    .float-add-send{
+      flex:0 0 40px;
+      width:40px;
+      height:40px;
+    }
+    .float-add-send svg{
+      width:20px;
+      height:20px;
+    }
+    .float-color-pill.is-selected span{
+      box-shadow:0 0 0 2px #242424, 0 0 0 3.8px rgba(255,255,255,.9);
+    }
+  }
+
+  /* Conteneurs de lignes gestuelles dans Dossiers & Étiquettes (slide + maintien) */
+  .manage-swipe-wrap{
+    position:relative;
+    border-radius:11px;
+    flex:0 0 auto;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-touch-callout:none;
+  }
+  .manage-swipe-wrap.is-swiping{
+    overflow:hidden;
+  }
+  .manage-swipe-wrap.is-dragging{
+    z-index:30;
+    pointer-events:none;
+  }
+  .manage-swipe-wrap.is-dragging > .manage-row,
+  .manage-swipe-wrap.is-dragging > .manage-tag-row{
+    background:#333333 !important;
+    border-color:rgba(232,135,30,.75) !important;
+    box-shadow:0 14px 32px rgba(0,0,0,.55);
+    opacity:.97;
+  }
+  .manage-swipe-wrap.drop-before::before,
+  .manage-swipe-wrap.drop-after::after{
+    content:'';
+    position:absolute;
+    left:10px;
+    right:10px;
+    height:2.5px;
+    border-radius:999px;
+    background:var(--accent);
+    pointer-events:none;
+    z-index:25;
+  }
+  .manage-swipe-wrap.drop-before::before{ top:-5px; }
+  .manage-swipe-wrap.drop-after::after{ bottom:-5px; }
+
+  .manage-swipe-bg{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    display:none;
+    align-items:center;
+    padding:0 16px;
+    border-radius:11px;
+    font-size:13px;
+    font-weight:600;
+    pointer-events:none;
+  }
+  .manage-swipe-wrap.is-swiping .manage-swipe-bg{
+    display:flex;
+  }
+  .manage-swipe-bg.dir-right-del{
+    justify-content:flex-start;
+    background:rgba(217,74,62,.28);
+    color:#FF8A7A;
+  }
+  .manage-swipe-bg.dir-right-del.armed{
+    background:var(--danger);
+    color:#FFFFFF;
+  }
+  .manage-swipe-bg.dir-left-edit{
+    justify-content:flex-end;
+    background:rgba(232,135,30,.24);
+    color:var(--accent);
+  }
+  .manage-swipe-bg.dir-left-edit.armed{
+    background:var(--accent);
+    color:var(--accent-ink);
+  }
+  .manage-swipe-bg-lbl{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+  }
+  .manage-swipe-bg-lbl svg{
+    width:16px;
+    height:16px;
+    display:block;
+  }
+
+  /* Lignes Dossiers & Étiquettes opaques pour masquer le fond de swipe dessous */
+  .manage-swipe-wrap > .manage-row{
+    position:relative;
+    z-index:2;
+    background:#2F2F2F;
+    border:1px solid rgba(255,255,255,.08);
+    padding:10px 14px;
+    will-change:transform;
+  }
+  .manage-swipe-wrap > .manage-row .manage-row-main{
+    gap:12px;
+  }
+  .manage-swipe-wrap > .manage-row .color-palette{
+    padding:10px 2px 2px 30px;
+  }
+  .manage-name-input[readonly]{
+    cursor:pointer;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+
+  .manage-swipe-wrap > .manage-tag-row{
+    position:relative;
+    z-index:2;
+    background:#2F2F2F;
+    border:1px solid rgba(255,255,255,.08);
+    padding:10px 14px;
+    gap:10px;
+    will-change:transform;
+  }
+  .manage-swipe-wrap > .manage-tag-row.is-current{
+    background:#382C20;
+    border-color:rgba(232,135,30,.45);
+  }
+  .manage-swipe-wrap > .manage-tag-row .manage-tag-count{
+    margin-left:auto;
+    min-width:26px;
+    text-align:center;
+  }
+  @media (max-width: 899px){
+    .manage-swipe-wrap > .manage-row{
+      padding:12px 14px;
+    }
+    .manage-swipe-wrap > .manage-row .color-palette{
+      padding:10px 2px 4px 33px;
+    }
+    .manage-swipe-wrap > .manage-tag-row{
+      padding:11px 14px;
+    }
+    .manage-swipe-bg{
+      font-size:14px;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -4867,7 +5080,11 @@
 
   let folders = [];   // {id, name, color, order, createdAt, updatedAt, syncAt}
   let notes = [];     // {id, title, content, folderId, pinned, archived, trashed, versions, createdAt, updatedAt, syncAt}
+  const TAGS_META_ID = '__notes_tags_meta__';
   let templates = []; // {id, name, title, content, createdAt, updatedAt, syncAt}
+  let savedTags = []; // {name, order, createdAt, updatedAt, syncAt}
+  let deletedTags = {}; // { lowerName: ts }
+  let tagsMetaUpdatedAt = 0;
   let deletedIds = { folders: {}, notes: {}, templates: {} };
   let selectionMode = false;
   let selectedNoteIds = new Set();
@@ -5130,14 +5347,25 @@
             <button class="icon-btn" id="closeManageBtn" aria-label="Fermer">✕</button>
           </span>
         </div>
-        <div class="manage-sub">Glisse la poignée ou maintiens un dossier pour changer l’ordre. Touche la pastille pour modifier sa couleur.</div>
+        <div class="manage-sub">Maintiens un dossier pour le déplacer, glisse à droite pour le supprimer. Touche la pastille pour sa couleur.</div>
         <div class="manage-list" id="manageList"></div>
       </div>`;
     document.body.appendChild(backdrop);
     backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeManageModal(); });
     document.getElementById('closeManageBtn').addEventListener('click', closeManageModal);
     document.getElementById('manageAddFolderBtn').addEventListener('click', () => openCreateFolderSheet());
-    setupManageDrag(document.getElementById('manageList'));
+    setupManageGestures(document.getElementById('manageList'), {
+      allowRightSwipe: true,
+      allowLeftSwipe: false,
+      onSwipeRight: (folderId) => {
+        const f = folders.find(x => x.id === folderId);
+        if(!f) return;
+        showConfirm(`Supprimer le dossier « ${f.name} » ? Les notes qu'il contient seront conservées dans "Sans dossier".`, 'Supprimer', () => {
+          deleteFolder(f.id);
+        });
+      },
+      onReorder: (folderId, targetIdx) => reorderFolder(folderId, targetIdx)
+    });
     renderManageList();
   }
 
@@ -5162,15 +5390,33 @@
             <button class="icon-btn" id="closeManageTagsBtn" aria-label="Fermer">✕</button>
           </span>
         </div>
-        <div class="manage-sub">Touche une étiquette pour afficher ses notes, ou utilise le crayon et la corbeille pour la renommer ou la supprimer partout.</div>
+        <div class="manage-sub">Touche pour filtrer, maintiens pour déplacer. Glisse à gauche pour modifier, à droite pour supprimer.</div>
         <div class="manage-list" id="manageTagsList"></div>
       </div>`;
     document.body.appendChild(backdrop);
     backdrop.addEventListener('click', (e) => { if(e.target === backdrop) closeManageTagsModal(); });
     document.getElementById('closeManageTagsBtn').addEventListener('click', closeManageTagsModal);
-    document.getElementById('manageAddTagBtn').addEventListener('click', () => {
-      closeManageTagsModal();
-      openCreateTagSheet();
+    document.getElementById('manageAddTagBtn').addEventListener('click', () => openCreateTagSheet());
+    setupManageGestures(document.getElementById('manageTagsList'), {
+      allowRightSwipe: true,
+      allowLeftSwipe: true,
+      onSwipeRight: (tagName) => {
+        editingManageTagKey = null;
+        const st = getAllTagStats().find(x => x.tag.toLowerCase() === tagName.toLowerCase());
+        const parts = [];
+        if(st && st.activeCount) parts.push(`${st.activeCount} note${st.activeCount > 1 ? 's' : ''}`);
+        if(st && st.archivedCount) parts.push(`${st.archivedCount} archivée${st.archivedCount > 1 ? 's' : ''}`);
+        if(st && st.tplCount) parts.push(`${st.tplCount} modèle${st.tplCount > 1 ? 's' : ''}`);
+        const scope = parts.length ? ` (${parts.join(' et ')})` : '';
+        showConfirm(`Supprimer l’étiquette « #${tagName} »${scope} ? Les notes elles-mêmes seront conservées.`, 'Supprimer', () => {
+          deleteTagGlobally(tagName);
+        });
+      },
+      onSwipeLeft: (tagName) => {
+        editingManageTagKey = tagName.toLowerCase();
+        renderManageTagsList();
+      },
+      onReorder: (tagName, targetIdx) => reorderTag(tagName, targetIdx)
     });
     renderManageTagsList();
   }
@@ -5491,11 +5737,28 @@
         ...(typeof n.order === 'number' ? { order: n.order } : {}),
         createdAt: n.createdAt || 0, updatedAt: n.updatedAt || n.createdAt || 0, syncAt: n.syncAt || n.updatedAt || n.createdAt || 0
       })),
-      templates: templates.map(t => ({
+      templates: templates.filter(t => t && t.id !== TAGS_META_ID).map(t => ({
         id: t.id, name: t.name || 'Modèle', title: t.title || '', content: t.content || '',
         tags: getNoteTags(t),
         createdAt: t.createdAt || 0, updatedAt: t.updatedAt || t.createdAt || 0, syncAt: t.syncAt || t.updatedAt || t.createdAt || 0
-      })),
+      })).concat((savedTags.length > 0 || Object.keys(deletedTags).length > 0) ? [{
+        id: TAGS_META_ID,
+        __meta: 'tags',
+        name: '__tags_meta__',
+        title: '',
+        content: '',
+        tagsMeta: savedTags.map((t, i) => ({
+          name: t.name,
+          order: typeof t.order === 'number' ? t.order : i,
+          createdAt: t.createdAt || 0,
+          updatedAt: t.updatedAt || t.createdAt || 0,
+          syncAt: t.syncAt || t.updatedAt || t.createdAt || 0
+        })),
+        deletedTags: { ...deletedTags },
+        createdAt: 1,
+        updatedAt: tagsMetaUpdatedAt || 1,
+        syncAt: tagsMetaUpdatedAt || 1
+      }] : []),
       deletedIds: {
         folders: { ...(deletedIds.folders || {}) },
         notes: { ...(deletedIds.notes || {}) },
@@ -5589,6 +5852,9 @@
       const remoteDelN = (remote.deletedIds && remote.deletedIds.notes) || {};
       const remoteDelT = (remote.deletedIds && remote.deletedIds.templates) || {};
       const remoteHasTemplates = Array.isArray(remote.templates);
+      const remoteRawTemplates = remoteHasTemplates ? remote.templates : [];
+      const remoteTagsMeta = remoteRawTemplates.find(t => t && t.id === TAGS_META_ID) || null;
+      const remoteCleanTemplates = remoteRawTemplates.filter(t => t && t.id !== TAGS_META_ID);
 
       if(localRevision === revAtStart && !saveTimer){
         deletedIds = {
@@ -5598,7 +5864,10 @@
         };
         folders = Array.isArray(remote.folders) ? remote.folders : [];
         notes = Array.isArray(remote.notes) ? remote.notes : [];
-        if(remoteHasTemplates) templates = remote.templates;
+        if(remoteHasTemplates) templates = remoteCleanTemplates;
+        if(remoteTagsMeta){
+          mergeRemoteTagsMeta(remoteTagsMeta, now, false);
+        }
       } else {
         // L'utilisateur a modifié quelque chose pendant la requête : on fusionne sans rien écraser
         deletedIds = {
@@ -5608,13 +5877,17 @@
         };
         folders = mergeCollection(remote.folders || [], folders, deletedIds.folders);
         notes = mergeCollection(remote.notes || [], notes, deletedIds.notes);
-        if(remoteHasTemplates) templates = mergeCollection(remote.templates || [], templates, deletedIds.templates);
+        if(remoteHasTemplates) templates = mergeCollection(remoteCleanTemplates, templates, deletedIds.templates);
+        if(remoteTagsMeta){
+          mergeRemoteTagsMeta(remoteTagsMeta, now, true);
+        }
         syncQueued = true;
       }
 
       folders.sort((a,b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
       notes.sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
       templates.sort((a,b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+      syncSavedTagsWithUsage();
       saveLocal();
 
       syncConfig.lastSyncAt = Date.now();
@@ -5722,7 +5995,8 @@
         exportedAt: new Date().toISOString(),
         folders: folders.map(f => ({ id: f.id, name: f.name, color: f.color, icon: f.icon, order: f.order, createdAt: f.createdAt })),
         notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, tags: getNoteTags(n), pinned: n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, ...(Array.isArray(n.versions) && n.versions.length ? { versions: n.versions.slice(0, 3) } : {}), ...(typeof n.order === 'number' ? { order: n.order } : {}), createdAt: n.createdAt, updatedAt: n.updatedAt })),
-        templates: templates.map(t => ({ id: t.id, name: t.name, title: t.title, content: t.content, tags: getNoteTags(t), createdAt: t.createdAt, updatedAt: t.updatedAt }))
+        templates: templates.filter(t => t && t.id !== TAGS_META_ID).map(t => ({ id: t.id, name: t.name, title: t.title, content: t.content, tags: getNoteTags(t), createdAt: t.createdAt, updatedAt: t.updatedAt })),
+        savedTags: savedTags.map((t, i) => ({ name: t.name, order: typeof t.order === 'number' ? t.order : i, createdAt: t.createdAt || 0, updatedAt: t.updatedAt || 0 }))
       };
       const json = JSON.stringify(payload, null, 2);
       const filename = `notes-sauvegarde-${dateStamp()}.json`;
@@ -6083,12 +6357,23 @@
     if(Array.isArray(data.templates)){
       const newTplIds = new Set(data.templates.map(t => t.id).filter(Boolean));
       templates.forEach(t => { if(t.id && !newTplIds.has(t.id)) deletedIds.templates[t.id] = now; });
-      templates = data.templates.map(t => {
+      templates = data.templates.filter(t => t && t.id !== TAGS_META_ID).map(t => {
         const id = t.id || uid();
         delete deletedIds.templates[id];
         return { ...t, id, createdAt: t.createdAt || now, updatedAt: t.updatedAt || now, syncAt: now };
       });
     }
+    if(Array.isArray(data.savedTags)){
+      savedTags = data.savedTags
+        .map((t, idx) => ({ name: normalizeTagName(t && t.name ? t.name : t), order: (t && typeof t.order === 'number') ? t.order : idx, createdAt: (t && t.createdAt) || now, updatedAt: (t && t.updatedAt) || now, syncAt: now }))
+        .filter(t => !!t.name);
+      deletedTags = {};
+      tagsMetaUpdatedAt = now;
+    } else {
+      savedTags = [];
+      deletedTags = {};
+    }
+    syncSavedTagsWithUsage();
     folders.sort((a,b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
     localRevision++;
     closeEditor();
@@ -6102,35 +6387,46 @@
     }
   }
 
-  function setupManageDrag(list){
-    if(!list || list._dragBound) return;
-    list._dragBound = true;
+  function setupManageGestures(list, opts){
+    if(!list || list._gesturesBound) return;
+    list._gesturesBound = true;
+    opts = opts || {};
 
-    let drag = null;
+    const TRASH_BG_SVG = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 5.8h13.6"/><path d="M7.5 5.8V4a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v1.8"/><path d="M5.4 5.8l.7 10a1.3 1.3 0 0 0 1.3 1.2h5.2a1.3 1.3 0 0 0 1.3-1.2l.7-10"/></svg>';
+    const EDIT_BG_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 4.4a2.2 2.2 0 0 1 3.1 3.1L8.8 18.4l-4.2 1.1 1.1-4.2L16.6 4.4Z"/><path d="M14.4 6.6l3 3"/></svg>';
+
+    let st = null;
 
     function clearIndicators(){
-      list.querySelectorAll('.manage-row.drop-before, .manage-row.drop-after').forEach(r => {
+      list.querySelectorAll('.manage-swipe-wrap.drop-before, .manage-swipe-wrap.drop-after').forEach(r => {
         r.classList.remove('drop-before', 'drop-after');
       });
     }
 
     function stopAutoScroll(){
-      if(drag && drag.rafId){
-        cancelAnimationFrame(drag.rafId);
-        drag.rafId = null;
+      if(st && st.rafId){
+        cancelAnimationFrame(st.rafId);
+        st.rafId = null;
       }
     }
 
-    function updatePosition(clientY){
-      if(!drag || !drag.active) return;
-      const { row, rows, startY, startScroll, fromIdx } = drag;
+    function cancelHoldTimer(){
+      if(st && st.holdTimer){
+        clearTimeout(st.holdTimer);
+        st.holdTimer = null;
+      }
+    }
+
+    function updateDragPos(clientY){
+      if(!st || st.mode !== 'drag') return;
+      const { wrap, wraps, startY, startScroll, fromIdx } = st;
       const dy = (clientY - startY) + (list.scrollTop - startScroll);
-      row.style.transform = `translateY(${dy}px)`;
+      wrap.style.transform = `translateY(${dy}px)`;
 
       clearIndicators();
-      let insertBeforeIdx = rows.length;
-      for(let i = 0; i < rows.length; i++){
-        const rect = rows[i].getBoundingClientRect();
+      let insertBeforeIdx = wraps.length;
+      for(let i = 0; i < wraps.length; i++){
+        const rect = wraps[i].getBoundingClientRect();
         if(clientY < rect.top + rect.height / 2){
           insertBeforeIdx = i;
           break;
@@ -6138,168 +6434,218 @@
       }
 
       if(insertBeforeIdx !== fromIdx && insertBeforeIdx !== fromIdx + 1){
-        if(insertBeforeIdx < rows.length){
-          rows[insertBeforeIdx].classList.add('drop-before');
+        if(insertBeforeIdx < wraps.length){
+          wraps[insertBeforeIdx].classList.add('drop-before');
         } else {
-          rows[rows.length - 1].classList.add('drop-after');
+          wraps[wraps.length - 1].classList.add('drop-after');
         }
       }
 
       let finalIdx = insertBeforeIdx;
       if(finalIdx > fromIdx) finalIdx -= 1;
-      drag.targetIdx = Math.max(0, Math.min(rows.length - 1, finalIdx));
+      st.targetIdx = Math.max(0, Math.min(wraps.length - 1, finalIdx));
     }
 
     function runAutoScroll(){
-      if(!drag || !drag.active) return;
+      if(!st || st.mode !== 'drag') return;
       const box = list.getBoundingClientRect();
       const edge = 44;
       let delta = 0;
-      if(drag.lastY < box.top + edge){
-        delta = -Math.ceil(((box.top + edge - drag.lastY) / edge) * 9);
-      } else if(drag.lastY > box.bottom - edge){
-        delta = Math.ceil(((drag.lastY - (box.bottom - edge)) / edge) * 9);
+      if(st.lastY < box.top + edge){
+        delta = -Math.ceil(((box.top + edge - st.lastY) / edge) * 9);
+      } else if(st.lastY > box.bottom - edge){
+        delta = Math.ceil(((st.lastY - (box.bottom - edge)) / edge) * 9);
       }
       if(delta !== 0){
         const before = list.scrollTop;
         list.scrollTop += delta;
-        if(list.scrollTop !== before) updatePosition(drag.lastY);
-        drag.rafId = requestAnimationFrame(runAutoScroll);
+        if(list.scrollTop !== before) updateDragPos(st.lastY);
+        st.rafId = requestAnimationFrame(runAutoScroll);
       } else {
-        drag.rafId = null;
+        st.rafId = null;
       }
     }
 
     function activateDrag(){
-      if(!drag || drag.active) return;
+      if(!st || st.mode !== 'pending') return;
+      const wraps = Array.from(list.querySelectorAll('.manage-swipe-wrap'));
+      if(wraps.length < 2) return;
       if(document.activeElement && list.contains(document.activeElement) && document.activeElement.blur){
         document.activeElement.blur();
       }
       try{ window.getSelection && window.getSelection().removeAllRanges(); }catch(err){}
-      drag.active = true;
-      drag.startY = drag.lastY;
-      drag.startScroll = list.scrollTop;
-      drag.rows = Array.from(list.querySelectorAll('.manage-row'));
-      drag.fromIdx = drag.rows.indexOf(drag.row);
-      drag.targetIdx = drag.fromIdx;
-      try{ drag.captureEl.setPointerCapture(drag.pointerId); }catch(err){}
-      drag.row.classList.add('is-dragging');
-      list.classList.add('is-reordering');
-      try{ if(navigator.vibrate) navigator.vibrate(12); }catch(err){}
-    }
-
-    function cancelPendingTimer(){
-      if(drag && drag.holdTimer){
-        clearTimeout(drag.holdTimer);
-        drag.holdTimer = null;
-      }
-    }
-
-    function endDrag(commit){
-      if(!drag) return;
-      cancelPendingTimer();
-      stopAutoScroll();
-      const wasActive = drag.active;
-      const { captureEl, pointerId, row, id, fromIdx, targetIdx } = drag;
-      drag = null;
-      if(wasActive){
-        try{ captureEl.releasePointerCapture(pointerId); }catch(err){}
-        row.classList.remove('is-dragging');
-        row.style.transform = '';
-        list.classList.remove('is-reordering');
-        clearIndicators();
-        list._suppressNextClick = true;
-        setTimeout(() => { list._suppressNextClick = false; }, 350);
-        if(commit && targetIdx !== fromIdx){
-          reorderFolder(id, targetIdx);
-        }
-      }
-    }
-
-    list.addEventListener('pointerdown', (e) => {
-      if(e.button > 0 || folders.length < 2) return;
-      const row = e.target.closest('.manage-row');
-      if(!row) return;
-      if(e.target.closest('[data-act="color"], [data-act="delete"], .color-palette')) return;
-
-      const handle = e.target.closest('.manage-drag-handle');
-      const onInput = !!e.target.closest('[data-act="name"]');
-      if(onInput && document.activeElement === e.target) return;
-
       if(expandedColorFolderId){
         expandedColorFolderId = null;
         const pal = list.querySelector('.color-palette');
         if(pal) pal.remove();
       }
+      st.mode = 'drag';
+      st.startY = st.lastY;
+      st.startScroll = list.scrollTop;
+      st.wraps = wraps;
+      st.fromIdx = wraps.indexOf(st.wrap);
+      st.targetIdx = st.fromIdx;
+      try{ st.wrap.setPointerCapture(st.pointerId); }catch(err){}
+      st.wrap.classList.add('is-dragging');
+      list.classList.add('is-reordering');
+      try{ if(navigator.vibrate) navigator.vibrate(12); }catch(err){}
+    }
 
-      const rows = Array.from(list.querySelectorAll('.manage-row'));
-      const fromIdx = rows.indexOf(row);
-      if(fromIdx === -1) return;
+    function resetSwipeVisual(cur, animate){
+      if(!cur || !cur.row) return;
+      if(animate) cur.row.style.transition = 'transform .18s ease';
+      cur.row.style.transform = '';
+      setTimeout(() => {
+        if(cur.row) cur.row.style.transition = '';
+        if(cur.wrap) cur.wrap.classList.remove('is-swiping');
+        if(cur.bg) cur.bg.className = 'manage-swipe-bg';
+      }, animate ? 190 : 0);
+    }
 
-      drag = {
+    function finish(cancelled){
+      if(!st) return;
+      cancelHoldTimer();
+      stopAutoScroll();
+      const cur = st;
+      st = null;
+
+      if(cur.mode === 'drag'){
+        try{ cur.wrap.releasePointerCapture(cur.pointerId); }catch(err){}
+        cur.wrap.classList.remove('is-dragging');
+        cur.wrap.style.transform = '';
+        list.classList.remove('is-reordering');
+        clearIndicators();
+        list._suppressNextClick = true;
+        setTimeout(() => { list._suppressNextClick = false; }, 350);
+        if(!cancelled && cur.targetIdx !== cur.fromIdx && typeof opts.onReorder === 'function'){
+          opts.onReorder(cur.key, cur.targetIdx);
+        }
+      } else if(cur.mode === 'swipe'){
+        try{ cur.wrap.releasePointerCapture(cur.pointerId); }catch(err){}
+        list._suppressNextClick = true;
+        setTimeout(() => { list._suppressNextClick = false; }, 350);
+        resetSwipeVisual(cur, true);
+        if(!cancelled && cur.armed){
+          if(cur.dx > 0 && typeof opts.onSwipeRight === 'function'){
+            setTimeout(() => opts.onSwipeRight(cur.key), 90);
+          } else if(cur.dx < 0 && typeof opts.onSwipeLeft === 'function'){
+            setTimeout(() => opts.onSwipeLeft(cur.key), 90);
+          }
+        }
+      }
+    }
+
+    list.addEventListener('pointerdown', (e) => {
+      if(e.button > 0) return;
+      const wrap = e.target.closest('.manage-swipe-wrap');
+      if(!wrap) return;
+      if(e.target.closest('[data-act="color"], .color-palette')) return;
+      // Si un champ texte est actuellement en cours d'édition active, on laisse la saisie libre
+      const activeInp = e.target.closest('input');
+      if(activeInp && !activeInp.readOnly) return;
+
+      const row = wrap.querySelector('.manage-row, .manage-tag-row');
+      const bg = wrap.querySelector('.manage-swipe-bg');
+      if(!row) return;
+
+      const wraps = Array.from(list.querySelectorAll('.manage-swipe-wrap'));
+      st = {
         pointerId: e.pointerId,
-        captureEl: handle || row,
-        row,
-        id: row.dataset.id,
-        rows,
-        fromIdx,
-        targetIdx: fromIdx,
+        pointerType: e.pointerType,
+        wrap, row, bg,
+        key: wrap.dataset.key,
+        wraps,
+        fromIdx: wraps.indexOf(wrap),
+        targetIdx: wraps.indexOf(wrap),
         startX: e.clientX,
         startY: e.clientY,
         lastY: e.clientY,
         startScroll: list.scrollTop,
-        pointerType: e.pointerType,
-        fromHandle: !!handle,
-        onInput,
-        active: false,
+        dx: 0,
+        armed: false,
+        mode: 'pending',
         holdTimer: null,
         rafId: null
       };
 
-      if(handle){
-        e.preventDefault();
-        activateDrag();
-      } else if(e.pointerType !== 'mouse'){
-        // Maintien du doigt (220 ms) sur le dossier pour le déplacer sans bloquer le défilement ni le renommage
-        drag.holdTimer = setTimeout(() => {
-          if(drag && !drag.active) activateDrag();
+      if(wraps.length >= 2){
+        st.holdTimer = setTimeout(() => {
+          if(st && st.mode === 'pending') activateDrag();
         }, 220);
-      } else if(!onInput){
-        // Souris sur la carte (hors zone texte) : prêt au glisser dès 4 px de mouvement
-        e.preventDefault();
       }
     });
 
     list.addEventListener('pointermove', (e) => {
-      if(!drag || e.pointerId !== drag.pointerId) return;
-      const dx = e.clientX - drag.startX;
-      const dy = e.clientY - drag.startY;
-      drag.lastY = e.clientY;
+      if(!st || e.pointerId !== st.pointerId) return;
+      const dx = e.clientX - st.startX;
+      const dy = e.clientY - st.startY;
+      st.lastY = e.clientY;
 
-      if(!drag.active){
-        if(drag.pointerType === 'mouse' && !drag.onInput && (Math.abs(dx) > 4 || Math.abs(dy) > 4)){
+      if(st.mode === 'pending'){
+        if(Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy) * 1.15){
+          const canSlide = (dx > 0 && opts.allowRightSwipe) || (dx < 0 && opts.allowLeftSwipe);
+          cancelHoldTimer();
+          if(!canSlide){
+            st = null;
+            return;
+          }
+          if(expandedColorFolderId){
+            expandedColorFolderId = null;
+            const pal = list.querySelector('.color-palette');
+            if(pal) pal.remove();
+          }
+          st.mode = 'swipe';
+          st.wrap.classList.add('is-swiping');
+          try{ st.wrap.setPointerCapture(st.pointerId); }catch(err){}
+        } else if(st.pointerType === 'mouse' && Math.abs(dy) > 7 && st.wraps.length >= 2){
+          cancelHoldTimer();
           activateDrag();
-        } else if(drag.pointerType !== 'mouse' && (Math.abs(dx) > 8 || Math.abs(dy) > 8)){
-          // L'utilisateur fait défiler la liste : on annule la prise par maintien
-          cancelPendingTimer();
-          drag = null;
+        } else if(st.pointerType !== 'mouse' && Math.abs(dy) > 9){
+          // Défilement vertical tactile normal
+          cancelHoldTimer();
+          st = null;
           return;
         } else {
           return;
         }
       }
 
-      e.preventDefault();
-      updatePosition(e.clientY);
-      if(!drag.rafId) drag.rafId = requestAnimationFrame(runAutoScroll);
+      if(st.mode === 'swipe'){
+        e.preventDefault();
+        const minX = opts.allowLeftSwipe ? -118 : 0;
+        const maxX = opts.allowRightSwipe ? 118 : 0;
+        const clamped = Math.max(minX, Math.min(maxX, dx));
+        st.dx = clamped;
+        st.row.style.transition = 'none';
+        st.row.style.transform = `translateX(${clamped}px)`;
+        const threshold = 72;
+        const isArmed = Math.abs(clamped) >= threshold;
+        if(isArmed && !st.armed){
+          try{ if(navigator.vibrate) navigator.vibrate(10); }catch(err){}
+        }
+        st.armed = isArmed;
+        if(st.bg){
+          if(clamped > 0){
+            st.bg.className = 'manage-swipe-bg dir-right-del' + (isArmed ? ' armed' : '');
+            st.bg.innerHTML = `<span class="manage-swipe-bg-lbl">${TRASH_BG_SVG}<span>Supprimer</span></span>`;
+          } else if(clamped < 0){
+            st.bg.className = 'manage-swipe-bg dir-left-edit' + (isArmed ? ' armed' : '');
+            st.bg.innerHTML = `<span class="manage-swipe-bg-lbl"><span>Modifier</span>${EDIT_BG_SVG}</span>`;
+          }
+        }
+      } else if(st.mode === 'drag'){
+        e.preventDefault();
+        updateDragPos(e.clientY);
+        if(!st.rafId) st.rafId = requestAnimationFrame(runAutoScroll);
+      }
     });
 
     list.addEventListener('touchmove', (e) => {
-      if(drag && drag.active) e.preventDefault();
+      if(st && (st.mode === 'swipe' || st.mode === 'drag')) e.preventDefault();
     }, { passive: false });
 
     list.addEventListener('contextmenu', (e) => {
-      if(drag || e.target.closest('.manage-drag-handle')) e.preventDefault();
+      if(e.target.closest('.manage-swipe-wrap')) e.preventDefault();
     });
 
     list.addEventListener('click', (e) => {
@@ -6310,10 +6656,10 @@
     }, true);
 
     list.addEventListener('pointerup', (e) => {
-      if(drag && e.pointerId === drag.pointerId) endDrag(true);
+      if(st && e.pointerId === st.pointerId) finish(false);
     });
     list.addEventListener('pointercancel', (e) => {
-      if(drag && e.pointerId === drag.pointerId) endDrag(false);
+      if(st && e.pointerId === st.pointerId) finish(true);
     });
   }
 
@@ -6323,42 +6669,70 @@
     const savedScroll = list.scrollTop;
     list.innerHTML = '';
     if(folders.length === 0){
-      list.innerHTML = '<div class="manage-empty">Aucun dossier pour l’instant. Crée-en un avec le bouton Dossier+ en haut.</div>';
+      list.innerHTML = '<div class="manage-empty">Aucun dossier pour l’instant. Appuie sur <strong>+</strong> en haut à droite pour en créer un.</div>';
       return;
     }
-    const GRIP_SVG = '<svg viewBox="0 0 16 20" fill="currentColor" aria-hidden="true"><circle cx="5.5" cy="4.5" r="1.4"/><circle cx="10.5" cy="4.5" r="1.4"/><circle cx="5.5" cy="10" r="1.4"/><circle cx="10.5" cy="10" r="1.4"/><circle cx="5.5" cy="15.5" r="1.4"/><circle cx="10.5" cy="15.5" r="1.4"/></svg>';
     folders.forEach((f) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'manage-swipe-wrap';
+      wrap.dataset.key = f.id;
+
+      const bg = document.createElement('div');
+      bg.className = 'manage-swipe-bg';
+      wrap.appendChild(bg);
+
       const row = document.createElement('div');
       row.className = 'manage-row';
       row.dataset.id = f.id;
       row.innerHTML = `
         <div class="manage-row-main">
-          <button class="manage-drag-handle" type="button" aria-label="Déplacer le dossier" title="Glisser pour déplacer">${GRIP_SVG}</button>
-          <button class="manage-color-dot" type="button" data-act="color" style="background:${f.color}" title="Changer la couleur"></button>
-          <input class="manage-name-input" data-act="name" value="${escapeHtml(f.name)}" aria-label="Nom du dossier">
-          <button class="icon-btn" type="button" data-act="delete" title="Supprimer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path d="M6.5 7l.8 12.5a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button>
+          <button class="manage-color-dot" type="button" data-act="color" style="background:${f.color}" title="Changer la couleur" aria-label="Changer la couleur"></button>
+          <input class="manage-name-input" data-act="name" type="search" value="${escapeHtml(f.name)}" readonly autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Nom du dossier">
         </div>
         ${expandedColorFolderId === f.id ? `<div class="color-palette">${FOLDER_COLORS.map(c => `<button class="color-swatch${c === f.color ? ' is-selected' : ''}" type="button" data-color="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}</div>` : ''}
       `;
-      row.querySelector('[data-act="color"]').addEventListener('click', () => {
+      row.querySelector('[data-act="color"]').addEventListener('click', (e) => {
+        e.stopPropagation();
         expandedColorFolderId = expandedColorFolderId === f.id ? null : f.id;
         renderManageList();
       });
+
       const nameInput = row.querySelector('[data-act="name"]');
       let nameDone = false;
-      const commitName = () => {
-        if(nameDone) return;
-        nameDone = true;
-        const v = nameInput.value.trim();
-        if(v && v !== f.name) updateFolder(f.id, { name: v });
+      const startRename = () => {
+        if(!nameInput.readOnly) return;
+        nameDone = false;
+        nameInput.readOnly = false;
+        nameInput.focus();
+        try{ nameInput.setSelectionRange(nameInput.value.length, nameInput.value.length); }catch(err){}
       };
+      const commitName = () => {
+        if(nameDone || nameInput.readOnly) return;
+        nameDone = true;
+        nameInput.readOnly = true;
+        const v = nameInput.value.trim();
+        if(v && v !== f.name){
+          updateFolder(f.id, { name: v });
+        } else {
+          nameInput.value = f.name;
+        }
+      };
+      nameInput.addEventListener('click', startRename);
       nameInput.addEventListener('blur', commitName);
-      nameInput.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); nameInput.blur(); } });
-      row.querySelector('[data-act="delete"]').addEventListener('click', () => {
-        showConfirm(`Supprimer le dossier « ${f.name} » ? Les notes qu'il contient seront conservées dans "Sans dossier".`, 'Supprimer', () => {
-          deleteFolder(f.id);
-        });
+      nameInput.addEventListener('keydown', (e) => {
+        if(e.key === 'Enter'){
+          e.preventDefault();
+          nameInput.blur();
+        } else if(e.key === 'Escape'){
+          e.preventDefault();
+          e.stopPropagation();
+          nameDone = true;
+          nameInput.value = f.name;
+          nameInput.readOnly = true;
+          nameInput.blur();
+        }
       });
+
       if(expandedColorFolderId === f.id){
         row.querySelectorAll('.color-swatch').forEach(sw => {
           sw.addEventListener('click', () => {
@@ -6368,7 +6742,8 @@
           });
         });
       }
-      list.appendChild(row);
+      wrap.appendChild(row);
+      list.appendChild(wrap);
     });
     list.scrollTop = savedScroll;
     if(typeof renderManageTagsList === 'function') renderManageTagsList();
@@ -6465,13 +6840,17 @@
         const parsed = JSON.parse(raw);
         folders = Array.isArray(parsed.folders) ? parsed.folders : [];
         notes = Array.isArray(parsed.notes) ? parsed.notes : [];
-        templates = Array.isArray(parsed.templates) ? parsed.templates : [];
+        templates = Array.isArray(parsed.templates) ? parsed.templates.filter(t => t && t.id !== TAGS_META_ID) : [];
+        savedTags = Array.isArray(parsed.savedTags) ? parsed.savedTags.filter(t => t && t.name) : [];
+        deletedTags = (parsed.deletedTags && typeof parsed.deletedTags === 'object') ? parsed.deletedTags : {};
+        tagsMetaUpdatedAt = Number(parsed.tagsMetaUpdatedAt) || 0;
         deletedIds = {
           folders: (parsed.deletedIds && parsed.deletedIds.folders) || {},
           notes: (parsed.deletedIds && parsed.deletedIds.notes) || {},
           templates: (parsed.deletedIds && parsed.deletedIds.templates) || {}
         };
         folders.sort((a,b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
+        syncSavedTagsWithUsage();
       }
     }catch(e){}
   }
@@ -6482,6 +6861,9 @@
         folders,
         notes,
         templates,
+        savedTags,
+        deletedTags,
+        tagsMetaUpdatedAt,
         deletedIds,
         updatedAt: Date.now()
       }));
@@ -8087,7 +8469,6 @@
     if(document.getElementById('createFolderSheet')) return;
     let selectedColor = FOLDER_COLORS[folders.length % FOLDER_COLORS.length];
     const folderSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 6.2h-2l-1.7-1.8H5.6A2.2 2.2 0 0 0 3.4 6.6v10.6a2.2 2.2 0 0 0 2.2 2.2h12.8a2.2 2.2 0 0 0 2.2-2.2v-5.6"/><path d="M18.2 4.4v5.2M15.6 7h5.2"/></svg>';
-    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
     const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
 
     const overlay = document.createElement('div');
@@ -8095,18 +8476,13 @@
     overlay.id = 'createFolderSheet';
     overlay.innerHTML = `
       <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="Nouveau dossier">
-        <div class="float-add-handle" aria-hidden="true"></div>
         <div class="float-add-input-row">
           <span class="float-add-ico" id="floatFolderIco" style="color:${selectedColor};">${folderSvg}</span>
-          <input class="float-add-input" id="floatFolderInput" type="text" placeholder="Nom du dossier…" maxlength="50" autocomplete="off">
-          <button class="float-add-close" type="button" data-close-sheet="1" aria-label="Fermer">${closeSvg}</button>
+          <input class="float-add-input" id="floatFolderInput" type="search" name="q_folder_title" placeholder="Nom du dossier…" maxlength="50" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
+          <button class="float-add-send" id="floatFolderSend" type="button" aria-label="Créer le dossier" title="Créer le dossier" disabled>${sendSvg}</button>
         </div>
         <div class="float-add-pills" id="floatFolderColors" role="radiogroup" aria-label="Couleur du dossier">
           ${FOLDER_COLORS.map(c => `<button class="float-color-pill${c === selectedColor ? ' is-selected' : ''}" type="button" data-fcolor="${c}" aria-label="Couleur ${c}" aria-pressed="${c === selectedColor}"><span style="background:${c};"></span></button>`).join('')}
-        </div>
-        <div class="float-add-foot">
-          <div class="float-add-meta"><span class="float-add-hint">Nouveau dossier</span></div>
-          <button class="float-add-send" id="floatFolderSend" type="button" aria-label="Créer le dossier" title="Créer le dossier" disabled>${sendSvg}</button>
         </div>
       </div>`;
     document.body.appendChild(overlay);
@@ -8133,7 +8509,7 @@
     });
     sendBtn.addEventListener('click', submit);
     overlay.addEventListener('click', (e) => {
-      if(e.target === overlay || e.target.closest('[data-close-sheet]')){
+      if(e.target === overlay){
         overlay.remove();
         return;
       }
@@ -10496,22 +10872,173 @@
     return Array.from(map.values()).sort((a, b) => a.tag.localeCompare(b.tag, 'fr', { sensitivity: 'base' }));
   }
 
-  function getAllKnownTags(){
-    const map = new Map();
+  function ensureTagInSaved(tagName, now){
+    const clean = normalizeTagName(tagName);
+    if(!clean) return null;
+    const key = clean.toLowerCase();
+    let entry = savedTags.find(t => t && t.name && t.name.toLowerCase() === key);
+    if(!entry){
+      const maxOrd = savedTags.reduce((m, t) => Math.max(m, typeof t.order === 'number' ? t.order : -1), -1);
+      entry = { name: clean, order: maxOrd + 1, createdAt: now, updatedAt: now, syncAt: now };
+      savedTags.push(entry);
+    }
+    delete deletedTags[key];
+    return entry;
+  }
+
+  function syncSavedTagsWithUsage(){
+    const byKey = new Map();
+    savedTags.forEach((t, idx) => {
+      const clean = normalizeTagName(t && t.name ? t.name : '');
+      if(!clean) return;
+      const key = clean.toLowerCase();
+      if(!byKey.has(key)){
+        byKey.set(key, {
+          name: clean,
+          order: typeof t.order === 'number' ? t.order : idx,
+          createdAt: t.createdAt || 0,
+          updatedAt: t.updatedAt || t.createdAt || 0,
+          syncAt: t.syncAt || t.updatedAt || t.createdAt || 0
+        });
+      }
+    });
+    const used = [];
     notes.forEach(n => {
       if(n.trashed) return;
       getNoteTags(n).forEach(t => {
         const key = t.toLowerCase();
-        if(!map.has(key)) map.set(key, t);
+        if(!byKey.has(key)) used.push(t);
       });
     });
     templates.forEach(tpl => {
+      if(!tpl || tpl.id === TAGS_META_ID) return;
       getNoteTags(tpl).forEach(t => {
         const key = t.toLowerCase();
-        if(!map.has(key)) map.set(key, t);
+        if(!byKey.has(key)) used.push(t);
       });
     });
-    return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+    if(used.length){
+      const uniqueUsed = normalizeTags(used).sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+      let maxOrd = Array.from(byKey.values()).reduce((m, t) => Math.max(m, t.order), -1);
+      uniqueUsed.forEach(t => {
+        const key = t.toLowerCase();
+        if(!byKey.has(key)){
+          maxOrd += 1;
+          byKey.set(key, { name: t, order: maxOrd, createdAt: 0, updatedAt: 0, syncAt: 0 });
+        }
+      });
+    }
+    savedTags = Array.from(byKey.values()).sort((a, b) => {
+      if(a.order !== b.order) return a.order - b.order;
+      return a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' });
+    });
+  }
+
+  function mergeRemoteTagsMeta(remoteMeta, now, keepLocalPriority){
+    const rDel = (remoteMeta && remoteMeta.deletedTags && typeof remoteMeta.deletedTags === 'object') ? remoteMeta.deletedTags : {};
+    deletedTags = mergeMaps(rDel, deletedTags, now);
+    const rList = Array.isArray(remoteMeta && remoteMeta.tagsMeta) ? remoteMeta.tagsMeta : [];
+    const byKey = new Map();
+    rList.forEach((item, idx) => {
+      const clean = normalizeTagName(item && item.name ? item.name : '');
+      if(!clean) return;
+      const key = clean.toLowerCase();
+      byKey.set(key, {
+        name: clean,
+        order: typeof item.order === 'number' ? item.order : idx,
+        createdAt: Number(item.createdAt) || 0,
+        updatedAt: Number(item.updatedAt) || 0,
+        syncAt: Number(item.syncAt) || Number(item.updatedAt) || 0
+      });
+    });
+    savedTags.forEach((item, idx) => {
+      const clean = normalizeTagName(item && item.name ? item.name : '');
+      if(!clean) return;
+      const key = clean.toLowerCase();
+      const prev = byKey.get(key);
+      const curTs = itemTimestamp(item);
+      const prevTs = prev ? itemTimestamp(prev) : -1;
+      if(!prev || (keepLocalPriority ? curTs >= prevTs : curTs > prevTs)){
+        byKey.set(key, {
+          name: clean,
+          order: typeof item.order === 'number' ? item.order : idx,
+          createdAt: Number(item.createdAt) || 0,
+          updatedAt: Number(item.updatedAt) || 0,
+          syncAt: Number(item.syncAt) || Number(item.updatedAt) || 0
+        });
+      }
+    });
+    const merged = [];
+    byKey.forEach((item, key) => {
+      const delTs = Number(deletedTags[key] || 0);
+      if(delTs > 0 && delTs >= itemTimestamp(item)) return;
+      merged.push(item);
+    });
+    merged.sort((a, b) => {
+      if(a.order !== b.order) return a.order - b.order;
+      return a.name.localeCompare(b.name, 'fr', { sensitivity: 'base' });
+    });
+    savedTags = merged;
+    tagsMetaUpdatedAt = Math.max(tagsMetaUpdatedAt, Number(remoteMeta && remoteMeta.syncAt) || 0);
+  }
+
+  function createStandaloneTag(rawTag){
+    const tag = normalizeTagName(rawTag);
+    if(!tag) return { ok: false, reason: 'empty' };
+    syncSavedTagsWithUsage();
+    const key = tag.toLowerCase();
+    const existing = savedTags.find(t => t.name.toLowerCase() === key);
+    if(existing){
+      return { ok: false, reason: 'exists', tag: existing.name };
+    }
+    const now = Date.now();
+    ensureTagInSaved(tag, now);
+    tagsMetaUpdatedAt = now;
+    localRevision++;
+    saveLocal();
+    renderFolders();
+    renderManageTagsList();
+    scheduleSync(600);
+    return { ok: true, tag };
+  }
+
+  function reorderTag(tagName, targetIndex){
+    syncSavedTagsWithUsage();
+    const stats = getAllTagStats();
+    const key = normalizeTagName(tagName).toLowerCase();
+    const fromIdx = stats.findIndex(s => s.tag.toLowerCase() === key);
+    if(fromIdx === -1) return;
+    const toIdx = Math.max(0, Math.min(stats.length - 1, targetIndex));
+    if(fromIdx === toIdx) return;
+
+    const orderedNames = stats.map(s => s.tag);
+    const [moved] = orderedNames.splice(fromIdx, 1);
+    orderedNames.splice(toIdx, 0, moved);
+
+    const now = Date.now();
+    const nextSaved = [];
+    orderedNames.forEach((name, idx) => {
+      const k = name.toLowerCase();
+      const prev = savedTags.find(t => t.name.toLowerCase() === k);
+      nextSaved.push({
+        name: prev ? prev.name : name,
+        order: idx,
+        createdAt: (prev && prev.createdAt) || now,
+        updatedAt: now,
+        syncAt: now
+      });
+    });
+    savedTags = nextSaved;
+    tagsMetaUpdatedAt = now;
+    localRevision++;
+    saveLocal();
+    renderManageTagsList();
+    scheduleSync(800);
+  }
+
+  function getAllKnownTags(){
+    syncSavedTagsWithUsage();
+    return savedTags.map(t => t.name);
   }
 
   function addTagToNote(noteId, rawTag){
@@ -10524,6 +11051,9 @@
     // Réutilise la casse existante si cette étiquette existe déjà ailleurs
     const existing = getAllKnownTags().find(t => t.toLowerCase() === tag.toLowerCase());
     const finalTag = existing || tag;
+    const now = Date.now();
+    ensureTagInSaved(finalTag, now);
+    tagsMetaUpdatedAt = now;
     const nextTags = cur.concat([finalTag]);
     updateNote(noteId, { tags: nextTags }, { keepDate: true, immediate: true, skipVersion: true });
     if(selectedNoteId === noteId) renderNoteTagsBar(n);
@@ -10699,9 +11229,7 @@
     const targetIds = (noteIds || []).filter(Boolean);
     if(!targetIds.length) return;
     if(document.getElementById('tagsModal')) return;
-    const isMulti = targetIds.length > 1;
     const tagSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
-    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
     const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
 
     const backdrop = document.createElement('div');
@@ -10709,27 +11237,21 @@
     backdrop.id = 'tagsModal';
     backdrop.innerHTML = `
       <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="Étiquettes">
-        <div class="float-add-handle" aria-hidden="true"></div>
         <div class="float-add-input-row">
           <span class="float-add-ico">${tagSvg}</span>
-          <input class="float-add-input" id="modalTagInput" type="text" placeholder="Nouvelle étiquette…" maxlength="30" autocomplete="off">
-          <button class="float-add-close" type="button" data-close-tags="1" aria-label="Fermer">${closeSvg}</button>
-        </div>
-        <div class="float-add-pills wrap-pills" id="floatTagPills"></div>
-        <div class="float-add-foot">
-          <div class="float-add-meta" id="floatTagMeta"></div>
+          <input class="float-add-input" id="modalTagInput" type="search" name="q_note_tag" placeholder="Nouvelle étiquette…" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
           <button class="float-add-send" id="modalTagAddBtn" type="button" aria-label="Ajouter l’étiquette" title="Ajouter l’étiquette" disabled>${sendSvg}</button>
         </div>
+        <div class="float-add-pills wrap-pills" id="floatTagPills" style="display:none;"></div>
       </div>`;
     document.body.appendChild(backdrop);
     syncVisualViewportVars();
 
     const inp = backdrop.querySelector('#modalTagInput');
     const pillsEl = backdrop.querySelector('#floatTagPills');
-    const metaEl = backdrop.querySelector('#floatTagMeta');
     const sendBtn = backdrop.querySelector('#modalTagAddBtn');
 
-    function renderPillsAndMeta(){
+    function renderPills(){
       const targetNotes = targetIds.map(id => notes.find(x => x.id === id)).filter(x => x && !x.trashed);
       if(!targetNotes.length){ backdrop.remove(); return; }
       const known = getAllKnownTags();
@@ -10739,22 +11261,16 @@
       if(sendBtn) sendBtn.disabled = !normalizeTagName(inp.value);
 
       if(filtered.length){
+        pillsEl.style.display = 'flex';
         pillsEl.innerHTML = filtered.map(tag => {
           const onCount = targetNotes.filter(n => noteHasTag(n, tag)).length;
           const allOn = onCount === targetNotes.length;
           const someOn = onCount > 0 && !allOn;
           return `<button class="float-tag-pill${allOn ? ' is-on' : ''}" type="button" data-toggle-tag="${escapeHtml(tag)}"><span class="t-hash">#</span><span>${escapeHtml(tag)}</span>${allOn ? '<span class="t-chk">✓</span>' : (someOn ? '<span class="t-chk">·</span>' : '')}</button>`;
         }).join('');
-      } else if(known.length === 0){
-        pillsEl.innerHTML = '<span class="float-empty-hint">Saisis un nom puis valide pour créer ta première étiquette.</span>';
       } else {
-        pillsEl.innerHTML = `<span class="float-empty-hint">Appuie sur la flèche orange pour créer « #${escapeHtml(normalizeTagName(inp.value))} ».</span>`;
-      }
-
-      if(metaEl){
-        const manageBtn = known.length ? '<button class="float-add-link" type="button" data-manage-tags="1" title="Renommer ou supprimer des étiquettes">Gérer</button>' : '';
-        const ctxHint = isMulti ? `<span class="float-add-hint">${targetNotes.length} notes</span>` : (!known.length ? '<span class="float-add-hint">Étiquettes</span>' : '');
-        metaEl.innerHTML = manageBtn + ctxHint;
+        pillsEl.style.display = 'none';
+        pillsEl.innerHTML = '';
       }
     }
 
@@ -10764,6 +11280,8 @@
       const existing = getAllKnownTags().find(t => t.toLowerCase() === tag.toLowerCase());
       const finalTag = existing || tag;
       const now = Date.now();
+      ensureTagInSaved(finalTag, now);
+      tagsMetaUpdatedAt = now;
       let changed = 0;
       targetIds.forEach(nid => {
         const n = notes.find(x => x.id === nid);
@@ -10774,7 +11292,7 @@
           changed++;
         }
       });
-      if(changed){
+      if(changed || !existing){
         localRevision++;
         saveLocal();
         renderAll();
@@ -10784,7 +11302,7 @@
         scheduleSync(600);
       }
       inp.value = '';
-      renderPillsAndMeta();
+      renderPills();
       inp.focus();
     }
 
@@ -10810,10 +11328,10 @@
         renderNoteTagsBar(notes.find(x => x.id === selectedNoteId));
       }
       scheduleSync(600);
-      renderPillsAndMeta();
+      renderPills();
     }
 
-    inp.addEventListener('input', renderPillsAndMeta);
+    inp.addEventListener('input', renderPills);
     inp.addEventListener('keydown', (e) => {
       if(e.key === 'Enter'){
         e.preventDefault();
@@ -10823,14 +11341,9 @@
     sendBtn.addEventListener('click', () => submitModalTag(inp.value));
 
     backdrop.addEventListener('click', (e) => {
-      if(e.target === backdrop || e.target.closest('[data-close-tags]')){
+      if(e.target === backdrop){
         backdrop.remove();
         if(opts.fromBatch) exitSelectionMode();
-        return;
-      }
-      if(e.target.closest('[data-manage-tags]')){
-        backdrop.remove();
-        openManageTagsModal();
         return;
       }
       const pill = e.target.closest('[data-toggle-tag]');
@@ -10839,19 +11352,13 @@
       }
     });
 
-    renderPillsAndMeta();
+    renderPills();
     requestAnimationFrame(() => { if(inp) inp.focus(); });
   }
 
   function openCreateTagSheet(){
-    const openNote = selectedNoteId ? notes.find(x => x.id === selectedNoteId && !x.trashed) : null;
-    if(openNote && !narrowMq.matches){
-      openTagsModal([openNote.id]);
-      return;
-    }
     if(document.getElementById('createTagSheet')) return;
     const tagSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
-    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
     const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
 
     const overlay = document.createElement('div');
@@ -10859,14 +11366,9 @@
     overlay.id = 'createTagSheet';
     overlay.innerHTML = `
       <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="Nouvelle étiquette">
-        <div class="float-add-handle" aria-hidden="true"></div>
         <div class="float-add-input-row">
           <span class="float-add-ico">${tagSvg}</span>
-          <input class="float-add-input" id="floatNewTagInput" type="text" placeholder="Nom de l’étiquette…" maxlength="30" autocomplete="off">
-          <button class="float-add-close" type="button" data-close-sheet="1" aria-label="Fermer">${closeSvg}</button>
-        </div>
-        <div class="float-add-foot">
-          <div class="float-add-meta"><span class="float-add-hint">Créera une note avec cette étiquette</span></div>
+          <input class="float-add-input" id="floatNewTagInput" type="search" name="q_tag_title" placeholder="Nom de l’étiquette…" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
           <button class="float-add-send" id="floatNewTagSend" type="button" aria-label="Créer l’étiquette" title="Créer l’étiquette" disabled>${sendSvg}</button>
         </div>
       </div>`;
@@ -10880,16 +11382,18 @@
       sendBtn.disabled = !normalizeTagName(inp.value);
     }
     function submit(){
-      const tag = normalizeTagName(inp.value);
-      if(!tag){ inp.focus(); return; }
-      const existing = getAllKnownTags().find(t => t.toLowerCase() === tag.toLowerCase());
-      const finalTag = existing || tag;
+      const res = createStandaloneTag(inp.value);
+      if(!res.ok){
+        if(res.reason === 'exists'){
+          overlay.remove();
+          showToast(`L’étiquette « #${res.tag} » existe déjà`);
+        } else {
+          inp.focus();
+        }
+        return;
+      }
       overlay.remove();
-      currentFolderId = 'tag:' + finalTag;
-      syncSortForCurrentFolder();
-      createNote({ tags: [finalTag] });
-      setTimeout(() => { titleInput.focus(); }, 60);
-      showToast(`Étiquette « #${finalTag} » créée`);
+      showToast(`Étiquette « #${res.tag} » créée`);
     }
 
     inp.addEventListener('input', syncSend);
@@ -10898,7 +11402,7 @@
     });
     sendBtn.addEventListener('click', submit);
     overlay.addEventListener('click', (e) => {
-      if(e.target === overlay || e.target.closest('[data-close-sheet]')) overlay.remove();
+      if(e.target === overlay) overlay.remove();
     });
     requestAnimationFrame(() => { if(inp) inp.focus(); });
   }
@@ -10906,39 +11410,76 @@
 
   /* --- D. Gestion globale des étiquettes (renommer, fusionner, supprimer sur toutes les notes & modèles) --- */
   function getAllTagStats(){
-    const map = new Map(); // lower -> { tag, activeCount, archivedCount, tplCount }
-    function ensure(tag){
-      const key = tag.toLowerCase();
-      let entry = map.get(key);
-      if(!entry){
-        entry = { tag, activeCount: 0, archivedCount: 0, tplCount: 0 };
-        map.set(key, entry);
-      }
-      return entry;
-    }
+    syncSavedTagsWithUsage();
+    const map = new Map(); // lower -> { tag, order, activeCount, archivedCount, tplCount }
+    savedTags.forEach((st, idx) => {
+      const key = st.name.toLowerCase();
+      map.set(key, {
+        tag: st.name,
+        order: typeof st.order === 'number' ? st.order : idx,
+        activeCount: 0,
+        archivedCount: 0,
+        tplCount: 0
+      });
+    });
     notes.forEach(n => {
       if(n.trashed) return;
       getNoteTags(n).forEach(t => {
-        const e = ensure(t);
+        const key = t.toLowerCase();
+        const e = map.get(key);
+        if(!e) return;
         if(n.archived) e.archivedCount += 1;
         else e.activeCount += 1;
       });
     });
     templates.forEach(tpl => {
+      if(!tpl || tpl.id === TAGS_META_ID) return;
       getNoteTags(tpl).forEach(t => {
-        ensure(t).tplCount += 1;
+        const e = map.get(t.toLowerCase());
+        if(e) e.tplCount += 1;
       });
     });
-    return Array.from(map.values()).sort((a, b) => a.tag.localeCompare(b.tag, 'fr', { sensitivity: 'base' }));
+    return Array.from(map.values()).sort((a, b) => {
+      if(a.order !== b.order) return a.order - b.order;
+      return a.tag.localeCompare(b.tag, 'fr', { sensitivity: 'base' });
+    });
   }
 
   function applyGlobalTagRename(oldTag, finalNewTag, isMerge){
     const oldKey = normalizeTagName(oldTag).toLowerCase();
     const newTag = normalizeTagName(finalNewTag);
     if(!oldKey || !newTag) return;
+    const newKey = newTag.toLowerCase();
     const now = Date.now();
-    let touchedNotes = 0;
-    let touchedTpls = 0;
+
+    // Met à jour savedTags en conservant la position d'ordre
+    syncSavedTagsWithUsage();
+    const oldEntry = savedTags.find(t => t.name.toLowerCase() === oldKey);
+    const keepOrder = oldEntry ? oldEntry.order : savedTags.length;
+    if(isMerge){
+      savedTags = savedTags.filter(t => t.name.toLowerCase() !== oldKey);
+      const targetEntry = savedTags.find(t => t.name.toLowerCase() === newKey);
+      if(targetEntry){
+        targetEntry.name = newTag;
+        targetEntry.updatedAt = now;
+        targetEntry.syncAt = now;
+      } else {
+        savedTags.push({ name: newTag, order: keepOrder, createdAt: now, updatedAt: now, syncAt: now });
+      }
+      if(oldKey !== newKey) deletedTags[oldKey] = now;
+      delete deletedTags[newKey];
+    } else {
+      if(oldEntry){
+        oldEntry.name = newTag;
+        oldEntry.updatedAt = now;
+        oldEntry.syncAt = now;
+      } else {
+        savedTags.push({ name: newTag, order: keepOrder, createdAt: now, updatedAt: now, syncAt: now });
+      }
+      if(oldKey !== newKey) deletedTags[oldKey] = now;
+      delete deletedTags[newKey];
+    }
+    tagsMetaUpdatedAt = now;
 
     notes.forEach(n => {
       const cur = getNoteTags(n);
@@ -10946,15 +11487,14 @@
       const replaced = normalizeTags(cur.map(t => (t.toLowerCase() === oldKey ? newTag : t)));
       n.tags = replaced;
       n.syncAt = now;
-      if(!n.trashed) touchedNotes += 1;
     });
 
     templates.forEach(tpl => {
+      if(!tpl || tpl.id === TAGS_META_ID) return;
       const cur = getNoteTags(tpl);
       if(!cur.some(t => t.toLowerCase() === oldKey)) return;
       tpl.tags = normalizeTags(cur.map(t => (t.toLowerCase() === oldKey ? newTag : t)));
       tpl.syncAt = now;
-      touchedTpls += 1;
     });
 
     if(isTagView(currentFolderId) && getTagFromView(currentFolderId).toLowerCase() === oldKey){
@@ -10980,7 +11520,7 @@
 
     if(isMerge){
       showToast(`Étiquettes fusionnées en « #${newTag} »`);
-    } else if(touchedNotes > 0 || touchedTpls > 0){
+    } else {
       showToast(`Étiquette renommée en « #${newTag} »`);
     }
   }
@@ -11027,8 +11567,13 @@
     const key = clean.toLowerCase();
     if(!key) return;
     const now = Date.now();
+    const prevSavedEntry = savedTags.find(t => t.name.toLowerCase() === key) || null;
     const prevNoteStates = [];
     const prevTplStates = [];
+
+    savedTags = savedTags.filter(t => t.name.toLowerCase() !== key);
+    deletedTags[key] = now;
+    tagsMetaUpdatedAt = now;
 
     notes.forEach(n => {
       const cur = getNoteTags(n);
@@ -11039,6 +11584,7 @@
     });
 
     templates.forEach(tpl => {
+      if(!tpl || tpl.id === TAGS_META_ID) return;
       const cur = getNoteTags(tpl);
       if(!cur.some(t => t.toLowerCase() === key)) return;
       prevTplStates.push({ id: tpl.id, tags: cur.slice() });
@@ -11046,7 +11592,7 @@
       tpl.syncAt = now;
     });
 
-    if(!prevNoteStates.length && !prevTplStates.length){
+    if(!prevSavedEntry && !prevNoteStates.length && !prevTplStates.length){
       renderManageTagsList();
       return;
     }
@@ -11072,6 +11618,13 @@
       duration: 5000,
       onAction: () => {
         const t = Date.now();
+        delete deletedTags[key];
+        if(prevSavedEntry){
+          savedTags.push({ ...prevSavedEntry, updatedAt: t, syncAt: t });
+        } else {
+          ensureTagInSaved(clean, t);
+        }
+        tagsMetaUpdatedAt = t;
         prevNoteStates.forEach(ps => {
           const n = notes.find(x => x.id === ps.id);
           if(n){
@@ -11086,6 +11639,7 @@
             tpl.syncAt = t;
           }
         });
+        syncSavedTagsWithUsage();
         localRevision++;
         saveLocal();
         renderAll();
@@ -11110,11 +11664,9 @@
     const stats = getAllTagStats();
     if(stats.length === 0){
       editingManageTagKey = null;
-      list.innerHTML = '<div class="manage-empty">Aucune étiquette pour l’instant.<br><br>Ouvre une note puis clique sur l’icône <strong>Étiquette</strong> en haut à droite pour en créer une.</div>';
+      list.innerHTML = '<div class="manage-empty">Aucune étiquette pour l’instant. Appuie sur <strong>+</strong> en haut à droite pour en créer une.</div>';
       return;
     }
-    const editSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 4.4a2.2 2.2 0 0 1 3.1 3.1L8.8 18.4l-4.2 1.1 1.1-4.2L16.6 4.4Z"/><path d="M14.4 6.6l3 3"/></svg>';
-    const trashSvg = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path d="M6.5 7l.8 12.5a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
     const activeViewKey = isTagView(currentFolderId) ? getTagFromView(currentFolderId).toLowerCase() : '';
 
     stats.forEach(st => {
@@ -11128,15 +11680,22 @@
       const tagKey = st.tag.toLowerCase();
       const isEditing = editingManageTagKey === tagKey;
 
+      const wrap = document.createElement('div');
+      wrap.className = 'manage-swipe-wrap';
+      wrap.dataset.key = st.tag;
+
+      const bg = document.createElement('div');
+      bg.className = 'manage-swipe-bg';
+      wrap.appendChild(bg);
+
       const row = document.createElement('div');
       row.className = 'manage-tag-row' + (activeViewKey === tagKey ? ' is-current' : '');
 
       if(isEditing){
         row.innerHTML = `
           <span class="manage-tag-hash" aria-hidden="true">#</span>
-          <input class="manage-name-input" data-act="tag-name" value="${escapeHtml(st.tag)}" maxlength="30" autocomplete="off" aria-label="Renommer l’étiquette">
-          <span class="manage-tag-count" title="${escapeHtml(countTitle)}">${escapeHtml(badgeText)}</span>
-          <button class="icon-btn" type="button" data-act="tag-delete" title="Supprimer cette étiquette">${trashSvg}</button>`;
+          <input class="manage-name-input" data-act="tag-name" type="search" value="${escapeHtml(st.tag)}" maxlength="30" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Renommer l’étiquette">
+          <span class="manage-tag-count" title="${escapeHtml(countTitle)}">${escapeHtml(badgeText)}</span>`;
 
         const inp = row.querySelector('[data-act="tag-name"]');
         let done = false;
@@ -11171,31 +11730,16 @@
             <span class="manage-tag-hash" aria-hidden="true">#</span>
             <span class="manage-tag-name">${escapeHtml(st.tag)}</span>
           </button>
-          <span class="manage-tag-count" title="${escapeHtml(countTitle)}">${escapeHtml(badgeText)}</span>
-          <button class="icon-btn" type="button" data-act="tag-edit" title="Renommer cette étiquette" aria-label="Renommer">${editSvg}</button>
-          <button class="icon-btn" type="button" data-act="tag-delete" title="Supprimer cette étiquette" aria-label="Supprimer">${trashSvg}</button>`;
+          <span class="manage-tag-count" title="${escapeHtml(countTitle)}">${escapeHtml(badgeText)}</span>`;
 
         row.querySelector('[data-act="tag-open"]').addEventListener('click', () => {
           closeManageTagsModal();
           selectFolder('tag:' + st.tag);
         });
-        row.querySelector('[data-act="tag-edit"]').addEventListener('click', (e) => {
-          e.stopPropagation();
-          editingManageTagKey = tagKey;
-          renderManageTagsList();
-        });
       }
 
-      row.querySelector('[data-act="tag-delete"]').addEventListener('click', (e) => {
-        e.stopPropagation();
-        editingManageTagKey = null;
-        const scope = parts.length ? parts.join(' et ') : 'toutes les notes';
-        showConfirm(`Supprimer l’étiquette « #${st.tag} » (${scope}) ? Les notes elles-mêmes seront conservées.`, 'Supprimer', () => {
-          deleteTagGlobally(st.tag);
-        });
-      });
-
-      list.appendChild(row);
+      wrap.appendChild(row);
+      list.appendChild(wrap);
     });
     list.scrollTop = savedScroll;
   }
