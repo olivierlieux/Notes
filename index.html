@@ -6278,6 +6278,138 @@
     .toolbar-collapse{ display:none !important; }
   }
 
+  /* ---------- Fluidité native 60/120fps (v57) : GPU translate3d, clavier synchronisé sans reflow, containment & sortie éditeur fluide ---------- */
+
+  /* 1. Isolation de rendu (containment) pour éviter les recalculs en cascade */
+  .pane-folders,
+  .pane-list,
+  .pane-editor{
+    contain:layout style;
+  }
+  .note-card,
+  .folder-item{
+    contain:layout style;
+  }
+  .toolbar-collapse-inner,
+  .find-bar-inner,
+  .search-filters-inner,
+  .footer-collapse-wrap{
+    contain:layout style;
+  }
+
+  /* 2. Modales & feuilles flottantes promues sur le GPU (translate3d + will-change) */
+  .modal-backdrop{
+    will-change:opacity;
+  }
+  .modal-backdrop .modal-box,
+  .modal-backdrop.float-add-overlay .float-add-sheet,
+  .dd-pop,
+  .wikilink-pop,
+  .batch-bar{
+    will-change:transform, opacity;
+    backface-visibility:hidden;
+  }
+
+  @keyframes modalBoxIn{
+    from{ opacity:0; transform:translate3d(0, 10px, 0) scale(.976); }
+    to{ opacity:1; transform:translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes modalBoxOut{
+    from{ opacity:1; transform:translate3d(0, 0, 0) scale(1); }
+    to{ opacity:0; transform:translate3d(0, 8px, 0) scale(.98); }
+  }
+  @keyframes sheetSlideUp{
+    from{ opacity:0; transform:translate3d(0, 26px, 0); }
+    to{ opacity:1; transform:translate3d(0, 0, 0); }
+  }
+  @keyframes sheetSlideDown{
+    from{ opacity:1; transform:translate3d(0, 0, 0); }
+    to{ opacity:0; transform:translate3d(0, 22px, 0); }
+  }
+
+  /* Transition douce lors d'un changement d'étape dans la même feuille PIN (sans fermer le clavier) */
+  @keyframes pinStepSwap{
+    from{ opacity:0; transform:translate3d(10px, 0, 0); }
+    to{ opacity:1; transform:translate3d(0, 0, 0); }
+  }
+  .float-add-sheet.is-step-swap .float-add-input-row,
+  .float-add-sheet.is-step-swap .clip-extra-row{
+    animation:pinStepSwap .2s var(--ease-out);
+  }
+
+  /* 3. Feuilles flottantes au-dessus du clavier sur smartphone :
+        l'overlay reste plein écran (zéro recalcul height/layout), seule la feuille glisse sur le GPU via `translate` */
+  @media (max-width: 899px){
+    .modal-backdrop.float-add-overlay{
+      inset:0 !important;
+      top:0 !important;
+      bottom:0 !important;
+      height:auto !important;
+      align-items:flex-end;
+      justify-content:center;
+      padding:12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+    .modal-backdrop.float-add-overlay .float-add-sheet{
+      translate:0 calc(-1 * var(--kb-offset, 0px));
+      transition:translate .2s var(--ease-out);
+      animation:sheetSlideUp .22s var(--ease-out);
+    }
+    .modal-backdrop.float-add-overlay.is-closing .float-add-sheet{
+      transition:none;
+      animation:sheetSlideDown .15s var(--ease-in) forwards;
+    }
+
+    /* Navigation 3 écrans sur smartphone : 100% GPU translate3d, courbes nerveuses et fluides */
+    .pane-folders{
+      will-change:transform, opacity;
+      backface-visibility:hidden;
+      transform:translate3d(0, 0, 0);
+      transition:transform .24s var(--ease-out), opacity .24s var(--ease-out);
+    }
+    body[data-screen="notes"] .pane-folders,
+    body[data-screen="editor"] .pane-folders{
+      transform:translate3d(-12%, 0, 0);
+      opacity:.72;
+      pointer-events:none;
+    }
+    .pane-list,
+    .pane-editor{
+      will-change:transform;
+      backface-visibility:hidden;
+      box-shadow:-6px 0 18px rgba(0,0,0,.32);
+      transform:translate3d(100%, 0, 0);
+      opacity:1;
+      transition:transform .24s var(--ease-out), opacity .24s var(--ease-out), visibility 0s linear .24s;
+    }
+    body[data-screen="notes"] .pane-list{
+      transform:translate3d(0, 0, 0);
+      opacity:1;
+      pointer-events:auto;
+      visibility:visible;
+      transition:transform .24s var(--ease-out), opacity .24s var(--ease-out), visibility 0s;
+    }
+    body[data-screen="notes"] .pane-editor{
+      transform:translate3d(100%, 0, 0);
+      opacity:1;
+      pointer-events:none;
+      visibility:hidden;
+    }
+    body[data-screen="editor"] .pane-list{
+      transform:translate3d(-12%, 0, 0);
+      opacity:.72;
+      pointer-events:none;
+      visibility:visible;
+      transition:transform .24s var(--ease-out), opacity .24s var(--ease-out), visibility 0s;
+    }
+    body[data-screen="editor"] .pane-editor{
+      transform:translate3d(0, 0, 0);
+      opacity:1;
+      pointer-events:auto;
+      visibility:visible;
+      transition:transform .24s var(--ease-out), opacity .24s var(--ease-out), visibility 0s;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -6706,12 +6838,22 @@
     if(!m || !m.parentNode || m.dataset.closing === '1') return;
     m.dataset.closing = '1';
     if(m.id) m.removeAttribute('id');
+    // Fige la position verticale actuelle de la feuille flottante pendant la fermeture pour éviter tout saut au retrait du clavier
+    if(m.classList.contains('float-add-overlay')){
+      const sheet = m.querySelector('.float-add-sheet');
+      if(sheet){
+        const curKb = getComputedStyle(document.documentElement).getPropertyValue('--kb-offset').trim() || '0px';
+        sheet.style.setProperty('--kb-offset', curKb);
+      }
+      const focused = m.querySelector(':focus');
+      if(focused && focused.blur) focused.blur();
+    }
     if(immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
       m.remove();
       return;
     }
     m.classList.add('is-closing');
-    setTimeout(() => { if(m.parentNode) m.remove(); }, 190);
+    setTimeout(() => { if(m.parentNode) m.remove(); }, 170);
   }
 
   function closeTopModal(){
@@ -9305,13 +9447,36 @@
     if(typeof updateToolbarScrollHints === 'function') requestAnimationFrame(updateToolbarScrollHints);
   }
 
+  let editorHideTimer = null;
+
+  function syncActiveNoteCard(id){
+    if(!noteItemsEl) return;
+    noteItemsEl.querySelectorAll('.note-card.active').forEach(c => {
+      if(c.dataset.id !== id) c.classList.remove('active');
+    });
+    if(id && !selectionMode){
+      const nextCard = noteItemsEl.querySelector(`.note-card[data-id="${id}"]`);
+      if(nextCard) nextCard.classList.add('active');
+    }
+  }
+
   function openEditor(id, opts){
     opts = opts || {};
     const target = notes.find(n => n.id === id);
     if(!target) return;
     if(target.locked && !unlockedNoteIds.has(id) && !opts.skipPin){
-      requestUnlockNote(id, () => openEditor(id, { skipPin: true }));
+      requestUnlockNote(id, () => {
+        if(narrowMq.matches){
+          setTimeout(() => openEditor(id, { skipPin: true }), 110);
+        } else {
+          openEditor(id, { skipPin: true });
+        }
+      });
       return;
+    }
+    if(editorHideTimer){
+      clearTimeout(editorHideTimer);
+      editorHideTimer = null;
     }
     if(selectedNoteId && selectedNoteId !== id){
       flushPendingSave();
@@ -9326,8 +9491,6 @@
     emptyEditorState.style.display = 'none';
     editorContent.style.display = 'flex';
     titleInput.value = n.title || '';
-    autoSizeTitle();
-    requestAnimationFrame(autoSizeTitle);
     editor.innerHTML = n.content || '';
     linkifyElementTextNodes(editor);
     hydrateEditorImages(editor);
@@ -9343,7 +9506,7 @@
         ? ('Archivée' + (n.updatedAt ? ' · ' + formatDate(n.updatedAt) : ''))
         : (n.updatedAt ? 'Modifiée ' + formatDate(n.updatedAt) : ''));
     renderFolderSelect();
-    renderNoteList();
+    syncActiveNoteCard(id);
     hideLinkPill();
     if(pageWrapEl){
       pageWrapEl.scrollTop = 0;
@@ -9355,9 +9518,21 @@
       }
     }
     if(editorToolbar) editorToolbar.scrollLeft = 0;
-    setScreen('editor');
-    requestAnimationFrame(updateToolbarScrollHints);
-    setTimeout(updateToolbarScrollHints, 220);
+    autoSizeTitle();
+    if(narrowMq.matches && document.body.getAttribute('data-screen') !== 'editor'){
+      requestAnimationFrame(() => {
+        autoSizeTitle();
+        setScreen('editor');
+        updateToolbarScrollHints();
+      });
+    } else {
+      setScreen('editor');
+      requestAnimationFrame(() => {
+        autoSizeTitle();
+        updateToolbarScrollHints();
+      });
+    }
+    setTimeout(updateToolbarScrollHints, 260);
   }
 
   const RESTORE_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.6 12a6.4 6.4 0 1 1 1.9 4.5"/><path d="M5.6 7.6V12H10"/></svg>';
@@ -9381,18 +9556,32 @@
     }
   }
 
-  function closeEditor(){
+  function closeEditor(opts){
+    opts = opts || {};
     flushPendingSave();
     closeFindBar();
     closeWikiLinkPop();
     selectedNoteId = null;
     flushDeferredMediaCleanup();
-    if(noteItemsEl){
-      noteItemsEl.querySelectorAll('.note-card.active').forEach(c => c.classList.remove('active'));
-    }
+    syncActiveNoteCard(null);
     hideLinkPill();
-    editorContent.style.display = 'none';
-    emptyEditorState.style.display = 'flex';
+    if(editorHideTimer){
+      clearTimeout(editorHideTimer);
+      editorHideTimer = null;
+    }
+    // Sur smartphone, garde le contenu affiché le temps du glissement de sortie pour éviter le flash blanc
+    if(opts.deferHide && narrowMq.matches){
+      editorHideTimer = setTimeout(() => {
+        editorHideTimer = null;
+        if(!selectedNoteId){
+          editorContent.style.display = 'none';
+          emptyEditorState.style.display = 'flex';
+        }
+      }, 260);
+    } else {
+      editorContent.style.display = 'none';
+      emptyEditorState.style.display = 'flex';
+    }
   }
 
   function scheduleSave(){
@@ -10165,7 +10354,7 @@
     try{
       if(current === 'editor'){
         if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
-        closeEditor();
+        closeEditor({ deferHide: true });
         document.body.setAttribute('data-screen', 'notes');
       } else if(current === 'notes'){
         if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -10192,7 +10381,11 @@
     syncSortForCurrentFolder();
     renderFolders();
     renderNoteList();
-    setScreen('notes');
+    if(narrowMq.matches && document.body.getAttribute('data-screen') !== 'notes'){
+      requestAnimationFrame(() => setScreen('notes'));
+    } else {
+      setScreen('notes');
+    }
   }
 
   el('newNoteBtn').addEventListener('click', () => createNote());
@@ -10276,7 +10469,7 @@
         inp.focus();
       }
     });
-    requestAnimationFrame(() => { if(inp) inp.focus(); });
+    if(inp){ try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); } }
   }
 
   document.getElementById('newFolderBtn').addEventListener('click', openCreateFolderSheet);
@@ -10285,9 +10478,14 @@
     if(searchClearBtn) searchClearBtn.classList.toggle('show', searchInput.value.length > 0);
   }
 
+  let searchRenderRaf = null;
   searchInput.addEventListener('input', () => {
     syncSearchClearBtn();
-    renderNoteList();
+    if(searchRenderRaf) cancelAnimationFrame(searchRenderRaf);
+    searchRenderRaf = requestAnimationFrame(() => {
+      searchRenderRaf = null;
+      renderNoteList();
+    });
   });
 
   if(searchClearBtn){
@@ -10315,7 +10513,7 @@
     else { document.body.setAttribute('data-screen','folders'); }
   });
   el('backToList').addEventListener('click', () => {
-    closeEditor();
+    closeEditor({ deferHide: true });
     leaveEditorScreen();
   });
 
@@ -11166,37 +11364,49 @@
 
   function syncVisualViewportVars(){
     if(window.visualViewport && narrowMq.matches){
-      document.documentElement.style.setProperty('--vvh', Math.max(220, Math.round(window.visualViewport.height)) + 'px');
-      document.documentElement.style.setProperty('--vv-top', Math.max(0, Math.round(window.visualViewport.offsetTop)) + 'px');
+      const vvH = Math.max(220, Math.round(window.visualViewport.height));
+      const vvTop = Math.max(0, Math.round(window.visualViewport.offsetTop));
+      const kbOffset = Math.max(0, Math.round(window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop));
+      document.documentElement.style.setProperty('--vvh', vvH + 'px');
+      document.documentElement.style.setProperty('--vv-top', vvTop + 'px');
+      document.documentElement.style.setProperty('--kb-offset', kbOffset + 'px');
     } else {
       document.documentElement.style.removeProperty('--vvh');
       document.documentElement.style.removeProperty('--vv-top');
+      document.documentElement.style.removeProperty('--kb-offset');
     }
   }
   syncVisualViewportVars();
 
-  if(window.visualViewport){
-    window.visualViewport.addEventListener('resize', () => {
+  let vvRafId = null;
+  function handleVisualViewportChange(){
+    if(vvRafId) return;
+    vvRafId = requestAnimationFrame(() => {
+      vvRafId = null;
       syncVisualViewportVars();
       if(!narrowMq.matches){ appEl.style.height = ''; appEl.style.top = ''; positionLinkPill(); return; }
+      const hasFloatSheet = !!document.querySelector('.modal-backdrop.float-add-overlay:not(.is-closing)');
       const kbOpen = (window.innerHeight - window.visualViewport.height) > 100;
-      if(kbOpen){
-        appEl.style.height = Math.max(240, Math.round(window.visualViewport.height)) + 'px';
-        appEl.style.top = Math.max(0, Math.round(window.visualViewport.offsetTop)) + 'px';
-      } else {
+      if(!hasFloatSheet){
+        if(kbOpen){
+          appEl.style.height = Math.max(240, Math.round(window.visualViewport.height)) + 'px';
+          appEl.style.top = Math.max(0, Math.round(window.visualViewport.offsetTop)) + 'px';
+        } else {
+          appEl.style.height = '';
+          appEl.style.top = '';
+        }
+      } else if(!kbOpen && appEl.style.height){
         appEl.style.height = '';
         appEl.style.top = '';
       }
       resetWindowScroll();
       positionLinkPill();
     });
-    window.visualViewport.addEventListener('scroll', () => {
-      syncVisualViewportVars();
-      if(narrowMq.matches){
-        resetWindowScroll();
-        positionLinkPill();
-      }
-    });
+  }
+
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize', handleVisualViewportChange);
+    window.visualViewport.addEventListener('scroll', handleVisualViewportChange);
   }
   window.addEventListener('scroll', resetWindowScroll, { passive: true });
   if(pageWrapEl){
@@ -11886,7 +12096,7 @@
     inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); commit(); } });
     sendBtn.addEventListener('click', commit);
     overlay.addEventListener('click', (e) => { if(e.target === overlay) dismissModal(overlay); });
-    requestAnimationFrame(() => { if(inp){ inp.focus(); inp.select(); } });
+    if(inp){ try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); } inp.select(); }
   }
 
   function openTemplatesModal(){
@@ -13328,7 +13538,7 @@
     });
 
     renderPills();
-    requestAnimationFrame(() => { if(inp) inp.focus(); });
+    if(inp){ try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); } }
   }
 
   function openCreateTagSheet(){
@@ -13379,7 +13589,7 @@
     overlay.addEventListener('click', (e) => {
       if(e.target === overlay) dismissModal(overlay);
     });
-    requestAnimationFrame(() => { if(inp) inp.focus(); });
+    if(inp){ try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); } }
   }
 
 
@@ -14507,33 +14717,54 @@
   }
 
   function openPinPromptModal(opts){
-    opts = opts || {};
+    let curOpts = Object.assign({}, opts || {});
     if(document.getElementById('pinPromptSheet')) return;
     const lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>';
     const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
-    const placeholder = (opts.title || 'Code PIN') + '…';
-    const defaultHint = opts.subtitle || '4 à 8 chiffres';
 
     const overlay = document.createElement('div');
     overlay.className = 'modal-backdrop float-add-overlay confirm-backdrop';
     overlay.id = 'pinPromptSheet';
     overlay.innerHTML = `
-      <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(opts.title || 'Code PIN')}">
+      <div class="float-add-sheet" role="dialog" aria-modal="true">
         <div class="float-add-input-row">
           <span class="float-add-ico">${lockSvg}</span>
-          <input class="float-add-input pin-float-input" id="pinModalInput" type="search" name="q_num_filter" inputmode="numeric" maxlength="8" placeholder="${escapeHtml(placeholder)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
-          <button class="float-add-send" id="pinModalSend" type="button" aria-label="${escapeHtml(opts.confirmLabel || 'Valider')}" title="${escapeHtml(opts.confirmLabel || 'Valider')}" disabled>${sendSvg}</button>
+          <input class="float-add-input pin-float-input" id="pinModalInput" type="search" name="q_num_filter" inputmode="numeric" maxlength="8" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
+          <button class="float-add-send" id="pinModalSend" type="button" disabled>${sendSvg}</button>
         </div>
         <div class="clip-extra-row">
-          <span class="clip-status" id="pinModalStatus">${escapeHtml(defaultHint)}</span>
+          <span class="clip-status" id="pinModalStatus"></span>
         </div>
       </div>`;
     document.body.appendChild(overlay);
     syncVisualViewportVars();
 
+    const sheetEl = overlay.querySelector('.float-add-sheet');
     const inp = overlay.querySelector('#pinModalInput');
     const sendBtn = overlay.querySelector('#pinModalSend');
     const statusEl = overlay.querySelector('#pinModalStatus');
+
+    function applyStep(nextOpts, animateSwap){
+      curOpts = Object.assign({}, nextOpts || {});
+      const title = curOpts.title || 'Code PIN';
+      const hint = curOpts.subtitle || '4 à 8 chiffres';
+      const label = curOpts.confirmLabel || 'Valider';
+      sheetEl.setAttribute('aria-label', title);
+      inp.placeholder = title + '…';
+      inp.value = '';
+      inp.classList.remove('is-masked');
+      sendBtn.setAttribute('aria-label', label);
+      sendBtn.title = label;
+      sendBtn.disabled = true;
+      statusEl.classList.remove('error');
+      statusEl.textContent = hint;
+      if(animateSwap){
+        sheetEl.classList.remove('is-step-swap');
+        void sheetEl.offsetWidth;
+        sheetEl.classList.add('is-step-swap');
+      }
+      try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); }
+    }
 
     function syncPinState(){
       const clean = inp.value.replace(/\D+/g, '').slice(0, 8);
@@ -14542,7 +14773,7 @@
       sendBtn.disabled = clean.length < 4;
       if(statusEl.classList.contains('error')){
         statusEl.classList.remove('error');
-        statusEl.textContent = defaultHint;
+        statusEl.textContent = curOpts.subtitle || '4 à 8 chiffres';
       }
     }
 
@@ -14551,30 +14782,38 @@
       if(val.length < 4 || !/^\d{4,8}$/.test(val)){
         statusEl.classList.add('error');
         statusEl.textContent = 'Entre un code PIN de 4 à 8 chiffres.';
-        inp.focus();
+        try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); }
         return;
       }
-      if(typeof opts.onValidate === 'function'){
-        const res = await opts.onValidate(val);
+      if(typeof curOpts.onValidate === 'function'){
+        const res = await curOpts.onValidate(val);
         if(res !== true){
           statusEl.classList.add('error');
           statusEl.textContent = typeof res === 'string' ? res : 'Code PIN incorrect.';
           inp.value = '';
           inp.classList.remove('is-masked');
           sendBtn.disabled = true;
-          inp.focus();
+          try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); }
           return;
         }
       }
+      if(typeof curOpts.onNextStep === 'function'){
+        const nextStepOpts = curOpts.onNextStep(val);
+        if(nextStepOpts){
+          applyStep(nextStepOpts, true);
+          return;
+        }
+      }
+      const onOk = curOpts.onSuccess;
       dismissModal(overlay);
-      if(typeof opts.onSuccess === 'function') opts.onSuccess(val);
+      if(typeof onOk === 'function') onOk(val);
     }
 
     inp.addEventListener('input', syncPinState);
     inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); submit(); } });
     sendBtn.addEventListener('click', submit);
     overlay.addEventListener('click', (e) => { if(e.target === overlay) dismissModal(overlay); });
-    requestAnimationFrame(() => { if(inp) inp.focus(); });
+    applyStep(curOpts, false);
   }
 
   function requestUnlockNote(noteId, onUnlocked){
@@ -14664,18 +14903,16 @@
           const stored = localStorage.getItem(PIN_HASH_KEY);
           return (await hashPin(pin)) === stored ? true : 'Code PIN incorrect.';
         },
-        onSuccess: () => {
-          setTimeout(() => openPinPromptModal({
-            title: 'Nouveau code PIN',
-            subtitle: 'Choisis un nouveau code de 4 à 8 chiffres.',
-            confirmLabel: 'Enregistrer',
-            onSuccess: async (newPin) => {
-              const h = await hashPin(newPin);
-              try{ localStorage.setItem(PIN_HASH_KEY, h); }catch(e){}
-              showToast('Code PIN mis à jour');
-            }
-          }), 200);
-        }
+        onNextStep: () => ({
+          title: 'Nouveau code PIN',
+          subtitle: 'Choisis un nouveau code de 4 à 8 chiffres.',
+          confirmLabel: 'Enregistrer',
+          onSuccess: async (newPin) => {
+            const h = await hashPin(newPin);
+            try{ localStorage.setItem(PIN_HASH_KEY, h); }catch(e){}
+            showToast('Code PIN mis à jour');
+          }
+        })
       });
     } else {
       openPinPromptModal({
@@ -14886,7 +15123,7 @@
     inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); submit(); } });
     sendBtn.addEventListener('click', submit);
     overlay.addEventListener('click', (e) => { if(e.target === overlay && !inp.disabled) dismissModal(overlay); });
-    requestAnimationFrame(() => { if(inp) inp.focus(); });
+    if(inp){ try{ inp.focus({ preventScroll: true }); }catch(e){ inp.focus(); } }
   }
 
   if(clipWebBtnEl) clipWebBtnEl.addEventListener('click', openWebClipperSheet);
