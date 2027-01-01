@@ -1,4 +1,4 @@
-const CACHE_NAME = 'notes-pwa-v55';
+const CACHE_NAME = 'notes-pwa-v57';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,15 @@ const CORE_ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        CORE_ASSETS.map((asset) =>
+          fetch(new Request(asset, { cache: 'no-cache' }))
+            .then((res) => (res && res.ok ? cache.put(asset, res) : null))
+            .catch(() => null)
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -55,11 +63,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fichiers de l'application : network-first pour récupérer vite les mises à jour GitHub Pages,
-  // avec repli immédiat sur le cache hors-ligne.
+  // Fichiers de l'application : revalidation systématique auprès de GitHub Pages (cache: 'no-cache')
+  // pour récupérer immédiatement chaque mise à jour d'index.html sans avoir à modifier sw.js,
+  // tout en conservant un repli instantané sur le cache hors-ligne.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req)
+      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
         .then((res) => {
           if (res && res.ok && !url.search) {
             const clone = res.clone();

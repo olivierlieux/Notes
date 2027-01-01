@@ -4289,19 +4289,6 @@
     align-items:center;
     gap:7px;
   }
-  .editor-tags-footer-ico{
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    color:var(--muted);
-    flex:0 0 auto;
-    margin-right:1px;
-  }
-  .editor-tags-footer-ico svg{
-    width:15px;
-    height:15px;
-    display:block;
-  }
   @media (max-width: 899px){
     .editor-tags-footer{
       padding:0;
@@ -4310,10 +4297,6 @@
       max-width:100%;
       padding:9px 16px calc(10px + env(safe-area-inset-bottom, 0px));
       gap:7px;
-    }
-    .editor-tags-footer-ico svg{
-      width:16px;
-      height:16px;
     }
   }
 
@@ -5502,21 +5485,6 @@
     }
   }
 
-
-  /* ---------- Ajustement v53 : Icône étiquette en bas de note calibrée (taille intermédiaire) ---------- */
-  .editor-tags-footer-ico{
-    margin-right:2px;
-  }
-  .editor-tags-footer-ico svg{
-    width:18px;
-    height:18px;
-  }
-  @media (max-width: 899px){
-    .editor-tags-footer-ico svg{
-      width:21px;
-      height:21px;
-    }
-  }
 
 </style>
 </head>
@@ -11882,12 +11850,6 @@
       positionLinkPill();
       return;
     }
-
-    const footerIco = document.createElement('span');
-    footerIco.className = 'editor-tags-footer-ico';
-    footerIco.setAttribute('aria-hidden', 'true');
-    footerIco.innerHTML = '<svg viewBox="3.5 3.5 17 17" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.15" fill="currentColor" stroke="none"/></svg>';
-    noteTagsBarEl.appendChild(footerIco);
 
     tags.forEach(tag => {
       const chip = document.createElement('span');
