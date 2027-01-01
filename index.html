@@ -5925,6 +5925,344 @@
     }
   }
 
+  /* ---------- Ajustements v56 : alignement exact des icônes d'en-tête, transition douce Mode lecture <-> Édition, animations globales & PIN sans bande autofill ---------- */
+  :root{
+    --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in:cubic-bezier(0.4, 0, 1, 1);
+  }
+
+  /* 1. Alignement & espacement rigoureusement uniformes sur TOUS les en-têtes (PC & smartphone) */
+  .header-actions,
+  .list-title-actions,
+  .editor-header-actions{
+    display:inline-flex;
+    align-items:center;
+    gap:2px;
+    flex:0 0 auto;
+  }
+
+  .editor-header .dd{
+    flex:0 1 auto;
+    min-width:0;
+  }
+  .editor-header .dd-btn{
+    max-width:100%;
+  }
+  .editor-header .spacer{
+    flex:1 1 0;
+    min-width:0;
+  }
+
+  /* Même gabarit strict pour tous les boutons icônes de l'en-tête d'une note (zéro marge négative asymétrique) */
+  .editor-header-actions .editor-hdr-btn,
+  .editor-header-actions .editor-tags-btn,
+  .editor-header-actions .editor-more-btn{
+    width:36px;
+    height:36px;
+    margin:0;
+    padding:0;
+    border-radius:9px;
+    flex:0 0 36px;
+    color:var(--text-onDark);
+  }
+  .editor-header-actions .editor-hdr-btn svg,
+  .editor-header-actions .editor-tags-btn svg,
+  .editor-header-actions .editor-more-btn svg{
+    width:23px;
+    height:23px;
+    display:block;
+  }
+
+  /* Mode lecture actif : icône orange épurée sans carré de fond qui décale visuellement l'espacement */
+  .editor-hdr-btn.is-active{
+    background:transparent;
+    color:var(--accent);
+  }
+  @media (hover: hover) and (pointer: fine){
+    .editor-hdr-btn.is-active:hover{
+      background:rgba(232,135,30,.14);
+      color:var(--accent);
+    }
+  }
+  @media (hover: none){
+    .editor-hdr-btn.is-active:hover{
+      background:transparent;
+      color:var(--accent);
+    }
+    .editor-hdr-btn.is-active:active{
+      background:rgba(232,135,30,.18);
+      color:var(--accent);
+    }
+  }
+
+  @media (min-width: 900px){
+    .editor-header{
+      gap:8px;
+      padding:16px 20px 12px;
+    }
+    .editor-header .dd{
+      max-width:230px;
+    }
+  }
+
+  @media (max-width: 899px){
+    .editor-header{
+      gap:6px;
+      padding:12px 12px 10px 10px;
+    }
+    .editor-header .back-btn{
+      width:36px;
+      height:42px;
+      margin-left:-6px;
+      flex:0 0 36px;
+    }
+    .editor-header .back-btn svg{
+      width:24px;
+      height:24px;
+    }
+    .editor-header .dd{
+      max-width:44vw;
+    }
+    .editor-header-actions{
+      gap:2px;
+    }
+    .editor-header-actions .editor-undo-btn,
+    .editor-header-actions .editor-hdr-btn,
+    .editor-header-actions .editor-tags-btn,
+    .editor-header-actions .editor-more-btn{
+      width:36px;
+      height:42px;
+      margin:0;
+      padding:0;
+      border-radius:10px;
+      flex:0 0 36px;
+    }
+    .editor-header-actions .editor-undo-btn svg,
+    .editor-header-actions .editor-hdr-btn svg,
+    .editor-header-actions .editor-tags-btn svg,
+    .editor-header-actions .editor-more-btn svg{
+      width:24px;
+      height:24px;
+      display:block;
+    }
+  }
+
+  /* 2. Transition douce entre Mode Édition et Mode Lecture (barre d'outils + boutons Annuler/Rétablir) */
+  .toolbar-collapse{
+    display:grid;
+    grid-template-rows:1fr;
+    opacity:1;
+    transition:grid-template-rows .26s var(--ease-out), opacity .2s var(--ease-out);
+  }
+  .toolbar-collapse-inner{
+    overflow:hidden;
+    min-height:0;
+  }
+  #editorContent.is-read-mode .toolbar-wrap{
+    display:block !important;
+  }
+  #editorContent.is-read-mode .toolbar-collapse{
+    grid-template-rows:0fr;
+    opacity:0;
+    pointer-events:none;
+  }
+  @media (max-width: 899px){
+    #editorContent:not(.is-trashed) .editor-undo-group{
+      display:inline-flex !important;
+      align-items:center;
+      gap:2px;
+      max-width:74px;
+      opacity:1;
+      transform:translateX(0);
+      margin-right:0;
+      overflow:hidden;
+      transition:max-width .26s var(--ease-out), opacity .2s var(--ease-out), transform .24s var(--ease-out), margin-right .26s var(--ease-out);
+    }
+    #editorContent.is-read-mode .editor-undo-group{
+      display:inline-flex !important;
+      max-width:0;
+      opacity:0;
+      transform:translateX(8px);
+      margin-right:-2px;
+      pointer-events:none;
+    }
+  }
+
+  /* 3. Transitions douces généralisées (popups, barres, footers, changement de note, fermeture) */
+  @keyframes dd-out{
+    from{ opacity:1; transform:none; }
+    to{ opacity:0; transform:translateY(-4px) scale(.975); }
+  }
+  .dd-pop.is-closing,
+  .wikilink-pop.is-closing{
+    animation:dd-out .14s var(--ease-in) forwards !important;
+    pointer-events:none;
+  }
+
+  /* Barre de recherche interne (Ctrl+F) : ouverture & fermeture fluides */
+  .find-bar{
+    display:grid !important;
+    grid-template-rows:0fr;
+    opacity:0;
+    padding:0 !important;
+    border-bottom:1px solid transparent !important;
+    pointer-events:none;
+    transition:grid-template-rows .22s var(--ease-out), opacity .18s var(--ease-out), border-color .2s ease;
+  }
+  .find-bar.show{
+    grid-template-rows:1fr;
+    opacity:1;
+    border-bottom-color:rgba(255,255,255,.08) !important;
+    pointer-events:auto;
+    animation:none !important;
+  }
+  :root[data-resolved-theme="light"] .find-bar.show{
+    border-bottom-color:rgba(0,0,0,.09) !important;
+  }
+  .find-bar-inner{
+    overflow:hidden;
+    min-height:0;
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:0;
+    transition:padding .22s var(--ease-out);
+  }
+  .find-bar.show .find-bar-inner{
+    padding:8px 0 10px;
+  }
+
+  /* Barre de filtres de recherche : déploiement & repli fluides */
+  .search-filters-bar{
+    display:grid !important;
+    grid-template-rows:0fr;
+    opacity:0;
+    margin-top:0 !important;
+    pointer-events:none;
+    animation:none !important;
+    transition:grid-template-rows .22s var(--ease-out), opacity .18s var(--ease-out), margin-top .22s var(--ease-out);
+  }
+  .search-filters-bar.show{
+    grid-template-rows:1fr;
+    opacity:1;
+    margin-top:-4px !important;
+    pointer-events:auto;
+  }
+  .search-filters-inner{
+    overflow:hidden;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+  }
+
+  /* Barre de sélection multiple flottante : apparition & disparition douces */
+  .batch-bar{
+    display:flex !important;
+    opacity:0;
+    transform:translateY(18px) scale(.97);
+    pointer-events:none;
+    visibility:hidden;
+    animation:none !important;
+    transition:opacity .22s var(--ease-out), transform .24s var(--ease-out), visibility 0s linear .24s;
+  }
+  .batch-bar.show{
+    opacity:1;
+    transform:none;
+    pointer-events:auto;
+    visibility:visible;
+    animation:none !important;
+    transition:opacity .22s var(--ease-out), transform .24s var(--ease-out), visibility 0s;
+  }
+
+  /* Bandeaux bas de note (Rétroliens & Étiquettes) : apparition & disparition fluides */
+  .editor-backlinks-footer,
+  .editor-tags-footer{
+    display:grid !important;
+    grid-template-rows:1fr;
+    opacity:1;
+    transition:grid-template-rows .24s var(--ease-out), opacity .2s var(--ease-out), border-color .2s ease;
+  }
+  .editor-backlinks-footer.is-empty,
+  .editor-tags-footer.is-empty{
+    display:grid !important;
+    grid-template-rows:0fr;
+    opacity:0;
+    border-top-color:transparent !important;
+    pointer-events:none;
+  }
+  .footer-collapse-wrap{
+    overflow:hidden;
+    min-height:0;
+    display:flex;
+    justify-content:center;
+    width:100%;
+  }
+
+  /* Bandeau éléments cochés masqués : transition douce */
+  .hidden-checked-banner{
+    transition:opacity .2s var(--ease-out), transform .2s var(--ease-out);
+  }
+  .hidden-checked-banner.show{
+    animation:panelFadeIn .2s var(--ease-out);
+  }
+
+  /* Douce transition au changement de note dans l'éditeur */
+  @keyframes editorNoteEnter{
+    from{ opacity:0; transform:translateY(5px); }
+    to{ opacity:1; transform:none; }
+  }
+  .page.is-entering{
+    animation:editorNoteEnter .2s var(--ease-out);
+  }
+
+  /* Harmonisation des animations de fermeture de toutes les modales */
+  .modal-backdrop.is-closing{
+    animation:modalFadeOut .18s var(--ease-in) forwards;
+  }
+  .modal-backdrop.is-closing .modal-box{
+    animation:modalBoxOut .18s var(--ease-in) forwards;
+  }
+  .modal-backdrop.float-add-overlay.is-closing{
+    animation:modalFadeOut .18s var(--ease-in) forwards;
+  }
+  .modal-backdrop.float-add-overlay.is-closing .float-add-sheet{
+    animation:modalBoxOut .17s var(--ease-in) forwards;
+  }
+  @media (max-width: 899px){
+    .modal-backdrop.note-menu-backdrop.is-closing .note-menu-box,
+    .modal-backdrop.float-add-overlay.is-closing .float-add-sheet{
+      animation:sheetSlideDown .18s var(--ease-in) forwards;
+    }
+    .modal-backdrop.pin-modal-backdrop{
+      top:var(--vv-top, 0px);
+      height:var(--vvh, 100%);
+      bottom:auto;
+    }
+  }
+
+  /* 4. Champ Code PIN masqué sans déclencher la bande autofill clé/CB sur Android */
+  .pin-modal-input{
+    -webkit-text-security:disc;
+    text-security:disc;
+  }
+  .pin-modal-input::-webkit-search-decoration,
+  .pin-modal-input::-webkit-search-cancel-button,
+  .pin-modal-input::-webkit-search-results-button,
+  .pin-modal-input::-webkit-search-results-decoration,
+  .prompt-input::-webkit-search-decoration,
+  .prompt-input::-webkit-search-cancel-button,
+  .prompt-input::-webkit-search-results-button,
+  .prompt-input::-webkit-search-results-decoration{
+    -webkit-appearance:none;
+    appearance:none;
+    display:none;
+  }
+
+  @media print{
+    .toolbar-collapse{ display:none !important; }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -5959,7 +6297,7 @@
         </div>
       </div>
       <div class="search-row" id="searchRow"><div class="search-wrap"><input class="search-input" id="searchInput" placeholder="Rechercher…"><button class="search-clear" id="searchClearBtn" type="button" aria-label="Effacer la recherche" title="Effacer">✕</button></div><div class="sort-wrap"><select class="sort-select" id="sortSelect" aria-label="Trier les notes"><option value="updated">Modifiées</option><option value="created">Créées</option><option value="az">A → Z</option><option value="za">Z → A</option><option value="manual">Manuel</option></select></div></div>
-      <div class="search-filters-bar" id="searchFiltersBar"></div>
+      <div class="search-filters-bar" id="searchFiltersBar"><div class="search-filters-inner" id="searchFiltersInner"></div></div>
     </div>
     <div class="note-items" id="noteItems"></div>
     <div class="batch-bar" id="batchBar">
@@ -5981,18 +6319,21 @@
         <select id="folderSelect"></select>
         <div class="spacer"></div>
         <div class="updated-label" id="updatedLabel"></div>
-        <div class="editor-undo-group" id="editorUndoGroup">
-          <button class="editor-undo-btn" id="undoBtn" type="button" aria-label="Annuler" title="Annuler" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 14.3L4.4 9.5l4.8-4.8"/><path d="M4.4 9.5h10a5 5 0 0 1 0 10H11"/></svg></button>
-          <button class="editor-undo-btn" id="redoBtn" type="button" aria-label="Rétablir" title="Rétablir" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 14.3l4.8-4.8-4.8-4.8"/><path d="M19.6 9.5h-10a5 5 0 0 0 0 10H13"/></svg></button>
+        <div class="editor-header-actions" id="editorHeaderActions">
+          <div class="editor-undo-group" id="editorUndoGroup">
+            <button class="editor-undo-btn" id="undoBtn" type="button" aria-label="Annuler" title="Annuler" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.2 14.3L4.4 9.5l4.8-4.8"/><path d="M4.4 9.5h10a5 5 0 0 1 0 10H11"/></svg></button>
+            <button class="editor-undo-btn" id="redoBtn" type="button" aria-label="Rétablir" title="Rétablir" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.8 14.3l4.8-4.8-4.8-4.8"/><path d="M19.6 9.5h-10a5 5 0 0 0 0 10H13"/></svg></button>
+          </div>
+          <button class="editor-hdr-btn" id="relockNoteBtn" type="button" style="display:none;" aria-label="Reverrouiller la note" title="Reverrouiller la note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></button>
+          <button class="editor-hdr-btn" id="readModeBtn" type="button" aria-label="Mode lecture" aria-pressed="false" title="Mode lecture (verrouiller le clavier)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12s3.4-6.2 9.2-6.2S21.2 12 21.2 12s-3.4 6.2-9.2 6.2S2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
+          <button class="editor-tags-btn" id="editorTagsBtn" type="button" aria-label="Étiquettes de la note" title="Étiquettes de la note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg></button>
+          <button class="editor-more-btn" id="editorMoreBtn" type="button" aria-label="Options de la note" title="Options de la note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.2" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.8" r="1.8"/></svg></button>
         </div>
-        <button class="editor-hdr-btn" id="relockNoteBtn" type="button" style="display:none;" aria-label="Reverrouiller la note" title="Reverrouiller la note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg></button>
-        <button class="editor-hdr-btn" id="readModeBtn" type="button" aria-label="Mode lecture" aria-pressed="false" title="Mode lecture (verrouiller le clavier)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.8 12s3.4-6.2 9.2-6.2S21.2 12 21.2 12s-3.4 6.2-9.2 6.2S2.8 12 2.8 12Z"/><circle cx="12" cy="12" r="2.7"/></svg></button>
-        <button class="editor-tags-btn" id="editorTagsBtn" type="button" aria-label="Étiquettes de la note" title="Étiquettes de la note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg></button>
-        <button class="editor-more-btn" id="editorMoreBtn" type="button" aria-label="Options de la note" title="Options de la note"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.2" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="18.8" r="1.8"/></svg></button>
       </div>
       <div class="editor-top">
         <div class="editor-top-inner">
           <textarea class="title-input" id="titleInput" rows="1" placeholder="Titre de la note"></textarea>
+          <div class="toolbar-collapse" id="toolbarCollapse"><div class="toolbar-collapse-inner">
           <div class="toolbar-wrap" id="toolbarWrap">
             <button class="tb-scroll-hint tb-scroll-left" id="tbScrollLeft" type="button" aria-label="Outils précédents" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 5.5L8 10l4.5 4.5"/></svg></button>
             <div class="toolbar" id="editorToolbar">
@@ -6016,13 +6357,14 @@
             </div>
             <button class="tb-scroll-hint tb-scroll-right" id="tbScrollRight" type="button" aria-label="Autres outils" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5.5L12 10l-4.5 4.5"/></svg></button>
           </div>
-          <div class="find-bar" id="findBar">
+          </div></div>
+          <div class="find-bar" id="findBar"><div class="find-bar-inner">
             <input class="find-input" id="findInput" placeholder="Rechercher dans la note…" autocomplete="off">
             <span class="find-count" id="findCount">0/0</span>
             <button class="find-nav-btn" id="findPrevBtn" type="button" title="Occurrence précédente" aria-label="Précédent"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 12.5L10 8l4.5 4.5"/></svg></button>
             <button class="find-nav-btn" id="findNextBtn" type="button" title="Occurrence suivante" aria-label="Suivant"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 7.5L10 12l4.5-4.5"/></svg></button>
             <button class="find-nav-btn" id="findCloseBtn" type="button" title="Fermer" aria-label="Fermer"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.5 5.5l9 9M14.5 5.5l-9 9"/></svg></button>
-          </div>
+          </div></div>
         </div>
       </div>
       <div class="page-wrap">
@@ -6035,10 +6377,10 @@
         </div>
       </div>
       <div class="editor-backlinks-footer is-empty" id="noteBacklinksFooter">
-        <div class="editor-backlinks-inner" id="noteBacklinksBar"></div>
+        <div class="footer-collapse-wrap"><div class="editor-backlinks-inner" id="noteBacklinksBar"></div></div>
       </div>
       <div class="editor-tags-footer is-empty" id="noteTagsFooter">
-        <div class="editor-tags-footer-inner" id="noteTagsBar"></div>
+        <div class="footer-collapse-wrap"><div class="editor-tags-footer-inner" id="noteTagsBar"></div></div>
       </div>
     </div>
   </div>
@@ -6101,6 +6443,7 @@
   const selectModeBtnEl = el('selectModeBtn');
   const templatesBtnEl = el('templatesBtn');
   const searchFiltersBarEl = el('searchFiltersBar');
+  const searchFiltersInnerEl = el('searchFiltersInner');
   const readModeBtnEl = el('readModeBtn');
   const relockNoteBtnEl = el('relockNoteBtn');
   const outdentBtnEl = el('outdentBtn');
@@ -6353,7 +6696,7 @@
       return;
     }
     m.classList.add('is-closing');
-    setTimeout(() => { if(m.parentNode) m.remove(); }, 180);
+    setTimeout(() => { if(m.parentNode) m.remove(); }, 190);
   }
 
   function closeTopModal(){
@@ -8987,7 +9330,15 @@
     renderFolderSelect();
     renderNoteList();
     hideLinkPill();
-    if(pageWrapEl) pageWrapEl.scrollTop = 0;
+    if(pageWrapEl){
+      pageWrapEl.scrollTop = 0;
+      const pageEl = pageWrapEl.querySelector('.page');
+      if(pageEl && !narrowMq.matches){
+        pageEl.classList.remove('is-entering');
+        void pageEl.offsetWidth;
+        pageEl.classList.add('is-entering');
+      }
+    }
     if(editorToolbar) editorToolbar.scrollLeft = 0;
     setScreen('editor');
     requestAnimationFrame(updateToolbarScrollHints);
@@ -10521,8 +10872,17 @@
 
   /* ---------------- listes déroulantes personnalisées ---------------- */
   let ddPop = null, ddBtn = null;
-  function closeDd(){
-    if(ddPop){ ddPop.remove(); ddPop = null; }
+  function closeDd(immediate){
+    if(ddPop){
+      const oldPop = ddPop;
+      ddPop = null;
+      if(immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        oldPop.remove();
+      } else {
+        oldPop.classList.add('is-closing');
+        setTimeout(() => { if(oldPop.parentNode) oldPop.remove(); }, 150);
+      }
+    }
     if(ddBtn){ ddBtn.setAttribute('aria-expanded','false'); ddBtn = null; }
   }
   document.addEventListener('pointerdown', (e) => {
@@ -10730,8 +11090,8 @@
 
   function positionLinkPill(){
     if(!linkPill) return;
-    const tagsH = (noteTagsFooterEl && !noteTagsFooterEl.classList.contains('is-empty')) ? noteTagsFooterEl.offsetHeight : 0;
-    const backH = (noteBacklinksFooterEl && !noteBacklinksFooterEl.classList.contains('is-empty')) ? noteBacklinksFooterEl.offsetHeight : 0;
+    const tagsH = (noteTagsFooterEl && !noteTagsFooterEl.classList.contains('is-empty')) ? Math.max(noteTagsFooterEl.offsetHeight, noteTagsBarEl ? noteTagsBarEl.offsetHeight : 0) : 0;
+    const backH = (noteBacklinksFooterEl && !noteBacklinksFooterEl.classList.contains('is-empty')) ? Math.max(noteBacklinksFooterEl.offsetHeight, noteBacklinksBarEl ? noteBacklinksBarEl.offsetHeight : 0) : 0;
     const footerH = tagsH + backH;
     if(window.visualViewport && narrowMq.matches){
       const kbHeight = Math.max(0, Math.round(window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop));
@@ -11469,7 +11829,7 @@
     const defName = (n.title || '').trim() || 'Mon modèle';
     backdrop.innerHTML = `<div class="modal-box confirm-box">
       <p style="margin-bottom:10px; font-weight:600;">Enregistrer comme modèle</p>
-      <input class="prompt-input" id="tplNameInput" type="text" placeholder="Nom du modèle">
+      <input class="prompt-input" id="tplNameInput" type="search" name="q_tpl_name" placeholder="Nom du modèle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
       <div class="modal-actions">
         <button class="modal-btn cancel" type="button">Annuler</button>
         <button class="modal-btn primary" type="button">Enregistrer</button>
@@ -11576,10 +11936,18 @@
   /* --- 4. Liens internes entre notes ([[) --- */
   let wikiState = null; // { pop, node, startOffset, query, matches, activeIdx }
 
-  function closeWikiLinkPop(){
+  function closeWikiLinkPop(immediate){
     if(!wikiState) return false;
-    if(wikiState.pop) wikiState.pop.remove();
+    const oldPop = wikiState.pop;
     wikiState = null;
+    if(oldPop){
+      if(immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+        oldPop.remove();
+      } else {
+        oldPop.classList.add('is-closing');
+        setTimeout(() => { if(oldPop.parentNode) oldPop.remove(); }, 150);
+      }
+    }
     return true;
   }
 
@@ -13758,31 +14126,29 @@
   }
 
   function renderSearchFiltersBar(){
-    if(!searchFiltersBarEl) return;
+    if(!searchFiltersBarEl || !searchFiltersInnerEl) return;
     const inTrash = currentFolderId === 'trash';
     const q = searchInput.value.trim();
     const shouldShow = !inTrash && (searchBarFocused || !!q || hasActiveSearchFilters());
-    searchFiltersBarEl.classList.toggle('show', shouldShow);
-    if(!shouldShow){
-      searchFiltersBarEl.innerHTML = '';
-      return;
-    }
-    const canScopeFolder = !['all','archives','trash'].includes(currentFolderId);
-    const scopeLabel = isTagView(currentFolderId) ? 'Cette étiquette' : 'Ce dossier';
-    let htmlStr = `<div class="search-filter-pills">
-      <button class="sf-pill${searchFilters.unchecked ? ' is-on' : ''}" type="button" data-sf="unchecked">À cocher</button>
-      <button class="sf-pill${searchFilters.images ? ' is-on' : ''}" type="button" data-sf="images">Images</button>
-      <button class="sf-pill${searchFilters.pinned ? ' is-on' : ''}" type="button" data-sf="pinned">Épinglées</button>
-      ${canScopeFolder ? `<button class="sf-pill${searchFilters.inFolder ? ' is-on' : ''}" type="button" data-sf="inFolder">${scopeLabel}</button>` : ''}
-    </div>`;
-    if(!q && recentSearches.length > 0){
-      htmlStr += `<div class="sf-recent-row">
-        <span class="sf-recent-lbl">Récent :</span>
-        ${recentSearches.map(r => `<button class="sf-recent-chip" type="button" data-sf-recent="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}
-        <button class="sf-recent-clear" type="button" data-sf-clear="1" title="Effacer l’historique">Effacer</button>
+    if(shouldShow){
+      const canScopeFolder = !['all','archives','trash'].includes(currentFolderId);
+      const scopeLabel = isTagView(currentFolderId) ? 'Cette étiquette' : 'Ce dossier';
+      let htmlStr = `<div class="search-filter-pills">
+        <button class="sf-pill${searchFilters.unchecked ? ' is-on' : ''}" type="button" data-sf="unchecked">À cocher</button>
+        <button class="sf-pill${searchFilters.images ? ' is-on' : ''}" type="button" data-sf="images">Images</button>
+        <button class="sf-pill${searchFilters.pinned ? ' is-on' : ''}" type="button" data-sf="pinned">Épinglées</button>
+        ${canScopeFolder ? `<button class="sf-pill${searchFilters.inFolder ? ' is-on' : ''}" type="button" data-sf="inFolder">${scopeLabel}</button>` : ''}
       </div>`;
+      if(!q && recentSearches.length > 0){
+        htmlStr += `<div class="sf-recent-row">
+          <span class="sf-recent-lbl">Récent :</span>
+          ${recentSearches.map(r => `<button class="sf-recent-chip" type="button" data-sf-recent="${escapeHtml(r)}">${escapeHtml(r)}</button>`).join('')}
+          <button class="sf-recent-clear" type="button" data-sf-clear="1" title="Effacer l’historique">Effacer</button>
+        </div>`;
+      }
+      searchFiltersInnerEl.innerHTML = htmlStr;
     }
-    searchFiltersBarEl.innerHTML = htmlStr;
+    searchFiltersBarEl.classList.toggle('show', shouldShow);
   }
 
   if(searchFiltersBarEl){
@@ -14117,11 +14483,11 @@
   function openPinPromptModal(opts){
     opts = opts || {};
     const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop confirm-backdrop';
+    backdrop.className = 'modal-backdrop confirm-backdrop pin-modal-backdrop';
     backdrop.innerHTML = `<div class="modal-box confirm-box">
       <p style="margin-bottom:10px; font-weight:600;">${escapeHtml(opts.title || 'Code PIN')}</p>
       ${opts.subtitle ? `<p style="margin-bottom:12px; font-size:13px; color:var(--muted-onDark);">${escapeHtml(opts.subtitle)}</p>` : ''}
-      <input class="pin-modal-input" id="pinModalInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="••••" autocomplete="off">
+      <input class="pin-modal-input" id="pinModalInput" type="search" name="q_num_filter" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
       <div class="pin-modal-err" id="pinModalErr"></div>
       <div class="modal-actions">
         <button class="modal-btn cancel" type="button">Annuler</button>
@@ -14129,9 +14495,15 @@
       </div>
     </div>`;
     document.body.appendChild(backdrop);
+    syncVisualViewportVars();
     const inp = backdrop.querySelector('#pinModalInput');
     const errEl = backdrop.querySelector('#pinModalErr');
-    setTimeout(() => { inp.focus(); }, 30);
+    inp.addEventListener('input', () => {
+      const clean = inp.value.replace(/\D+/g, '').slice(0, 8);
+      if(inp.value !== clean) inp.value = clean;
+      if(errEl.textContent) errEl.textContent = '';
+    });
+    requestAnimationFrame(() => { if(inp) inp.focus(); });
 
     async function submit(){
       const val = (inp.value || '').trim();
