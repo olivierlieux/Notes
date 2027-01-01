@@ -6234,14 +6234,29 @@
     .modal-backdrop.float-add-overlay.is-closing .float-add-sheet{
       animation:sheetSlideDown .18s var(--ease-in) forwards;
     }
-    .modal-backdrop.pin-modal-backdrop{
-      top:var(--vv-top, 0px);
-      height:var(--vvh, 100%);
-      bottom:auto;
+    .modal-backdrop.float-add-overlay.confirm-backdrop{
+      z-index:110;
     }
   }
 
-  /* 4. Champ Code PIN masqué sans déclencher la bande autofill clé/CB sur Android */
+  .modal-backdrop.float-add-overlay.confirm-backdrop{
+    z-index:110;
+  }
+
+  /* 4. Champ Code PIN flottant (même niveau au-dessus du clavier que Nouvelle étiquette, sans bande autofill clé/CB) */
+  .pin-float-input.is-masked{
+    -webkit-text-security:disc;
+    text-security:disc;
+    letter-spacing:3px;
+  }
+  .pin-float-input::-webkit-search-decoration,
+  .pin-float-input::-webkit-search-cancel-button,
+  .pin-float-input::-webkit-search-results-button,
+  .pin-float-input::-webkit-search-results-decoration{
+    -webkit-appearance:none;
+    appearance:none;
+    display:none;
+  }
   .pin-modal-input{
     -webkit-text-security:disc;
     text-security:disc;
@@ -11822,24 +11837,34 @@
   /* --- 3. Modèles de notes (Templates) --- */
   function openSaveTemplatePrompt(noteId){
     flushPendingSave({ skipSync: true });
+    if(document.getElementById('saveTplSheet')) return;
     const n = notes.find(x => x.id === noteId);
     if(!n) return;
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop confirm-backdrop';
+    const tplSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4.4l1.4 4.1 4.1 1.4-4.1 1.4-1.4 4.1-1.4-4.1-4.1-1.4 4.1-1.4 1.4-4.1Z"/><path d="M17.3 13.8l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" stroke-width="1.6"/></svg>';
+    const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
     const defName = (n.title || '').trim() || 'Mon modèle';
-    backdrop.innerHTML = `<div class="modal-box confirm-box">
-      <p style="margin-bottom:10px; font-weight:600;">Enregistrer comme modèle</p>
-      <input class="prompt-input" id="tplNameInput" type="search" name="q_tpl_name" placeholder="Nom du modèle" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
-      <div class="modal-actions">
-        <button class="modal-btn cancel" type="button">Annuler</button>
-        <button class="modal-btn primary" type="button">Enregistrer</button>
-      </div>
-    </div>`;
-    document.body.appendChild(backdrop);
-    const inp = backdrop.querySelector('#tplNameInput');
+
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-backdrop float-add-overlay confirm-backdrop';
+    overlay.id = 'saveTplSheet';
+    overlay.innerHTML = `
+      <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="Enregistrer comme modèle">
+        <div class="float-add-input-row">
+          <span class="float-add-ico">${tplSvg}</span>
+          <input class="float-add-input" id="tplNameInput" type="search" name="q_tpl_name" placeholder="Nom du modèle…" maxlength="60" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
+          <button class="float-add-send" id="tplNameSend" type="button" aria-label="Enregistrer le modèle" title="Enregistrer le modèle">${sendSvg}</button>
+        </div>
+        <div class="clip-extra-row">
+          <span class="clip-status">Enregistrer cette note comme modèle réutilisable</span>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
+    syncVisualViewportVars();
+
+    const inp = overlay.querySelector('#tplNameInput');
+    const sendBtn = overlay.querySelector('#tplNameSend');
     inp.value = defName;
-    inp.focus();
-    inp.select();
+    sendBtn.disabled = !inp.value.trim();
 
     function commit(){
       const name = inp.value.trim();
@@ -11854,13 +11879,14 @@
       localRevision++;
       saveLocal();
       scheduleSync(800);
-      dismissModal(backdrop);
+      dismissModal(overlay);
       showToast('Modèle enregistré');
     }
-    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) dismissModal(backdrop); });
-    backdrop.querySelector('.cancel').addEventListener('click', () => dismissModal(backdrop));
-    backdrop.querySelector('.primary').addEventListener('click', commit);
+    inp.addEventListener('input', () => { sendBtn.disabled = !inp.value.trim(); });
     inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); commit(); } });
+    sendBtn.addEventListener('click', commit);
+    overlay.addEventListener('click', (e) => { if(e.target === overlay) dismissModal(overlay); });
+    requestAnimationFrame(() => { if(inp){ inp.focus(); inp.select(); } });
   }
 
   function openTemplatesModal(){
@@ -14482,53 +14508,73 @@
 
   function openPinPromptModal(opts){
     opts = opts || {};
-    const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop confirm-backdrop pin-modal-backdrop';
-    backdrop.innerHTML = `<div class="modal-box confirm-box">
-      <p style="margin-bottom:10px; font-weight:600;">${escapeHtml(opts.title || 'Code PIN')}</p>
-      ${opts.subtitle ? `<p style="margin-bottom:12px; font-size:13px; color:var(--muted-onDark);">${escapeHtml(opts.subtitle)}</p>` : ''}
-      <input class="pin-modal-input" id="pinModalInput" type="search" name="q_num_filter" inputmode="numeric" maxlength="8" placeholder="••••" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
-      <div class="pin-modal-err" id="pinModalErr"></div>
-      <div class="modal-actions">
-        <button class="modal-btn cancel" type="button">Annuler</button>
-        <button class="modal-btn primary" type="button">${escapeHtml(opts.confirmLabel || 'Valider')}</button>
-      </div>
-    </div>`;
-    document.body.appendChild(backdrop);
+    if(document.getElementById('pinPromptSheet')) return;
+    const lockSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8.2 10.5V7.8a3.8 3.8 0 0 1 7.6 0v2.7"/></svg>';
+    const sendSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></svg>';
+    const placeholder = (opts.title || 'Code PIN') + '…';
+    const defaultHint = opts.subtitle || '4 à 8 chiffres';
+
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-backdrop float-add-overlay confirm-backdrop';
+    overlay.id = 'pinPromptSheet';
+    overlay.innerHTML = `
+      <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="${escapeHtml(opts.title || 'Code PIN')}">
+        <div class="float-add-input-row">
+          <span class="float-add-ico">${lockSvg}</span>
+          <input class="float-add-input pin-float-input" id="pinModalInput" type="search" name="q_num_filter" inputmode="numeric" maxlength="8" placeholder="${escapeHtml(placeholder)}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" aria-autocomplete="none" data-lpignore="true" data-form-type="other">
+          <button class="float-add-send" id="pinModalSend" type="button" aria-label="${escapeHtml(opts.confirmLabel || 'Valider')}" title="${escapeHtml(opts.confirmLabel || 'Valider')}" disabled>${sendSvg}</button>
+        </div>
+        <div class="clip-extra-row">
+          <span class="clip-status" id="pinModalStatus">${escapeHtml(defaultHint)}</span>
+        </div>
+      </div>`;
+    document.body.appendChild(overlay);
     syncVisualViewportVars();
-    const inp = backdrop.querySelector('#pinModalInput');
-    const errEl = backdrop.querySelector('#pinModalErr');
-    inp.addEventListener('input', () => {
+
+    const inp = overlay.querySelector('#pinModalInput');
+    const sendBtn = overlay.querySelector('#pinModalSend');
+    const statusEl = overlay.querySelector('#pinModalStatus');
+
+    function syncPinState(){
       const clean = inp.value.replace(/\D+/g, '').slice(0, 8);
       if(inp.value !== clean) inp.value = clean;
-      if(errEl.textContent) errEl.textContent = '';
-    });
-    requestAnimationFrame(() => { if(inp) inp.focus(); });
+      inp.classList.toggle('is-masked', clean.length > 0);
+      sendBtn.disabled = clean.length < 4;
+      if(statusEl.classList.contains('error')){
+        statusEl.classList.remove('error');
+        statusEl.textContent = defaultHint;
+      }
+    }
 
     async function submit(){
       const val = (inp.value || '').trim();
       if(val.length < 4 || !/^\d{4,8}$/.test(val)){
-        errEl.textContent = 'Entre un code PIN de 4 à 8 chiffres.';
+        statusEl.classList.add('error');
+        statusEl.textContent = 'Entre un code PIN de 4 à 8 chiffres.';
         inp.focus();
         return;
       }
       if(typeof opts.onValidate === 'function'){
         const res = await opts.onValidate(val);
         if(res !== true){
-          errEl.textContent = typeof res === 'string' ? res : 'Code PIN incorrect.';
+          statusEl.classList.add('error');
+          statusEl.textContent = typeof res === 'string' ? res : 'Code PIN incorrect.';
           inp.value = '';
+          inp.classList.remove('is-masked');
+          sendBtn.disabled = true;
           inp.focus();
           return;
         }
       }
-      dismissModal(backdrop);
+      dismissModal(overlay);
       if(typeof opts.onSuccess === 'function') opts.onSuccess(val);
     }
 
-    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) dismissModal(backdrop); });
-    backdrop.querySelector('.cancel').addEventListener('click', () => dismissModal(backdrop));
-    backdrop.querySelector('.primary').addEventListener('click', submit);
+    inp.addEventListener('input', syncPinState);
     inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); submit(); } });
+    sendBtn.addEventListener('click', submit);
+    overlay.addEventListener('click', (e) => { if(e.target === overlay) dismissModal(overlay); });
+    requestAnimationFrame(() => { if(inp) inp.focus(); });
   }
 
   function requestUnlockNote(noteId, onUnlocked){
@@ -14619,7 +14665,7 @@
           return (await hashPin(pin)) === stored ? true : 'Code PIN incorrect.';
         },
         onSuccess: () => {
-          openPinPromptModal({
+          setTimeout(() => openPinPromptModal({
             title: 'Nouveau code PIN',
             subtitle: 'Choisis un nouveau code de 4 à 8 chiffres.',
             confirmLabel: 'Enregistrer',
@@ -14628,7 +14674,7 @@
               try{ localStorage.setItem(PIN_HASH_KEY, h); }catch(e){}
               showToast('Code PIN mis à jour');
             }
-          });
+          }), 200);
         }
       });
     } else {
