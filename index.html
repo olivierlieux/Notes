@@ -5502,6 +5502,22 @@
     }
   }
 
+
+  /* ---------- Ajustement v52 : Icône étiquette en bas de note à la hauteur de l'étiquette ---------- */
+  .editor-tags-footer-ico{
+    margin-right:2px;
+  }
+  .editor-tags-footer-ico svg{
+    width:23px;
+    height:23px;
+  }
+  @media (max-width: 899px){
+    .editor-tags-footer-ico svg{
+      width:27px;
+      height:27px;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -11870,7 +11886,7 @@
     const footerIco = document.createElement('span');
     footerIco.className = 'editor-tags-footer-ico';
     footerIco.setAttribute('aria-hidden', 'true');
-    footerIco.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
+    footerIco.innerHTML = '<svg viewBox="3.5 3.5 17 17" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.4V6.5a2 2 0 0 1 2-2h4.9a2 2 0 0 1 1.4.6l6.1 6.1a2 2 0 0 1 0 2.8l-4.9 4.9a2 2 0 0 1-2.8 0l-6.1-6.1a2 2 0 0 1-.6-1.4Z"/><circle cx="8.8" cy="8.8" r="1.15" fill="currentColor" stroke="none"/></svg>';
     noteTagsBarEl.appendChild(footerIco);
 
     tags.forEach(tag => {
