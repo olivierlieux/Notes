@@ -1,4 +1,5 @@
-const CACHE_NAME = 'notes-pwa-v57';
+const CACHE_NAME = 'notes-pwa-v58';
+const NETWORK_TIMEOUT_MS = 2500;
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -63,20 +64,51 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fichiers de l'application : revalidation systématique auprès de GitHub Pages (cache: 'no-cache')
-  // pour récupérer immédiatement chaque mise à jour d'index.html sans avoir à modifier sw.js,
-  // tout en conservant un repli instantané sur le cache hors-ligne.
+  // Fichiers de l'application : revalidation rapide (cache: 'no-cache') avec timeout de 2,5 s
+  // avant repli immédiat sur le cache hors-ligne sur réseau lent, tout en mettant à jour le cache en arrière-plan.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
-        .then((res) => {
-          if (res && res.ok && !url.search) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, clone));
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(req, { ignoreSearch: true }).then((cached) => {
+          const networkPromise = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' })
+            .then((res) => {
+              if (res && res.ok && !url.search) {
+                cache.put(req, res.clone());
+              }
+              return res;
+            });
+
+          if (!cached) {
+            return networkPromise.catch(() => cache.match('./index.html'));
           }
-          return res;
+
+          return new Promise((resolve) => {
+            let settled = false;
+            const timer = setTimeout(() => {
+              if (!settled) {
+                settled = true;
+                resolve(cached);
+              }
+            }, NETWORK_TIMEOUT_MS);
+
+            networkPromise
+              .then((res) => {
+                clearTimeout(timer);
+                if (!settled) {
+                  settled = true;
+                  resolve(res);
+                }
+              })
+              .catch(() => {
+                clearTimeout(timer);
+                if (!settled) {
+                  settled = true;
+                  resolve(cached);
+                }
+              });
+          });
         })
-        .catch(() => caches.match(req, { ignoreSearch: true }).then((cached) => cached || caches.match('./index.html')))
+      )
     );
   }
 });

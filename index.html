@@ -35,10 +35,8 @@
     padding-top:env(safe-area-inset-top,0px);
     padding-bottom:env(safe-area-inset-bottom,0px);
   }
-  @media (prefers-color-scheme: light){
-    :root:not([data-theme="dark"]){ --ink:#1A1A1A; --ink-soft:#242424; }
-  }
-  :root[data-theme="dark"]{ --ink:#1A1A1A; --ink-soft:#242424; }
+  
+  
   *{ box-sizing:border-box; }
   html,body{ height:100%; margin:0; }
   html{ scroll-padding-top:env(safe-area-inset-top,0px); }
@@ -101,24 +99,18 @@
   .folder-count{ font-size:12px; color:var(--muted); }
   .manage-folders-row{ color:var(--muted-onDark); }
   .manage-folders-row .folder-name{ color:inherit; }
-  .folder-actions{ display:none; gap:4px; }
-  .folder-item:hover .folder-actions{ display:flex; }
+  
+  
   .icon-btn{
     background:none; border:none; color:var(--muted-onDark); cursor:pointer;
     padding:3px; border-radius:5px; display:flex; align-items:center; justify-content:center;
   }
   .icon-btn:hover{ background:rgba(255,255,255,.1); color:var(--text-onDark); }
-  .new-folder-row{ margin-top:6px; }
-  .new-folder-input{
-    width:100%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1);
-    color:var(--text-onDark); border-radius:8px; padding:8px 10px; font-size:13.5px; font-family:var(--sans);
-  }
-  .new-folder-input::placeholder{ color:var(--muted); }
-  .ghost-btn{
-    background:none; border:1px dashed rgba(255,255,255,.18); color:var(--muted-onDark);
-    border-radius:8px; padding:8px 10px; font-size:13.5px; cursor:pointer; text-align:left; font-family:var(--sans);
-  }
-  .ghost-btn:hover{ border-color:rgba(255,255,255,.35); color:var(--text-onDark); }
+  
+  
+  
+  
+  
   .folders-spacer{ flex:1; }
 
   /* ---------- Sync status & controls ---------- */
@@ -145,8 +137,8 @@
   .install-row{ color:var(--accent); }
   .install-row .folder-icon{ color:var(--accent); }
 
-  .sync-box{ max-width:420px; padding:0; }
-  .sync-body{ padding:14px 16px 18px; display:flex; flex-direction:column; gap:12px; }
+  
+  
   .sync-field{ display:flex; flex-direction:column; gap:5px; }
   .sync-label{ font-size:12px; font-weight:500; color:var(--muted-onDark); }
   .sync-input-wrap{ display:flex; gap:6px; align-items:center; }
@@ -169,12 +161,9 @@
   }
   .sync-btn-primary:hover{ filter:brightness(1.06); }
   .sync-btn-primary:disabled{ opacity:.5; cursor:default; }
-  .sync-btn-secondary{
-    background:rgba(255,255,255,.08); color:var(--text-onDark); border:none;
-    border-radius:8px; padding:10px 12px; font-size:13.5px; cursor:pointer; font-family:var(--sans);
-  }
-  .sync-btn-secondary:hover{ background:rgba(255,255,255,.14); }
-  .sync-btn-secondary:disabled{ opacity:.5; cursor:default; }
+  
+  
+  
   .sync-btn-danger{
     background:rgba(192,57,43,.16); color:#FF8A7A; border:1px solid rgba(192,57,43,.35);
     border-radius:8px; padding:9px 12px; font-size:13px; cursor:pointer; font-family:var(--sans);
@@ -283,9 +272,7 @@
   .check-item[data-checked="true"] .check-text{ text-decoration:line-through; color:var(--muted); }
   .editor:empty::before{ content:attr(data-placeholder); color:var(--muted); }
   .empty-editor-state{ flex:1; display:flex; align-items:center; justify-content:center; color:var(--muted); font-size:14.5px; text-align:center; padding:40px; }
-  .banner{
-    background:#3A2E1C; color:#E9C98C; font-size:12.5px; padding:8px 16px; text-align:center;
-  }
+  
   .modal-backdrop{
     position:fixed; inset:0; background:rgba(0,0,0,.55); display:flex; align-items:center;
     justify-content:center; z-index:80; padding:20px;
@@ -302,10 +289,7 @@
   }
   .modal-btn.cancel{ background:rgba(255,255,255,.08); color:var(--text-onDark); }
   .modal-btn.danger{ background:var(--danger); color:#fff; font-weight:600; }
-  .folder-name-input{
-    flex:1; min-width:0; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.15);
-    color:var(--text-onDark); border-radius:6px; padding:3px 7px; font-size:14.5px; font-family:var(--sans);
-  }
+  
   .manage-box{ max-width:380px; padding:0; max-height:80vh; display:flex; flex-direction:column; }
   .manage-header{
     display:flex; align-items:center; justify-content:space-between; padding:16px 16px 12px;
@@ -318,13 +302,10 @@
     border:1px solid rgba(255,255,255,.08);
   }
   .manage-row-main{ display:flex; align-items:center; gap:8px; }
-  .reorder-btns{ display:flex; flex-direction:column; gap:0; }
-  .reorder-btns button{
-    background:none; border:none; color:var(--muted-onDark); cursor:pointer; font-size:9px;
-    line-height:1; padding:2px 3px;
-  }
-  .reorder-btns button:hover{ color:var(--text-onDark); }
-  .reorder-btns button:disabled{ opacity:.25; cursor:default; }
+  
+  
+  
+  
   .manage-color-dot{
     width:18px; height:18px; border-radius:50%; border:1.5px solid rgba(255,255,255,.25);
     cursor:pointer; flex:0 0 18px; padding:0;
@@ -338,9 +319,9 @@
   .color-swatch{
     width:22px; height:22px; border-radius:50%; border:1.5px solid rgba(255,255,255,.2); cursor:pointer; padding:0;
   }
-  .backup-row{ margin-bottom:8px; padding-bottom:19px; border-bottom:1px solid rgba(255,255,255,.06); }
-  .backup-box{ max-width:380px; padding:0; }
-  .backup-body{ padding:12px 16px 16px; display:flex; flex-direction:column; gap:10px; }
+  
+  
+  
   .backup-desc{ margin:0 0 2px; font-size:12.5px; line-height:1.5; color:var(--muted-onDark); }
   .backup-action-btn{
     display:flex; align-items:center; gap:12px; width:100%; text-align:left;
@@ -385,9 +366,9 @@
 
   /* ---------- Menu d'une note ---------- */
   .note-menu-box{ max-width:360px; padding:0; overflow:hidden; }
-  .menu-head{ padding:14px 16px 8px; display:flex; flex-direction:column; gap:2px; }
-  .menu-head-title{ font-family:var(--sans); font-weight:600; font-size:16px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .menu-label{ padding:8px 16px 4px; font-size:11.5px; letter-spacing:.4px; text-transform:uppercase; color:var(--muted); }
+  
+  
+  
   .menu-list{ max-height:50vh; overflow-y:auto; }
   .menu-item{
     display:flex; align-items:center; gap:12px; width:100%; background:none; border:none; color:var(--text-onDark);
@@ -398,7 +379,7 @@
   .menu-item.danger{ color:#FF8A7A; }
   .menu-dot{ width:10px; height:10px; border-radius:50%; flex:0 0 10px; }
   .menu-ico{ width:16px; height:16px; flex:0 0 16px; display:flex; align-items:center; justify-content:center; color:var(--muted-onDark); }
-  .menu-sep{ height:1px; background:rgba(255,255,255,.08); margin:6px 0; }
+  
 
   /* ---------- Listes déroulantes personnalisées ---------- */
   .dd{ position:relative; display:inline-flex; flex:0 0 auto; }
@@ -448,14 +429,14 @@
   }
   /* barres de défilement natives totalement masquées partout (PC & smartphone) :
      remplacées par un indicateur flottant fin (#appScrollThumb) qui n'apparaît QUE pendant un défilement vertical */
-  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop, .float-add-pills.wrap-pills{
+  .page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .float-add-pills.wrap-pills{
     color-scheme:dark;
     scrollbar-width:none !important;
     -ms-overflow-style:none;
   }
   .page-wrap::-webkit-scrollbar, .note-items::-webkit-scrollbar, .pane-folders::-webkit-scrollbar,
   .menu-list::-webkit-scrollbar, .dd-pop::-webkit-scrollbar, .manage-list::-webkit-scrollbar, .settings-content::-webkit-scrollbar, .nm-body::-webkit-scrollbar,
-  .sub-modal-body::-webkit-scrollbar, .wikilink-pop::-webkit-scrollbar, .tag-suggest-pop::-webkit-scrollbar, .float-add-pills.wrap-pills::-webkit-scrollbar{
+  .sub-modal-body::-webkit-scrollbar, .wikilink-pop::-webkit-scrollbar, .float-add-pills.wrap-pills::-webkit-scrollbar{
     display:none !important;
     width:0 !important;
     height:0 !important;
@@ -525,7 +506,7 @@
     touch-action:pan-y;
     -webkit-overflow-scrolling:touch;
   }
-  .folders-header, .folder-item, .list-header, .editor-header, .toolbar, .check-bar, .storage-note{
+  .folders-header, .folder-item, .list-header, .editor-header, .toolbar, .storage-note{
     -webkit-user-select:none;
     user-select:none;
     -webkit-tap-highlight-color:transparent;
@@ -914,7 +895,7 @@
       border-radius:16px;
       padding:20px;
     }
-    .manage-box, .backup-box, .sync-box, .note-menu-box{
+    .manage-box, .note-menu-box{
       max-width:none;
       padding:0;
       border-radius:18px !important;
@@ -923,13 +904,8 @@
       padding:16px 18px 14px;
       font-size:17px;
     }
-    .menu-head-title{
-      font-size:17.5px;
-    }
-    .menu-label{
-      font-size:12.5px;
-      padding:10px 18px 6px;
-    }
+    
+    
     .menu-item{
       padding:14px 18px;
       font-size:16px;
@@ -957,7 +933,7 @@
     .backup-action-sub{
       font-size:13px;
     }
-    .sync-btn-primary, .sync-btn-secondary, .sync-btn-danger, .modal-btn{
+    .sync-btn-primary, .sync-btn-danger, .modal-btn{
       padding:12px 16px;
       font-size:15px;
       border-radius:10px;
@@ -1019,7 +995,7 @@
       min-width:38px;
       min-height:38px;
     }
-    .search-input, .new-folder-input, .sync-input, .manage-name-input{
+    .search-input, .sync-input, .manage-name-input{
       font-size:16px;
     }
   }
@@ -1414,12 +1390,8 @@
       padding:17px 18px 15px;
       font-size:19px;
     }
-    .menu-head-title{
-      font-size:19.5px;
-    }
-    .menu-label{
-      font-size:13.5px;
-    }
+    
+    
     .menu-item{
       padding:15px 18px;
       font-size:18px;
@@ -1440,7 +1412,7 @@
     .manage-empty, .backup-desc, .sync-label, .backup-status, .sync-status-msg{
       font-size:15px;
     }
-    .manage-name-input, .sync-input, .new-folder-input{
+    .manage-name-input, .sync-input{
       font-size:17.5px;
     }
     .backup-action-title{
@@ -1449,7 +1421,7 @@
     .backup-action-sub{
       font-size:14.5px;
     }
-    .sync-btn-primary, .sync-btn-secondary, .sync-btn-danger, .modal-btn, .sync-toggle-btn{
+    .sync-btn-primary, .sync-btn-danger, .modal-btn, .sync-toggle-btn{
       font-size:16.5px;
     }
     .toast, .toast-btn, .link-pill{
@@ -1459,8 +1431,8 @@
 
 
   /* ---------- Réglage de la taille du texte : Normal / Grand / Très grand (v14) ---------- */
-  .text-size-box{ max-width:390px; padding:0; }
-  .text-size-body{ padding:14px 16px 18px; display:flex; flex-direction:column; gap:14px; }
+  
+  
   .text-size-options{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -1509,12 +1481,7 @@
     line-height:1.6;
     font-size:var(--ts-preview-body, 16px);
   }
-  .folder-value-badge{
-    font-size:12px;
-    color:var(--muted);
-    flex:0 0 auto;
-    white-space:nowrap;
-  }
+  
 
   /* Échelles sur PC (écrans >= 900px) — décalées : ancien Normal -> Grand, ancien Grand -> Très grand, nouveau Normal plus fin */
   :root[data-text-size="normal"]{
@@ -1535,8 +1502,7 @@
     :root[data-text-size="normal"] .brand,
     :root[data-text-size="normal"] .list-title{ font-size:17.5px; }
     :root[data-text-size="normal"] .folder-item{ font-size:13.5px; padding:8px 10px; }
-    :root[data-text-size="normal"] .folder-count,
-    :root[data-text-size="normal"] .folder-value-badge{ font-size:11.5px; }
+    :root[data-text-size="normal"] .folder-count{ font-size:11.5px; }
     :root[data-text-size="normal"] .note-card-title{ font-size:14.5px; }
     :root[data-text-size="normal"] .note-card-snippet{ font-size:12px; }
     :root[data-text-size="normal"] .note-card-meta,
@@ -1553,8 +1519,7 @@
     :root[data-text-size="large"] .brand,
     :root[data-text-size="large"] .list-title{ font-size:19px; }
     :root[data-text-size="large"] .folder-item{ font-size:14.5px; padding:9px 10px; }
-    :root[data-text-size="large"] .folder-count,
-    :root[data-text-size="large"] .folder-value-badge{ font-size:12px; }
+    :root[data-text-size="large"] .folder-count{ font-size:12px; }
     :root[data-text-size="large"] .note-card-title{ font-size:15.5px; }
     :root[data-text-size="large"] .note-card-snippet{ font-size:12.5px; }
     :root[data-text-size="large"] .note-card-meta,
@@ -1571,8 +1536,7 @@
     :root[data-text-size="xlarge"] .brand,
     :root[data-text-size="xlarge"] .list-title{ font-size:21px; }
     :root[data-text-size="xlarge"] .folder-item{ font-size:16px; padding:10px 11px; }
-    :root[data-text-size="xlarge"] .folder-count,
-    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:13px; }
+    :root[data-text-size="xlarge"] .folder-count{ font-size:13px; }
     :root[data-text-size="xlarge"] .note-card-title{ font-size:17px; }
     :root[data-text-size="xlarge"] .note-card-snippet{ font-size:14px; }
     :root[data-text-size="xlarge"] .note-card-meta,
@@ -1589,7 +1553,7 @@
   /* Échelles sur smartphone / tablette (écrans < 900px) */
   @media (max-width: 899px){
     .folder-list{ gap:2px; }
-    .folder-value-badge{ font-size:14px; }
+    
     .ts-opt-label{ font-size:14px; }
 
     /* Nouveau Normal (smartphone) : un cran plus compact que l'ancien Normal */
@@ -1601,8 +1565,7 @@
     :root[data-text-size="normal"] .folder-item{ font-size:15.5px; padding:8px 12px; }
     :root[data-text-size="normal"] .folder-icon{ width:20px; height:20px; flex:0 0 20px; }
     :root[data-text-size="normal"] .folder-icon svg{ width:20px; height:20px; }
-    :root[data-text-size="normal"] .folder-count,
-    :root[data-text-size="normal"] .folder-value-badge{ font-size:13px; }
+    :root[data-text-size="normal"] .folder-count{ font-size:13px; }
     :root[data-text-size="normal"] .storage-note{ font-size:13px; }
     :root[data-text-size="normal"] .list-title{ font-size:20px; }
     :root[data-text-size="normal"] .new-note-btn{ font-size:14.5px; height:38px; }
@@ -1624,17 +1587,15 @@
     :root[data-text-size="normal"] .check-item[data-checked="true"] .check-box::after{ left:5px; top:2px; width:4.5px; height:8.5px; }
     :root[data-text-size="normal"] .menu-item{ font-size:15.5px; padding:13px 18px; }
     :root[data-text-size="normal"] .manage-header{ font-size:17.5px; }
-    :root[data-text-size="normal"] .menu-head-title{ font-size:17.5px; }
+    
     :root[data-text-size="normal"] .backup-action-title{ font-size:15.5px; }
     :root[data-text-size="normal"] .backup-action-sub,
     :root[data-text-size="normal"] .backup-desc,
     :root[data-text-size="normal"] .sync-label{ font-size:13.5px; }
     :root[data-text-size="normal"] .modal-box p{ font-size:15px; }
     :root[data-text-size="normal"] .manage-name-input,
-    :root[data-text-size="normal"] .sync-input,
-    :root[data-text-size="normal"] .new-folder-input{ font-size:16px; }
+    :root[data-text-size="normal"] .sync-input{ font-size:16px; }
     :root[data-text-size="normal"] .sync-btn-primary,
-    :root[data-text-size="normal"] .sync-btn-secondary,
     :root[data-text-size="normal"] .sync-btn-danger,
     :root[data-text-size="normal"] .modal-btn,
     :root[data-text-size="normal"] .sync-toggle-btn{ font-size:15px; }
@@ -1649,8 +1610,7 @@
     :root[data-text-size="large"] .folder-item{ font-size:17px; padding:9px 12px; }
     :root[data-text-size="large"] .folder-icon{ width:22px; height:22px; flex:0 0 22px; }
     :root[data-text-size="large"] .folder-icon svg{ width:22px; height:22px; }
-    :root[data-text-size="large"] .folder-count,
-    :root[data-text-size="large"] .folder-value-badge{ font-size:14px; }
+    :root[data-text-size="large"] .folder-count{ font-size:14px; }
     :root[data-text-size="large"] .storage-note{ font-size:14px; }
     :root[data-text-size="large"] .list-title{ font-size:22px; }
     :root[data-text-size="large"] .new-note-btn{ font-size:15.5px; height:40px; }
@@ -1678,8 +1638,7 @@
     :root[data-text-size="xlarge"] .folder-item{ font-size:19px; padding:10px 12px; }
     :root[data-text-size="xlarge"] .folder-icon{ width:22px; height:22px; flex:0 0 22px; }
     :root[data-text-size="xlarge"] .folder-icon svg{ width:22px; height:22px; }
-    :root[data-text-size="xlarge"] .folder-count,
-    :root[data-text-size="xlarge"] .folder-value-badge{ font-size:15.5px; }
+    :root[data-text-size="xlarge"] .folder-count{ font-size:15.5px; }
     :root[data-text-size="xlarge"] .storage-note{ font-size:15.5px; }
     :root[data-text-size="xlarge"] .list-title{ font-size:25px; }
     :root[data-text-size="xlarge"] .new-note-btn{ font-size:16.5px; height:44px; }
@@ -1699,7 +1658,7 @@
     :root[data-text-size="xlarge"] .check-item[data-checked="true"] .check-box::after{ left:6.5px; top:3px; width:5.5px; height:10px; }
     :root[data-text-size="xlarge"] .menu-item{ font-size:19px; padding:15px 18px; }
     :root[data-text-size="xlarge"] .manage-header{ font-size:20px; }
-    :root[data-text-size="xlarge"] .menu-head-title{ font-size:20.5px; }
+    
     :root[data-text-size="xlarge"] .backup-action-title{ font-size:18.5px; }
     :root[data-text-size="xlarge"] .backup-action-sub,
     :root[data-text-size="xlarge"] .backup-desc,
@@ -2091,34 +2050,10 @@
     align-items:center;
     gap:9px;
   }
-  .manage-drag-handle{
-    flex:0 0 26px;
-    width:26px;
-    height:32px;
-    background:none;
-    border:none;
-    color:var(--muted);
-    cursor:grab;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:0;
-    border-radius:7px;
-    touch-action:none;
-  }
-  .manage-drag-handle:hover{
-    color:var(--text-onDark);
-    background:rgba(255,255,255,.07);
-  }
-  .manage-drag-handle:active{
-    cursor:grabbing;
-    color:var(--accent);
-  }
-  .manage-drag-handle svg{
-    width:15px;
-    height:18px;
-    display:block;
-  }
+  
+  
+  
+  
   .manage-row.is-dragging{
     z-index:30;
     background:var(--ink-softer) !important;
@@ -2175,15 +2110,8 @@
     .manage-row{
       padding:11px 10px 11px 8px;
     }
-    .manage-drag-handle{
-      flex:0 0 34px;
-      width:34px;
-      height:36px;
-    }
-    .manage-drag-handle svg{
-      width:18px;
-      height:22px;
-    }
+    
+    
     .manage-color-dot{
       width:21px;
       height:21px;
@@ -2941,18 +2869,8 @@
     font-weight:600;
     color:var(--text-onDark);
   }
-  .batch-link-btn{
-    background:none;
-    border:none;
-    color:var(--accent);
-    font-family:var(--sans);
-    font-size:12.5px;
-    font-weight:600;
-    cursor:pointer;
-    padding:4px 6px;
-    border-radius:6px;
-  }
-  .batch-link-btn:hover{ background:rgba(232,135,30,.12); }
+  
+  
   .batch-actions{
     display:flex;
     gap:6px;
@@ -3742,34 +3660,12 @@
 
 
   /* ---------- Nouveautés v42 : Étiquettes (Tags) & correctifs ---------- */
-  .sidebar-section-label{
-    font-size:11px;
-    font-weight:600;
-    letter-spacing:.45px;
-    text-transform:uppercase;
-    color:var(--muted);
-    padding:4px 10px 3px;
-    user-select:none;
-  }
-  @media (max-width: 899px){
-    .sidebar-section-label{
-      font-size:12px;
-      padding:6px 12px 4px;
-    }
-  }
+  
+  
 
   /* Barre d'étiquettes dans l'éditeur (sous le titre, discrète et légère) */
-  .note-tags-bar{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:center;
-    gap:6px;
-    margin-top:6px;
-    min-height:24px;
-  }
-  #editorContent.is-trashed .note-tags-bar:empty{
-    display:none;
-  }
+  
+  
   .note-tag-chip{
     display:inline-flex;
     align-items:center;
@@ -3820,93 +3716,17 @@
     color:#FF8A7A;
     background:rgba(255,255,255,.08);
   }
-  .note-tag-add-btn{
-    display:inline-flex;
-    align-items:center;
-    gap:4px;
-    background:none;
-    border:1px dashed rgba(255,255,255,.15);
-    color:var(--muted);
-    border-radius:999px;
-    padding:3px 9px;
-    font-family:var(--sans);
-    font-size:12px;
-    font-weight:500;
-    line-height:1.25;
-    cursor:pointer;
-    transition:color .15s ease, border-color .15s ease, background .15s ease;
-  }
-  .note-tag-add-btn:hover{
-    color:var(--text-onDark);
-    border-color:rgba(232,135,30,.45);
-    background:rgba(232,135,30,.08);
-  }
-  .note-tag-add-btn svg{
-    width:12px;
-    height:12px;
-    display:block;
-  }
-  .note-tag-input-wrap{
-    position:relative;
-    display:inline-flex;
-    align-items:center;
-  }
-  .note-tag-input{
-    width:148px;
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(232,135,30,.55);
-    color:var(--text-onDark);
-    border-radius:999px;
-    padding:3px 10px;
-    font-family:var(--sans);
-    font-size:12.5px;
-    line-height:1.25;
-    outline:none;
-  }
-  .note-tag-input::placeholder{
-    color:var(--muted);
-  }
-  .tag-suggest-pop{
-    position:fixed;
-    z-index:1150;
-    width:220px;
-    max-width:calc(100vw - 24px);
-    max-height:210px;
-    overflow-y:auto;
-    background:#232323;
-    border:1px solid rgba(255,255,255,.14);
-    border-radius:11px;
-    box-shadow:0 12px 32px rgba(0,0,0,.55);
-    padding:4px;
-    color-scheme:dark;
-  }
-  .tag-suggest-opt{
-    width:100%;
-    display:flex;
-    align-items:center;
-    gap:7px;
-    padding:8px 10px;
-    background:none;
-    border:none;
-    border-radius:8px;
-    color:var(--text-onDark);
-    font-family:var(--sans);
-    font-size:13px;
-    text-align:left;
-    cursor:pointer;
-  }
-  .tag-suggest-opt:hover,
-  .tag-suggest-opt.is-active{
-    background:rgba(232,135,30,.18);
-  }
-  .tag-suggest-hash{
-    color:var(--accent);
-    font-weight:600;
-  }
-  .tag-suggest-create{
-    color:var(--accent);
-    font-weight:500;
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   /* Étiquettes sur les cartes de notes dans la liste */
   .note-card-tags{
@@ -3941,85 +3761,21 @@
   }
 
   /* Modale de gestion des étiquettes (menu ⋮ et sélection multiple) */
-  .tag-modal-input-row{
-    display:flex;
-    gap:8px;
-  }
-  .tag-modal-input{
-    flex:1;
-    min-width:0;
-    background:rgba(255,255,255,.06);
-    border:1px solid rgba(255,255,255,.12);
-    color:var(--text-onDark);
-    border-radius:10px;
-    padding:9px 12px;
-    font-family:var(--sans);
-    font-size:14px;
-    outline:none;
-  }
-  .tag-modal-input:focus{
-    border-color:rgba(232,135,30,.6);
-  }
-  .tag-modal-add-btn{
-    flex:0 0 auto;
-    padding:0 14px;
-    border-radius:10px;
-    border:none;
-    background:var(--accent);
-    color:var(--accent-ink);
-    font-family:var(--sans);
-    font-size:13.5px;
-    font-weight:600;
-    cursor:pointer;
-  }
-  .tag-modal-add-btn:hover{ filter:brightness(1.06); }
-  .tag-modal-pills{
-    display:flex;
-    flex-wrap:wrap;
-    gap:8px;
-    margin-top:4px;
-  }
-  .tag-toggle-pill{
-    display:inline-flex;
-    align-items:center;
-    gap:5px;
-    padding:6px 11px;
-    border-radius:999px;
-    background:rgba(255,255,255,.05);
-    border:1px solid rgba(255,255,255,.11);
-    color:var(--muted-onDark);
-    font-family:var(--sans);
-    font-size:13px;
-    font-weight:500;
-    cursor:pointer;
-    transition:background .12s ease, border-color .12s ease, color .12s ease;
-  }
-  .tag-toggle-pill:hover{
-    background:rgba(255,255,255,.09);
-    color:var(--text-onDark);
-  }
-  .tag-toggle-pill.is-on{
-    background:rgba(232,135,30,.18);
-    border-color:rgba(232,135,30,.55);
-    color:var(--text-onDark);
-  }
-  .tag-toggle-pill .t-hash{
-    color:var(--accent);
-    font-weight:600;
-  }
-  .tag-toggle-pill .t-chk{
-    color:var(--accent);
-    font-size:12px;
-    font-weight:700;
-  }
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
 
   @media (max-width: 899px){
-    .note-tags-bar{
-      gap:7px;
-      margin-top:7px;
-    }
-    .note-tag-chip,
-    .note-tag-add-btn{
+    
+    .note-tag-chip{
       font-size:13.5px;
       padding:4px 10px;
     }
@@ -4028,94 +3784,29 @@
       height:19px;
       font-size:14px;
     }
-    .note-tag-input{
-      font-size:16px;
-      width:168px;
-      padding:4px 11px;
-    }
+    
     .note-card-tag{
       font-size:12px;
       padding:2px 8px;
     }
-    .tag-modal-input{
-      font-size:16px;
-      padding:10px 12px;
-    }
-    .tag-toggle-pill{
-      font-size:14.5px;
-      padding:7px 13px;
-    }
+    
+    
   }
 
 
   /* ---------- Nouveautés v43 : Gestion globale des étiquettes (renommer / fusionner / supprimer) ---------- */
-  .sidebar-section-row{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:2px 0 1px 10px;
-    min-height:26px;
-  }
-  .sidebar-section-row .sidebar-section-label{
-    padding:0;
-  }
-  .sidebar-section-btn{
-    width:36px;
-    height:26px;
-    flex:0 0 36px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    background:none;
-    border:none;
-    border-radius:7px;
-    color:var(--muted);
-    cursor:pointer;
-    padding:0;
-    transition:color .15s ease, background .15s ease;
-  }
-  .sidebar-section-btn:hover{
-    color:var(--text-onDark);
-    background:rgba(255,255,255,.07);
-  }
-  .sidebar-section-btn svg{
-    width:14px;
-    height:14px;
-    display:block;
-  }
-  @media (max-width: 899px){
-    .sidebar-section-row{
-      padding:4px 0 2px 12px;
-      min-height:32px;
-    }
-    .sidebar-section-btn{
-      width:40px;
-      height:32px;
-      flex:0 0 40px;
-    }
-    .sidebar-section-btn svg{
-      width:16px;
-      height:16px;
-    }
-  }
-  @media (hover: none){
-    .sidebar-section-btn:hover{ background:none; color:var(--muted); }
-    .sidebar-section-btn:active{ background:rgba(255,255,255,.08); color:var(--text-onDark); }
-  }
+  
+  
+  
+  
+  
+  
+  
 
   /* Onglets 2 colonnes dans la fenêtre Gérer (Dossiers / Étiquettes) */
-  .manage-tabs{
-    grid-template-columns:repeat(2, 1fr);
-  }
-  .manage-panel{
-    display:none;
-    flex:1;
-    min-height:0;
-    flex-direction:column;
-  }
-  .manage-panel.active{
-    display:flex;
-  }
+  
+  
+  
   .manage-tag-hash{
     flex:0 0 20px;
     width:20px;
@@ -4136,27 +3827,9 @@
     background:rgba(255,255,255,.05);
     user-select:none;
   }
-  .nm-header-actions{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    flex:0 0 auto;
-  }
-  .nm-header-link{
-    background:none;
-    border:none;
-    color:var(--accent);
-    font-family:var(--sans);
-    font-size:13px;
-    font-weight:600;
-    cursor:pointer;
-    padding:5px 8px;
-    border-radius:8px;
-    transition:background .15s ease;
-  }
-  .nm-header-link:hover{
-    background:rgba(232,135,30,.14);
-  }
+  
+  
+  
   @media (max-width: 899px){
     .manage-tag-hash{
       font-size:17px;
@@ -4167,10 +3840,7 @@
       font-size:13.5px;
       padding:2px 8px;
     }
-    .nm-header-link{
-      font-size:14.5px;
-      padding:6px 9px;
-    }
+    
   }
 
 
@@ -4424,9 +4094,7 @@
     from{ opacity:0; transform:translateY(10px) scale(.985); }
     to{ opacity:1; transform:none; }
   }
-  .float-add-handle{
-    display:none;
-  }
+  
   .float-add-input-row{
     display:flex;
     align-items:center;
@@ -4465,26 +4133,8 @@
     color:var(--muted);
     font-weight:400;
   }
-  .float-add-close{
-    flex:0 0 28px;
-    width:28px;
-    height:28px;
-    border-radius:50%;
-    border:none;
-    background:rgba(255,255,255,.07);
-    color:var(--muted-onDark);
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    cursor:pointer;
-    padding:0;
-    transition:background .15s ease, color .15s ease;
-  }
-  .float-add-close svg{
-    width:13px;
-    height:13px;
-    display:block;
-  }
+  
+  
 
   /* Bandeau de pastilles (couleurs ou étiquettes) sans cadres */
   .float-add-pills{
@@ -4562,46 +4212,13 @@
     font-size:12px;
     font-weight:700;
   }
-  .float-empty-hint{
-    font-size:13px;
-    color:var(--muted);
-    padding:2px 2px;
-  }
+  
 
   /* Barre d'action du bas + bouton circulaire orange */
-  .float-add-foot{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:10px;
-    padding-top:2px;
-  }
-  .float-add-meta{
-    display:inline-flex;
-    align-items:center;
-    gap:8px;
-    min-width:0;
-  }
-  .float-add-hint{
-    font-size:12.5px;
-    color:var(--muted);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .float-add-link{
-    background:none;
-    border:none;
-    color:var(--accent);
-    font-family:var(--sans);
-    font-size:13.5px;
-    font-weight:600;
-    cursor:pointer;
-    padding:6px 10px;
-    margin-left:-10px;
-    border-radius:9px;
-    transition:background .14s ease;
-  }
+  
+  
+  
+  
   .float-add-send{
     flex:0 0 38px;
     width:38px;
@@ -4629,11 +4246,11 @@
   }
 
   @media (hover: hover) and (pointer: fine){
-    .float-add-close:hover{ background:rgba(255,255,255,.14); color:var(--text-onDark); }
+    
     .float-color-pill:hover{ background:rgba(255,255,255,.13); }
     .float-tag-pill:hover{ background:#363636; color:var(--text-onDark); }
     .float-tag-pill.is-on:hover{ background:rgba(232,135,30,.24); }
-    .float-add-link:hover{ background:rgba(232,135,30,.14); }
+    
     .float-add-send:hover{ filter:brightness(1.07); }
   }
 
@@ -4664,15 +4281,7 @@
       from{ transform:translateY(28px); opacity:.6; }
       to{ transform:none; opacity:1; }
     }
-    .float-add-handle{
-      display:block;
-      width:38px;
-      height:4px;
-      border-radius:999px;
-      background:rgba(255,255,255,.18);
-      margin:0 auto 2px;
-      flex:0 0 auto;
-    }
+    
     .float-add-input-row{
       gap:12px;
     }
@@ -4683,11 +4292,7 @@
     .float-add-input{
       font-size:18px;
     }
-    .float-add-close{
-      width:32px;
-      height:32px;
-      flex:0 0 32px;
-    }
+    
     .float-color-pill{
       width:36px;
       height:36px;
@@ -4704,9 +4309,7 @@
       padding:7px 13px;
       background:#2A2A2A;
     }
-    .float-add-link{
-      font-size:14.5px;
-    }
+    
     .float-add-send{
       flex:0 0 44px;
       width:44px;
@@ -5234,28 +4837,9 @@
     text-overflow:ellipsis;
     min-width:0;
   }
-  .batch-top-links{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    flex:0 0 auto;
-  }
-  .batch-link-btn{
-    background:none;
-    border:none;
-    color:var(--accent);
-    font-family:var(--sans);
-    font-size:12px;
-    font-weight:600;
-    cursor:pointer;
-    padding:2px 0;
-    border-radius:6px;
-    white-space:nowrap;
-  }
-  .batch-link-btn:hover{
-    background:none;
-    filter:brightness(1.12);
-  }
+  
+  
+  
   .batch-actions{
     display:flex;
     align-items:center;
@@ -5323,13 +4907,8 @@
     .batch-count{
       font-size:14px;
     }
-    .batch-top-links{
-      gap:14px;
-    }
-    .batch-link-btn{
-      font-size:14px;
-      padding:2px 0;
-    }
+    
+    
     .batch-act-btn{
       width:40px;
       height:40px;
@@ -5346,10 +4925,8 @@
     .batch-act-btn:last-child{
       margin-right:-11px;
     }
-    :root[data-text-size="large"] .batch-count,
-    :root[data-text-size="large"] .batch-link-btn{ font-size:15px; }
-    :root[data-text-size="xlarge"] .batch-count,
-    :root[data-text-size="xlarge"] .batch-link-btn{ font-size:16px; }
+    :root[data-text-size="large"] .batch-count{ font-size:15px; }
+    :root[data-text-size="xlarge"] .batch-count{ font-size:16px; }
   }
 
 
@@ -5486,6 +5063,218 @@
   }
 
 
+
+  /* ---------- Correctifs z-index, compteurs Dossiers & transitions douces style NextUp (v54) ---------- */
+  :root{
+    --ease-out:cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Hiérarchie z-index unifiée et sans chevauchement */
+  .link-pill{ z-index:60; }
+  .dd-pop{ z-index:70; }
+  .wikilink-pop{ z-index:75; }
+  .modal-backdrop{ z-index:80; }
+  .modal-backdrop.float-add-overlay{ z-index:95; }
+  .modal-backdrop.confirm-backdrop{ z-index:110; }
+  .app-scroll-thumb{ z-index:115; }
+  .toast{ z-index:120; }
+  .img-lightbox{ z-index:130; }
+
+  /* Compteurs dans la fenêtre Dossiers alignés exactement comme dans Étiquettes */
+  .manage-swipe-wrap > .manage-row .manage-tag-count{
+    margin-left:auto;
+    min-width:26px;
+    text-align:center;
+  }
+
+  /* Animations d'ouverture & fermeture douces (modales, tiroirs, feuilles flottantes, popups) */
+  @keyframes modalFadeIn{
+    from{ opacity:0; }
+    to{ opacity:1; }
+  }
+  @keyframes modalFadeOut{
+    from{ opacity:1; }
+    to{ opacity:0; }
+  }
+  @keyframes modalBoxIn{
+    from{ opacity:0; transform:translateY(12px) scale(.972); }
+    to{ opacity:1; transform:none; }
+  }
+  @keyframes modalBoxOut{
+    from{ opacity:1; transform:none; }
+    to{ opacity:0; transform:translateY(8px) scale(.978); }
+  }
+  @keyframes sheetSlideUp{
+    from{ opacity:.55; transform:translateY(34px); }
+    to{ opacity:1; transform:none; }
+  }
+  @keyframes sheetSlideDown{
+    from{ opacity:1; transform:none; }
+    to{ opacity:0; transform:translateY(28px); }
+  }
+  @keyframes panelFadeIn{
+    from{ opacity:0; transform:translateY(5px); }
+    to{ opacity:1; transform:none; }
+  }
+  @keyframes lightboxImgIn{
+    from{ opacity:0; transform:scale(.95); }
+    to{ opacity:1; transform:none; }
+  }
+
+  .modal-backdrop{
+    animation:modalFadeIn .2s var(--ease-out);
+  }
+  .modal-backdrop .modal-box{
+    animation:modalBoxIn .24s var(--ease-out);
+  }
+  .modal-backdrop.is-closing{
+    animation:modalFadeOut .16s ease forwards;
+    pointer-events:none;
+  }
+  .modal-backdrop.is-closing .modal-box{
+    animation:modalBoxOut .16s ease forwards;
+  }
+
+  .modal-backdrop.float-add-overlay{
+    animation:modalFadeIn .18s var(--ease-out);
+  }
+  .modal-backdrop.float-add-overlay .float-add-sheet{
+    animation:modalBoxIn .22s var(--ease-out);
+  }
+  .modal-backdrop.float-add-overlay.is-closing{
+    animation:modalFadeOut .16s ease forwards;
+  }
+  .modal-backdrop.float-add-overlay.is-closing .float-add-sheet{
+    animation:modalBoxOut .15s ease forwards;
+  }
+
+  .img-lightbox{
+    animation:modalFadeIn .2s var(--ease-out);
+  }
+  .img-lightbox img{
+    animation:lightboxImgIn .24s var(--ease-out);
+  }
+  .img-lightbox.is-closing{
+    animation:modalFadeOut .16s ease forwards;
+    pointer-events:none;
+  }
+  .img-lightbox.is-closing img{
+    animation:modalBoxOut .16s ease forwards;
+  }
+
+  .dd-pop,
+  .wikilink-pop{
+    animation:dd-in .15s var(--ease-out);
+  }
+  .settings-panel.active,
+  .find-bar.show{
+    animation:panelFadeIn .18s var(--ease-out);
+  }
+  .batch-bar.show{
+    animation:modalBoxIn .22s var(--ease-out);
+  }
+  .link-pill{
+    transition:opacity .2s var(--ease-out), transform .22s var(--ease-out), bottom .16s var(--ease-out);
+  }
+  .toast{
+    transition:opacity .22s var(--ease-out), transform .24s var(--ease-out);
+  }
+
+  /* Micro-transitions tactiles douces sur les éléments interactifs */
+  .folder-item,
+  .note-card,
+  .tb-btn,
+  .dd-btn,
+  .dd-opt,
+  .hdr-icon-btn,
+  .editor-more-btn,
+  .editor-tags-btn,
+  .editor-undo-btn,
+  .back-btn{
+    transition:background .16s var(--ease-out), color .16s var(--ease-out), border-color .16s var(--ease-out), transform .14s var(--ease-out), opacity .16s var(--ease-out);
+  }
+  .hdr-icon-btn:active,
+  .tb-btn:active,
+  .editor-more-btn:active,
+  .editor-tags-btn:active,
+  .editor-undo-btn:active,
+  .back-btn:active,
+  .batch-act-btn:active,
+  .manage-add-btn:active,
+  .manage-close-btn:active,
+  .nm-close:active,
+  .nm-tile:active,
+  .float-add-send:active:not(:disabled),
+  .float-tag-pill:active{
+    transform:scale(.95);
+  }
+
+  /* Navigation 3 écrans sur smartphone : glissement fluide + léger effet de profondeur */
+  @media (max-width: 899px){
+    .pane-folders{
+      transition:transform .28s var(--ease-out), opacity .28s var(--ease-out);
+    }
+    body[data-screen="notes"] .pane-folders,
+    body[data-screen="editor"] .pane-folders{
+      transform:translateX(-14%);
+      opacity:.65;
+      pointer-events:none;
+    }
+    .pane-list,
+    .pane-editor{
+      box-shadow:-10px 0 28px rgba(0,0,0,.38);
+      transition:transform .28s var(--ease-out), opacity .28s var(--ease-out), visibility 0s linear .28s;
+    }
+    body[data-screen="notes"] .pane-list{
+      transform:translateX(0);
+      opacity:1;
+      pointer-events:auto;
+      visibility:visible;
+      transition:transform .28s var(--ease-out), opacity .28s var(--ease-out), visibility 0s;
+    }
+    body[data-screen="notes"] .pane-editor{
+      transform:translateX(100%);
+      pointer-events:none;
+      visibility:hidden;
+    }
+    body[data-screen="editor"] .pane-list{
+      transform:translateX(-14%);
+      opacity:.65;
+      pointer-events:none;
+      visibility:visible;
+      transition:transform .28s var(--ease-out), opacity .28s var(--ease-out), visibility 0s;
+    }
+    body[data-screen="editor"] .pane-editor{
+      transform:translateX(0);
+      opacity:1;
+      pointer-events:auto;
+      visibility:visible;
+      transition:transform .28s var(--ease-out), opacity .28s var(--ease-out), visibility 0s;
+    }
+
+    /* Feuilles basses (menu ⋮ et fenêtres flottantes) : glissement doux entrée / sortie */
+    .modal-backdrop.note-menu-backdrop .note-menu-box{
+      animation:sheetSlideUp .26s var(--ease-out);
+    }
+    .modal-backdrop.note-menu-backdrop.is-closing .note-menu-box{
+      animation:sheetSlideDown .16s ease forwards;
+    }
+    .modal-backdrop.float-add-overlay .float-add-sheet{
+      animation:sheetSlideUp .24s var(--ease-out);
+    }
+    .modal-backdrop.float-add-overlay.is-closing .float-add-sheet{
+      animation:sheetSlideDown .16s ease forwards;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:.01ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.01ms !important;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -5499,7 +5288,6 @@
         <button class="hdr-icon-btn hdr-icon-primary quick-note-mobile" id="quickNewNoteBtn" type="button" aria-label="Nouvelle note" title="Nouvelle note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.6 4.6a2.2 2.2 0 0 1 3.1 3.1L8.8 18.4l-4.2 1.1 1.1-4.2L16.6 4.6Z"/><path d="M14.4 6.8l3 3"/><path d="M13.5 19.5h6"/></svg></button>
       </div>
     </div>
-    <div class="new-folder-row" id="newFolderRow"></div>
     <div class="folder-list" id="folderList"></div>
     <div class="folders-spacer"></div>
     <div class="storage-note" id="storageNote" title="Cliquer pour synchroniser ou configurer Google Drive"></div>
@@ -5828,19 +5616,44 @@
 
   function uid(){ return 'id-' + Math.random().toString(36).slice(2) + Date.now().toString(36); }
 
+  const CLOSE_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+
+  function getUserTemplates(){
+    return templates.filter(t => t && t.id !== TAGS_META_ID);
+  }
+
+  function hasOpenModal(){
+    return !!document.querySelector('.modal-backdrop:not(.is-closing)');
+  }
+
+  function dismissModal(m, immediate){
+    if(!m || !m.parentNode || m.dataset.closing === '1') return;
+    m.dataset.closing = '1';
+    if(m.id) m.removeAttribute('id');
+    if(immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      m.remove();
+      return;
+    }
+    m.classList.add('is-closing');
+    setTimeout(() => { if(m.parentNode) m.remove(); }, 180);
+  }
+
   function closeTopModal(){
-    const modals = document.querySelectorAll('.modal-backdrop');
+    const modals = document.querySelectorAll('.modal-backdrop:not(.is-closing)');
     if(!modals.length) return false;
     const top = modals[modals.length - 1];
-    if(top.id === 'manageFoldersModal'){ expandedColorFolderId = null; editingManageFolderId = null; }
-    if(top.id === 'manageTagsModal') editingManageTagKey = null;
-    top.remove();
+    const id = top.id;
+    const fromBatch = top.dataset.fromBatch === '1';
+    if(id === 'manageFoldersModal'){ expandedColorFolderId = null; editingManageFolderId = null; }
+    if(id === 'manageTagsModal') editingManageTagKey = null;
+    dismissModal(top);
+    if(id === 'tagsModal' && fromBatch) exitSelectionMode();
     return true;
   }
 
   function showConfirm(message, confirmLabel, onConfirm){
     const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop';
+    backdrop.className = 'modal-backdrop confirm-backdrop';
     backdrop.innerHTML = `<div class="modal-box confirm-box"><p></p><div class="modal-actions">
       <button class="modal-btn cancel" type="button">Annuler</button>
       <button class="modal-btn danger" type="button"></button>
@@ -5848,7 +5661,7 @@
     backdrop.querySelector('p').textContent = message;
     backdrop.querySelector('.danger').textContent = confirmLabel;
     document.body.appendChild(backdrop);
-    function close(){ backdrop.remove(); }
+    function close(){ dismissModal(backdrop); }
     backdrop.addEventListener('click', (e) => { if(e.target === backdrop) close(); });
     backdrop.querySelector('.cancel').addEventListener('click', close);
     backdrop.querySelector('.danger').addEventListener('click', () => { close(); onConfirm(); });
@@ -5860,7 +5673,7 @@
   function openManageFoldersModal(){
     if(document.getElementById('manageFoldersModal')) return;
     const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    const closeSvg = CLOSE_ICON_SVG;
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'manageFoldersModal';
@@ -5903,7 +5716,7 @@
 
   function closeManageModal(){
     const m = document.getElementById('manageFoldersModal');
-    if(m) m.remove();
+    if(m) dismissModal(m);
     expandedColorFolderId = null;
     editingManageFolderId = null;
   }
@@ -5911,7 +5724,7 @@
   function openManageTagsModal(){
     if(document.getElementById('manageTagsModal')) return;
     const plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
-    const closeSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    const closeSvg = CLOSE_ICON_SVG;
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'manageTagsModal';
@@ -5957,13 +5770,13 @@
 
   function closeManageTagsModal(){
     const m = document.getElementById('manageTagsModal');
-    if(m) m.remove();
+    if(m) dismissModal(m);
     editingManageTagKey = null;
   }
 
   function closeSettingsModal(){
     const m = document.getElementById('settingsModal');
-    if(m) m.remove();
+    if(m) dismissModal(m);
   }
 
   function openSettingsModal(initialTab){
@@ -6266,12 +6079,11 @@
         id: n.id, title: n.title || '', content: n.content || '', folderId: n.folderId || null,
         tags: getNoteTags(n),
         pinned: !!n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: !!n.trashed, trashedAt: n.trashedAt || 0,
-        hideChecked: !!n.hideChecked,
         ...(Array.isArray(n.versions) && n.versions.length ? { versions: n.versions.slice(0, 3) } : {}),
         ...(typeof n.order === 'number' ? { order: n.order } : {}),
         createdAt: n.createdAt || 0, updatedAt: n.updatedAt || n.createdAt || 0, syncAt: n.syncAt || n.updatedAt || n.createdAt || 0
       })),
-      templates: templates.filter(t => t && t.id !== TAGS_META_ID).map(t => ({
+      templates: getUserTemplates().map(t => ({
         id: t.id, name: t.name || 'Modèle', title: t.title || '', content: t.content || '',
         tags: getNoteTags(t),
         createdAt: t.createdAt || 0, updatedAt: t.updatedAt || t.createdAt || 0, syncAt: t.syncAt || t.updatedAt || t.createdAt || 0
@@ -6464,6 +6276,7 @@
 
       updateSyncIndicators();
       flushPendingMediaUploads();
+      flushPendingMediaDeletes();
       return { ok: true };
     }catch(err){
       syncState = 'error';
@@ -6509,12 +6322,22 @@
     s.classList.toggle('error', !!isError);
   }
 
-  function openBackupModal(){
-    openSettingsModal('backup');
+  async function resolveMediaDataUrl(mediaId){
+    if(!mediaId) return null;
+    if(mediaBlobUrlCache.has(mediaId)) return mediaBlobUrlCache.get(mediaId);
+    const rec = await idbGetMedia(mediaId);
+    if(rec && rec.dataUrl) return rec.dataUrl;
+    if(isSyncConfigured() && navigator.onLine){
+      return await fetchMediaFromDrive(mediaId);
+    }
+    return null;
   }
 
-  function closeBackupModal(){
-    closeSettingsModal();
+  function base64ToUint8Array(b64){
+    const bin = atob(b64);
+    const bytes = new Uint8Array(bin.length);
+    for(let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
   }
 
   async function exportBackup(){
@@ -6523,14 +6346,26 @@
     if(btn) btn.disabled = true;
     setBackupStatus('Préparation du fichier…');
     try{
+      const mediaIdSet = new Set();
+      notes.forEach(n => extractNoteMediaIds(n).forEach(id => mediaIdSet.add(id)));
+      getUserTemplates().forEach(t => extractMediaIdsFromHtml(t.content || '').forEach(id => mediaIdSet.add(id)));
+      const mediaItems = [];
+      for(const mid of mediaIdSet){
+        const dataUrl = await resolveMediaDataUrl(mid);
+        if(dataUrl){
+          const parts = dataUrlToParts(dataUrl);
+          mediaItems.push({ id: mid, mimeType: (parts && parts.mimeType) || 'image/webp', dataUrl });
+        }
+      }
       const payload = {
-        app: 'Carnet',
-        version: 1,
+        app: 'Notes',
+        version: 2,
         exportedAt: new Date().toISOString(),
         folders: folders.map(f => ({ id: f.id, name: f.name, color: f.color, icon: f.icon, order: f.order, createdAt: f.createdAt })),
-        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, tags: getNoteTags(n), pinned: n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: n.trashed, trashedAt: n.trashedAt, hideChecked: n.hideChecked, ...(Array.isArray(n.versions) && n.versions.length ? { versions: n.versions.slice(0, 3) } : {}), ...(typeof n.order === 'number' ? { order: n.order } : {}), createdAt: n.createdAt, updatedAt: n.updatedAt })),
-        templates: templates.filter(t => t && t.id !== TAGS_META_ID).map(t => ({ id: t.id, name: t.name, title: t.title, content: t.content, tags: getNoteTags(t), createdAt: t.createdAt, updatedAt: t.updatedAt })),
-        savedTags: savedTags.map((t, i) => ({ name: t.name, order: typeof t.order === 'number' ? t.order : i, createdAt: t.createdAt || 0, updatedAt: t.updatedAt || 0 }))
+        notes: notes.map(n => ({ id: n.id, title: n.title, content: n.content, folderId: n.folderId, tags: getNoteTags(n), pinned: n.pinned, archived: !!n.archived, archivedAt: n.archivedAt || 0, trashed: n.trashed, trashedAt: n.trashedAt, ...(Array.isArray(n.versions) && n.versions.length ? { versions: n.versions.slice(0, 3) } : {}), ...(typeof n.order === 'number' ? { order: n.order } : {}), createdAt: n.createdAt, updatedAt: n.updatedAt })),
+        templates: getUserTemplates().map(t => ({ id: t.id, name: t.name, title: t.title, content: t.content, tags: getNoteTags(t), createdAt: t.createdAt, updatedAt: t.updatedAt })),
+        savedTags: savedTags.map((t, i) => ({ name: t.name, order: typeof t.order === 'number' ? t.order : i, createdAt: t.createdAt || 0, updatedAt: t.updatedAt || 0 })),
+        ...(mediaItems.length ? { media: mediaItems } : {})
       };
       const json = JSON.stringify(payload, null, 2);
       const filename = `notes-sauvegarde-${dateStamp()}.json`;
@@ -6540,7 +6375,9 @@
       a.href = url; a.download = filename;
       document.body.appendChild(a); a.click(); a.remove();
       URL.revokeObjectURL(url);
-      setBackupStatus('Sauvegarde enregistrée.');
+      setBackupStatus(mediaItems.length
+        ? `Sauvegarde enregistrée (${mediaItems.length} image${mediaItems.length > 1 ? 's' : ''} incluse${mediaItems.length > 1 ? 's' : ''}).`
+        : 'Sauvegarde enregistrée.');
     }catch(e){
       setBackupStatus('La sauvegarde a échoué.', true);
     }finally{
@@ -6568,7 +6405,8 @@
     return m[1] + markerStart + m[2] + markerEnd + m[3];
   }
 
-  function nodeToMarkdown(node, listDepth){
+  function nodeToMarkdown(node, listDepth, mediaPrefix){
+    const mPref = mediaPrefix || 'media/';
     if(!node) return '';
     if(node.nodeType === 3){
       return node.nodeValue.replace(/\u200B/g, '').replace(/\u00A0/g, ' ');
@@ -6579,30 +6417,30 @@
     if(node.classList && node.classList.contains('check-item')){
       const checked = node.dataset.checked === 'true';
       const textEl = node.querySelector('.check-text');
-      const inner = textEl ? childrenToMarkdown(textEl, listDepth).replace(/\n+/g, ' ').trim() : '';
+      const inner = textEl ? childrenToMarkdown(textEl, listDepth, mPref).replace(/\n+/g, ' ').trim() : '';
       return `- [${checked ? 'x' : ' '}] ${inner}\n`;
     }
     if(tag === 'BR') return '\n';
     if(tag === 'HR') return '\n---\n\n';
-    if(tag === 'B' || tag === 'STRONG') return wrapInline('**', '**', childrenToMarkdown(node, listDepth));
-    if(tag === 'I' || tag === 'EM') return wrapInline('*', '*', childrenToMarkdown(node, listDepth));
-    if(tag === 'U') return wrapInline('<u>', '</u>', childrenToMarkdown(node, listDepth));
-    if(tag === 'S' || tag === 'STRIKE' || tag === 'DEL') return wrapInline('~~', '~~', childrenToMarkdown(node, listDepth));
-    if(tag === 'SPAN' && node.style && (node.style.textDecoration || node.style.textDecorationLine || '').includes('line-through')) return wrapInline('~~', '~~', childrenToMarkdown(node, listDepth));
-    if(tag === 'CODE') return wrapInline('`', '`', childrenToMarkdown(node, listDepth));
+    if(tag === 'B' || tag === 'STRONG') return wrapInline('**', '**', childrenToMarkdown(node, listDepth, mPref));
+    if(tag === 'I' || tag === 'EM') return wrapInline('*', '*', childrenToMarkdown(node, listDepth, mPref));
+    if(tag === 'U') return wrapInline('<u>', '</u>', childrenToMarkdown(node, listDepth, mPref));
+    if(tag === 'S' || tag === 'STRIKE' || tag === 'DEL') return wrapInline('~~', '~~', childrenToMarkdown(node, listDepth, mPref));
+    if(tag === 'SPAN' && node.style && (node.style.textDecoration || node.style.textDecorationLine || '').includes('line-through')) return wrapInline('~~', '~~', childrenToMarkdown(node, listDepth, mPref));
+    if(tag === 'CODE') return wrapInline('`', '`', childrenToMarkdown(node, listDepth, mPref));
     if(node.classList && node.classList.contains('note-img-wrap')){
       const img = node.querySelector('img');
       const mid = (node.dataset && node.dataset.mediaId) || (img && img.dataset && img.dataset.mediaId) || '';
       const alt = (img && img.getAttribute('alt')) || 'Image';
-      return mid ? `\n![${alt}](media/${mid})\n` : '\n![Image]()\n';
+      return mid ? `\n![${alt}](${mPref}${mid})\n` : '\n![Image]()\n';
     }
     if(tag === 'IMG'){
       const mid = (node.dataset && node.dataset.mediaId) || '';
       const alt = node.getAttribute('alt') || 'Image';
-      return mid ? `![${alt}](media/${mid})` : `![${alt}]()`;
+      return mid ? `![${alt}](${mPref}${mid})` : `![${alt}]()`;
     }
     if(tag === 'A'){
-      const label = childrenToMarkdown(node, listDepth).trim();
+      const label = childrenToMarkdown(node, listDepth, mPref).trim();
       if(node.dataset && node.dataset.noteLink){
         return `[[${label || 'Note'}]]`;
       }
@@ -6612,7 +6450,7 @@
     }
     if(/^H[1-6]$/.test(tag)){
       const level = Number(tag[1]);
-      const inner = childrenToMarkdown(node, listDepth).replace(/\n+/g, ' ').trim();
+      const inner = childrenToMarkdown(node, listDepth, mPref).replace(/\n+/g, ' ').trim();
       return inner ? `\n${'#'.repeat(level)} ${inner}\n\n` : '';
     }
     if(tag === 'UL' || tag === 'OL'){
@@ -6626,9 +6464,9 @@
           let subLists = '';
           Array.from(child.childNodes).forEach((cn) => {
             if(cn.nodeType === 1 && (cn.tagName === 'UL' || cn.tagName === 'OL')){
-              subLists += nodeToMarkdown(cn, listDepth + 1);
+              subLists += nodeToMarkdown(cn, listDepth + 1, mPref);
             } else {
-              liText += nodeToMarkdown(cn, listDepth);
+              liText += nodeToMarkdown(cn, listDepth, mPref);
             }
           });
           liText = liText.replace(/\n+$/g, '').replace(/\n/g, '\n' + indent + '  ').trim();
@@ -6638,25 +6476,25 @@
       return (listDepth === 0 ? '\n' : '') + out + (listDepth === 0 ? '\n' : '');
     }
     if(tag === 'P' || tag === 'DIV'){
-      const inner = childrenToMarkdown(node, listDepth).replace(/^\n+|\n+$/g, '');
+      const inner = childrenToMarkdown(node, listDepth, mPref).replace(/^\n+|\n+$/g, '');
       if(!inner) return '\n';
       return inner + '\n';
     }
-    return childrenToMarkdown(node, listDepth);
+    return childrenToMarkdown(node, listDepth, mPref);
   }
 
-  function childrenToMarkdown(elNode, listDepth){
+  function childrenToMarkdown(elNode, listDepth, mediaPrefix){
     let out = '';
     Array.from(elNode.childNodes).forEach((c) => {
-      out += nodeToMarkdown(c, listDepth);
+      out += nodeToMarkdown(c, listDepth, mediaPrefix);
     });
     return out;
   }
 
-  function htmlToMarkdown(htmlStr){
+  function htmlToMarkdown(htmlStr, mediaPrefix){
     const div = document.createElement('div');
     div.innerHTML = htmlStr || '';
-    const raw = childrenToMarkdown(div, 0);
+    const raw = childrenToMarkdown(div, 0, mediaPrefix);
     return raw
       .replace(/\r\n/g, '\n')
       .replace(/[ \t]+\n/g, '\n')
@@ -6664,7 +6502,7 @@
       .trim();
   }
 
-  function noteToMarkdown(n){
+  function noteToMarkdown(n, mediaPrefix){
     const title = (n.title || '').trim() || 'Sans titre';
     const folder = n.folderId ? folders.find(f => f.id === n.folderId) : null;
     const fm = ['---', `title: ${yamlQuote(title)}`];
@@ -6677,7 +6515,7 @@
     if(n.createdAt) fm.push(`created: ${new Date(n.createdAt).toISOString()}`);
     if(n.updatedAt) fm.push(`updated: ${new Date(n.updatedAt).toISOString()}`);
     fm.push('---');
-    const body = htmlToMarkdown(n.content || '');
+    const body = htmlToMarkdown(n.content || '', mediaPrefix);
     return `${fm.join('\n')}\n\n# ${title}\n${body ? '\n' + body + '\n' : ''}`;
   }
 
@@ -6716,7 +6554,7 @@
 
     entries.forEach((entry) => {
       const nameBytes = enc.encode(entry.path);
-      const dataBytes = enc.encode(entry.content);
+      const dataBytes = entry.bytes instanceof Uint8Array ? entry.bytes : enc.encode(entry.content || '');
       const crc = crc32(dataBytes);
       const { dosTime, dosDate } = dosDateTime(entry.mtime);
 
@@ -6808,6 +6646,7 @@
       }
       const usedPaths = new Set();
       const entries = [];
+      const mediaIdSet = new Set();
       notes.forEach((n) => {
         let dir = '';
         if(n.trashed){
@@ -6827,16 +6666,33 @@
           path = `${dir}${base} (${counter++}).md`;
         }
         usedPaths.add(path.toLowerCase());
+        extractMediaIdsFromHtml(n.content || '').forEach(id => mediaIdSet.add(id));
         entries.push({
           path,
-          content: noteToMarkdown(n),
+          content: noteToMarkdown(n, '../media/'),
           mtime: n.updatedAt || n.createdAt || Date.now()
         });
       });
 
+      const noteCount = entries.length;
+      let imgCount = 0;
+      const now = Date.now();
+      for(const mid of mediaIdSet){
+        const dataUrl = await resolveMediaDataUrl(mid);
+        const parts = dataUrl ? dataUrlToParts(dataUrl) : null;
+        if(parts && parts.base64){
+          entries.push({
+            path: `media/${mid}`,
+            bytes: base64ToUint8Array(parts.base64),
+            mtime: now
+          });
+          imgCount++;
+        }
+      }
+
       const blob = buildZipBlob(entries);
       triggerBlobDownload(blob, `notes-markdown-${dateStamp()}.zip`);
-      setBackupStatus(`${entries.length} note${entries.length > 1 ? 's' : ''} exportée${entries.length > 1 ? 's' : ''} en Markdown (.zip).`);
+      setBackupStatus(`${noteCount} note${noteCount > 1 ? 's' : ''}${imgCount ? ` et ${imgCount} image${imgCount > 1 ? 's' : ''}` : ''} exportée${noteCount > 1 ? 's' : ''} en Markdown (.zip).`);
     }catch(e){
       setBackupStatus('L’export Markdown a échoué.', true);
     }finally{
@@ -6858,7 +6714,7 @@
           setBackupStatus('Ce fichier ne ressemble pas à une sauvegarde Notes.', true);
           return;
         }
-        closeBackupModal();
+        closeSettingsModal();
         showConfirm(
           `Importer ce fichier remplacera toutes tes notes et dossiers actuels par son contenu (${data.notes.length} note(s), ${data.folders.length} dossier(s)). Continuer ?`,
           'Importer',
@@ -6909,6 +6765,13 @@
     }
     syncSavedTagsWithUsage();
     folders.sort((a,b) => (a.order ?? a.createdAt ?? 0) - (b.order ?? b.createdAt ?? 0));
+    if(Array.isArray(data.media)){
+      for(const m of data.media){
+        if(!m || !m.id || !m.dataUrl) continue;
+        mediaBlobUrlCache.set(m.id, m.dataUrl);
+        await idbPutMedia({ id: m.id, mimeType: m.mimeType || 'image/webp', dataUrl: m.dataUrl, pendingUpload: isSyncConfigured(), updatedAt: now });
+      }
+    }
     localRevision++;
     closeEditor();
     saveLocal();
@@ -7209,6 +7072,8 @@
     }
     folders.forEach((f) => {
       const isEditing = editingManageFolderId === f.id;
+      const activeCount = notes.filter(n => n.folderId === f.id && !n.trashed && !n.archived).length;
+      const countTitle = activeCount ? `${activeCount} note${activeCount > 1 ? 's' : ''}` : '0 note';
 
       const wrap = document.createElement('div');
       wrap.className = 'manage-swipe-wrap';
@@ -7227,6 +7092,7 @@
           <div class="manage-row-main">
             <button class="manage-color-dot" type="button" data-act="color" style="background:${f.color}" title="Changer la couleur" aria-label="Changer la couleur"></button>
             <input class="manage-name-input" data-act="name" type="search" value="${escapeHtml(f.name)}" maxlength="50" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Renommer le dossier">
+            <span class="manage-tag-count" title="${escapeHtml(countTitle)}">${activeCount}</span>
           </div>`;
 
         const nameInput = row.querySelector('[data-act="name"]');
@@ -7263,6 +7129,7 @@
             <button class="manage-folder-open" type="button" data-act="folder-open" title="Ouvrir le dossier ${escapeHtml(f.name)}">
               <span class="manage-folder-name">${escapeHtml(f.name)}</span>
             </button>
+            <span class="manage-tag-count" title="${escapeHtml(countTitle)}">${activeCount}</span>
           </div>
           ${expandedColorFolderId === f.id ? `<div class="color-palette">${FOLDER_COLORS.map(c => `<button class="color-swatch${c === f.color ? ' is-selected' : ''}" type="button" data-color="${c}" style="background:${c}" aria-label="Couleur ${c}"></button>`).join('')}</div>` : ''}
         `;
@@ -7477,12 +7344,6 @@
     saveLocal();
     renderFolders(); renderFolderSelect(); renderManageList();
     scheduleSync(800);
-  }
-
-  function moveFolder(id, dir){
-    const idx = folders.findIndex(f => f.id === id);
-    if(idx === -1) return;
-    reorderFolder(id, idx + dir);
   }
 
   function deleteFolder(id){
@@ -8034,7 +7895,9 @@
 
   function renderNoteList(){
     const savedScroll = noteItemsEl.scrollTop;
-    listTitleEl.textContent = searchInput.value.trim() ? 'Résultats' : currentFolderName();
+    listTitleEl.textContent = searchInput.value.trim()
+      ? (currentFolderId === 'archives' ? 'Résultats · Archives' : 'Résultats')
+      : currentFolderName();
     const list = visibleNotes();
     if(list.length === 0 && selectionMode){
       exitSelectionMode(true);
@@ -8198,7 +8061,6 @@
     }
     closeFindBar();
     closeWikiLinkPop();
-    closeTagSuggestPop();
     selectedNoteId = id;
     const n = notes.find(n => n.id === id);
     if(!n) return;
@@ -8254,7 +8116,6 @@
     flushPendingSave();
     closeFindBar();
     closeWikiLinkPop();
-    closeTagSuggestPop();
     selectedNoteId = null;
     flushDeferredMediaCleanup();
     if(noteItemsEl){
@@ -8945,7 +8806,7 @@
       try{ history.pushState({ screen: document.body.getAttribute('data-screen') || 'folders' }, '', location.pathname + location.search); }catch(e){}
       return;
     }
-    if(closeImageLightbox() || closeTagSuggestPop() || closeWikiLinkPop() || closeTopModal()){
+    if(closeImageLightbox() || closeWikiLinkPop() || closeTopModal()){
       try{ history.pushState({ screen: document.body.getAttribute('data-screen') || 'folders' }, '', location.pathname + location.search); }catch(e){}
       return;
     }
@@ -9048,7 +8909,7 @@
     function submit(){
       const name = inp.value.trim();
       if(!name){ inp.focus(); return; }
-      overlay.remove();
+      dismissModal(overlay);
       createFolder(name, selectedColor);
       showToast(`Dossier « ${name} » créé`);
     }
@@ -9060,7 +8921,7 @@
     sendBtn.addEventListener('click', submit);
     overlay.addEventListener('click', (e) => {
       if(e.target === overlay){
-        overlay.remove();
+        dismissModal(overlay);
         return;
       }
       const cBtn = e.target.closest('[data-fcolor]');
@@ -9078,9 +8939,6 @@
     requestAnimationFrame(() => { if(inp) inp.focus(); });
   }
 
-  function openNewFolderInput(){
-    openCreateFolderSheet();
-  }
   document.getElementById('newFolderBtn').addEventListener('click', openCreateFolderSheet);
 
   function syncSearchClearBtn(){
@@ -9306,11 +9164,10 @@
 
   /* ---------------- menu d'une note (déplacer, épingler, corbeille) ---------------- */
   let suppressClick = false;
-  let menuOpenedAt = 0;
 
   function closeNoteMenu(){
     const m = document.getElementById('noteMenu');
-    if(m) m.remove();
+    if(m) dismissModal(m);
   }
 
   function renderNoteMenu(backdrop, id){
@@ -9326,7 +9183,7 @@
 
     const targets = [{ id:'', name:'Sans dossier', color:null }].concat(folders.map(f => ({ id:f.id, name:f.name, color:f.color })));
     const current = n.folderId || '';
-    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
+    const closeSvg = CLOSE_ICON_SVG;
     const tick = '<svg class="menu-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
     const folderIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 4.8A1.7 1.7 0 0 1 4.3 3.1h3.5l1.6 1.8h6.3a1.7 1.7 0 0 1 1.7 1.7v8.6a1.7 1.7 0 0 1-1.7 1.7H4.3a1.7 1.7 0 0 1-1.7-1.7V4.8Z"/></svg></span>';
     const starTileSvg = `<svg viewBox="0 0 20 20" fill="${n.pinned ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10.00 3.00 L12.00 7.98 L17.36 8.35 L13.24 11.79 L14.55 17.00 L10.00 14.14 L5.45 17.00 L6.76 11.79 L2.64 8.35 L8.00 7.98 Z"/></svg>`;
@@ -9431,7 +9288,6 @@
     if(document.getElementById('noteMenu')) return;
     const n = notes.find(x => x.id === id);
     if(!n || n.trashed) return;
-    menuOpenedAt = Date.now();
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop note-menu-backdrop';
     backdrop.id = 'noteMenu';
@@ -9439,6 +9295,7 @@
     renderNoteMenu(backdrop, id);
     document.body.appendChild(backdrop);
     backdrop.addEventListener('click', (e) => {
+      if(e.target === backdrop){ closeNoteMenu(); return; }
       const btn = e.target.closest('button[data-folder], button[data-act]');
       if(!btn) return;
       const curNote = notes.find(x => x.id === id);
@@ -9659,7 +9516,6 @@
   document.addEventListener('keydown', (e) => {
     if(e.key === 'Escape'){
       if(closeImageLightbox()) return;
-      if(closeTagSuggestPop()) return;
       if(closeWikiLinkPop()) return;
       if(ddPop){ closeDd(); return; }
       if(closeTopModal()) return;
@@ -9674,14 +9530,29 @@
       return;
     }
     const mod = e.ctrlKey || e.metaKey;
-    if(mod && !e.shiftKey && e.key.toLowerCase() === 'f'){
-      if(selectedNoteId && !document.querySelector('.modal-backdrop')){
+    const key = e.key.toLowerCase();
+    if(mod && (key === 'z' || key === 'y')){
+      if(selectedNoteId && editor.contentEditable !== 'false' && !hasOpenModal() && (document.activeElement === editor || document.activeElement === titleInput)){
+        if(key === 'z' && !e.shiftKey){
+          e.preventDefault();
+          performEditorUndo();
+          return;
+        }
+        if(key === 'y' || (key === 'z' && e.shiftKey)){
+          e.preventDefault();
+          performEditorRedo();
+          return;
+        }
+      }
+    }
+    if(mod && !e.shiftKey && key === 'f'){
+      if(selectedNoteId && !hasOpenModal()){
         e.preventDefault();
         openFindBar();
         return;
       }
     }
-    if(mod && e.key.toLowerCase() === 'k'){
+    if(mod && key === 'k'){
       e.preventDefault();
       if(currentFolderId === 'trash') selectFolder('all');
       else if(narrowMq.matches && document.body.getAttribute('data-screen') !== 'notes'){
@@ -9692,8 +9563,8 @@
       searchInput.select();
       return;
     }
-    if((mod || e.altKey) && !e.shiftKey && e.key.toLowerCase() === 'n'){
-      if(document.querySelector('.modal-backdrop')) return;
+    if((mod || e.altKey) && !e.shiftKey && key === 'n'){
+      if(hasOpenModal()) return;
       e.preventDefault();
       if(currentFolderId === 'trash' || currentFolderId === 'archives') currentFolderId = 'all';
       createNote();
@@ -9849,7 +9720,7 @@
   }
 
   function updateLinkPill(){
-    if(!selectedNoteId || document.querySelector('.modal-backdrop')){
+    if(!selectedNoteId || hasOpenModal()){
       hideLinkPill();
       return;
     }
@@ -10015,7 +9886,10 @@
   window.addEventListener('beforeunload', () => { flushPendingSave({ skipSync: true }); });
   window.addEventListener('online', () => {
     updateSyncIndicators();
-    if(isSyncConfigured()) syncNow({ silent: true });
+    if(isSyncConfigured()){
+      syncNow({ silent: true });
+      flushPendingMediaDeletes();
+    }
   });
   window.addEventListener('offline', () => {
     if(isSyncConfigured()){ syncState = 'offline'; updateSyncIndicators(); }
@@ -10077,7 +9951,7 @@
   }
   document.addEventListener('keydown', (e) => {
     if(e.altKey && !e.ctrlKey && !e.metaKey && e.key.toLowerCase() === 'f'){
-      if(!narrowMq.matches && selectedNoteId && !document.querySelector('.modal-backdrop')){
+      if(!narrowMq.matches && selectedNoteId && !hasOpenModal()){
         e.preventDefault();
         setFocusMode(!focusMode);
       }
@@ -10139,7 +10013,7 @@
 
   /* ---------------- barres de défilement auto-masquantes sur PC ---------------- */
   (function initAutoHideScrollbars(){
-    const SB_SEL = '.page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .tag-suggest-pop, .float-add-pills.wrap-pills';
+    const SB_SEL = '.page-wrap, .note-items, .pane-folders, .menu-list, .dd-pop, .manage-list, .settings-content, .nm-body, .sub-modal-body, .wikilink-pop, .float-add-pills.wrap-pills';
     const HIDE_DELAY_MS = 700;
 
     const thumb = document.createElement('div');
@@ -10347,42 +10221,44 @@
 
   function scheduleUndoSnapshot(){
     clearTimeout(undoSnapTimer);
-    undoSnapTimer = setTimeout(pushUndoSnapshotNow, 450);
+    undoSnapTimer = setTimeout(pushUndoSnapshotNow, 350);
   }
 
   function applyUndoSnapshot(snap){
     if(!snap || !selectedNoteId) return;
+    const wasInEditor = document.activeElement === editor;
     closeFindBar();
     closeWikiLinkPop();
     titleInput.value = snap.title || '';
     autoSizeTitle();
     editor.innerHTML = snap.content || '';
     hydrateEditorImages(editor);
+    if(wasInEditor) placeCaretAtEnd(editor);
     refreshToolbarState();
     scheduleSave();
     updateUndoButtons();
   }
 
-  if(undoBtnEl){
-    undoBtnEl.addEventListener('click', () => {
-      if(!selectedNoteId || editor.contentEditable === 'false') return;
-      clearTimeout(undoSnapTimer);
-      pushUndoSnapshotNow();
-      if(editorUndo.idx > 0){
-        editorUndo.idx -= 1;
-        applyUndoSnapshot(editorUndo.stack[editorUndo.idx]);
-      }
-    });
+  function performEditorUndo(){
+    if(!selectedNoteId || editor.contentEditable === 'false') return;
+    clearTimeout(undoSnapTimer);
+    pushUndoSnapshotNow();
+    if(editorUndo.idx > 0){
+      editorUndo.idx -= 1;
+      applyUndoSnapshot(editorUndo.stack[editorUndo.idx]);
+    }
   }
-  if(redoBtnEl){
-    redoBtnEl.addEventListener('click', () => {
-      if(!selectedNoteId || editor.contentEditable === 'false') return;
-      if(editorUndo.idx < editorUndo.stack.length - 1){
-        editorUndo.idx += 1;
-        applyUndoSnapshot(editorUndo.stack[editorUndo.idx]);
-      }
-    });
+
+  function performEditorRedo(){
+    if(!selectedNoteId || editor.contentEditable === 'false') return;
+    if(editorUndo.idx < editorUndo.stack.length - 1){
+      editorUndo.idx += 1;
+      applyUndoSnapshot(editorUndo.stack[editorUndo.idx]);
+    }
   }
+
+  if(undoBtnEl) undoBtnEl.addEventListener('click', performEditorUndo);
+  if(redoBtnEl) redoBtnEl.addEventListener('click', performEditorRedo);
 
   /* --- 2. Recherche à l'intérieur d'une note --- */
   let findMatches = [];
@@ -10510,7 +10386,7 @@
     const n = notes.find(x => x.id === noteId);
     if(!n) return;
     const backdrop = document.createElement('div');
-    backdrop.className = 'modal-backdrop';
+    backdrop.className = 'modal-backdrop confirm-backdrop';
     const defName = (n.title || '').trim() || 'Mon modèle';
     backdrop.innerHTML = `<div class="modal-box confirm-box">
       <p style="margin-bottom:10px; font-weight:600;">Enregistrer comme modèle</p>
@@ -10539,27 +10415,28 @@
       localRevision++;
       saveLocal();
       scheduleSync(800);
-      backdrop.remove();
+      dismissModal(backdrop);
       showToast('Modèle enregistré');
     }
-    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) backdrop.remove(); });
-    backdrop.querySelector('.cancel').addEventListener('click', () => backdrop.remove());
+    backdrop.addEventListener('click', (e) => { if(e.target === backdrop) dismissModal(backdrop); });
+    backdrop.querySelector('.cancel').addEventListener('click', () => dismissModal(backdrop));
     backdrop.querySelector('.primary').addEventListener('click', commit);
     inp.addEventListener('keydown', (e) => { if(e.key === 'Enter'){ e.preventDefault(); commit(); } });
   }
 
   function openTemplatesModal(){
     if(document.getElementById('templatesModal')) return;
-    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
+    const closeSvg = CLOSE_ICON_SVG;
     const trashIco = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V7"/><path d="M6.5 7l.8 12.5a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>';
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'templatesModal';
 
     function renderBody(){
-      const listHtml = templates.length === 0
+      const userTpls = getUserTemplates();
+      const listHtml = userTpls.length === 0
         ? '<div class="manage-empty">Aucun modèle pour l’instant.<br><br>Ouvre le menu <strong>⋮</strong> d’une note puis clique sur <strong>Enregistrer comme modèle</strong> pour créer ton premier modèle réutilisable.</div>'
-        : templates.map(t => {
+        : userTpls.map(t => {
             const preview = plainText(t.content) || 'Modèle vide';
             return `<div class="tpl-row" data-tpl-id="${t.id}">
               <div class="tpl-row-main">
@@ -10582,7 +10459,7 @@
     document.body.appendChild(backdrop);
     backdrop.addEventListener('click', (e) => {
       if(e.target === backdrop || e.target.closest('[data-close-tpl]')){
-        backdrop.remove();
+        dismissModal(backdrop);
         return;
       }
       const delBtn = e.target.closest('[data-del-tpl]');
@@ -10607,7 +10484,7 @@
       if(row){
         const tpl = templates.find(x => x.id === row.dataset.tplId);
         if(tpl){
-          backdrop.remove();
+          dismissModal(backdrop);
           createNote({ title: tpl.title || tpl.name || '', content: tpl.content || '', tags: Array.isArray(tpl.tags) ? tpl.tags : [] });
           setTimeout(() => { titleInput.focus(); }, 60);
           showToast('Note créée depuis le modèle');
@@ -10859,7 +10736,7 @@
   }
 
   function openBatchFolderPicker(ids){
-    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
+    const closeSvg = CLOSE_ICON_SVG;
     const folderIco = '<span class="menu-ico"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.6 4.8A1.7 1.7 0 0 1 4.3 3.1h3.5l1.6 1.8h6.3a1.7 1.7 0 0 1 1.7 1.7v8.6a1.7 1.7 0 0 1-1.7 1.7H4.3a1.7 1.7 0 0 1-1.7-1.7V4.8Z"/></svg></span>';
     const targets = [{ id:'', name:'Sans dossier', color:null }].concat(folders.map(f => ({ id:f.id, name:f.name, color:f.color })));
     const backdrop = document.createElement('div');
@@ -10879,7 +10756,7 @@
     </div>`;
     document.body.appendChild(backdrop);
     backdrop.addEventListener('click', (e) => {
-      if(e.target === backdrop || e.target.closest('[data-act="close"]')){ backdrop.remove(); return; }
+      if(e.target === backdrop || e.target.closest('[data-act="close"]')){ dismissModal(backdrop); return; }
       const btn = e.target.closest('[data-folder]');
       if(!btn) return;
       const dest = btn.dataset.folder || null;
@@ -10890,7 +10767,7 @@
       });
       localRevision++;
       saveLocal();
-      backdrop.remove();
+      dismissModal(backdrop);
       exitSelectionMode(true);
       renderAll();
       scheduleSync(600);
@@ -11025,7 +10902,7 @@
     const n = notes.find(x => x.id === noteId);
     if(!n) return;
     const versions = Array.isArray(n.versions) ? n.versions : [];
-    const closeSvg = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5.2 5.2l9.6 9.6M14.8 5.2l-9.6 9.6"/></svg>';
+    const closeSvg = CLOSE_ICON_SVG;
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop';
     backdrop.id = 'versionsModal';
@@ -11053,7 +10930,7 @@
     document.body.appendChild(backdrop);
 
     backdrop.addEventListener('click', (e) => {
-      if(e.target === backdrop || e.target.closest('[data-close-ver]')){ backdrop.remove(); return; }
+      if(e.target === backdrop || e.target.closest('[data-close-ver]')){ dismissModal(backdrop); return; }
       const btn = e.target.closest('[data-ver-idx]');
       if(!btn) return;
       const v = versions[Number(btn.dataset.verIdx)];
@@ -11068,7 +10945,7 @@
           hydrateEditorImages(editor);
           pushUndoSnapshotNow();
         }
-        backdrop.remove();
+        dismissModal(backdrop);
         refreshNoteMenu();
         showToast('Version restaurée');
       });
@@ -11341,7 +11218,7 @@
     lb.id = 'imgLightbox';
     lb.innerHTML = `<img src="${escapeHtml(src)}" alt="Image"><button class="img-lightbox-close" type="button" aria-label="Fermer">✕</button>`;
     lb.addEventListener('click', (e) => {
-      if(e.target === lb || e.target.closest('.img-lightbox-close')) lb.remove();
+      if(e.target === lb || e.target.closest('.img-lightbox-close')) dismissModal(lb);
     });
     document.body.appendChild(lb);
   }
@@ -11349,7 +11226,7 @@
   function closeImageLightbox(){
     const lb = document.getElementById('imgLightbox');
     if(!lb) return false;
-    lb.remove();
+    dismissModal(lb);
     return true;
   }
 
@@ -11446,13 +11323,59 @@
     }
   }
 
+  const PENDING_MEDIA_DELETES_KEY = 'notes-pending-media-deletes-v1';
+
+  function loadPendingMediaDeletes(){
+    try{
+      const raw = localStorage.getItem(PENDING_MEDIA_DELETES_KEY);
+      if(raw){
+        const arr = JSON.parse(raw);
+        if(Array.isArray(arr)) return arr.filter(Boolean);
+      }
+    }catch(e){}
+    return [];
+  }
+
+  function savePendingMediaDeletes(list){
+    try{
+      const uniq = Array.from(new Set((list || []).filter(Boolean)));
+      if(uniq.length) localStorage.setItem(PENDING_MEDIA_DELETES_KEY, JSON.stringify(uniq));
+      else localStorage.removeItem(PENDING_MEDIA_DELETES_KEY);
+    }catch(e){}
+  }
+
+  function enqueuePendingMediaDelete(mediaId){
+    if(!mediaId || !isSyncConfigured()) return;
+    const list = loadPendingMediaDeletes();
+    if(!list.includes(mediaId)){
+      list.push(mediaId);
+      savePendingMediaDeletes(list);
+    }
+  }
+
+  async function flushPendingMediaDeletes(){
+    if(!isSyncConfigured() || !navigator.onLine) return;
+    const list = loadPendingMediaDeletes();
+    if(!list.length) return;
+    const remaining = [];
+    for(const mid of list){
+      if(isMediaIdReferenced(mid)) continue;
+      const ok = await deleteMediaFromDrive(mid);
+      if(!ok) remaining.push(mid);
+    }
+    savePendingMediaDeletes(remaining);
+  }
+
   async function cleanupOrphanedMediaIds(candidateIds){
     const uniq = Array.from(new Set((candidateIds || []).filter(Boolean)));
     for(const mid of uniq){
       if(isMediaIdReferenced(mid)) continue;
       mediaBlobUrlCache.delete(mid);
       await idbDeleteMedia(mid);
-      deleteMediaFromDrive(mid);
+      if(isSyncConfigured()){
+        const ok = await deleteMediaFromDrive(mid);
+        if(!ok) enqueuePendingMediaDelete(mid);
+      }
     }
   }
 
@@ -11527,23 +11450,6 @@
     return getNoteTags(n).some(t => t.toLowerCase() === key);
   }
 
-  function getAllTagCounts(){
-    const map = new Map(); // lower -> { tag, count }
-    notes.forEach(n => {
-      if(n.trashed || n.archived) return;
-      getNoteTags(n).forEach(t => {
-        const key = t.toLowerCase();
-        const prev = map.get(key);
-        if(prev){
-          prev.count += 1;
-        } else {
-          map.set(key, { tag: t, count: 1 });
-        }
-      });
-    });
-    return Array.from(map.values()).sort((a, b) => a.tag.localeCompare(b.tag, 'fr', { sensitivity: 'base' }));
-  }
-
   function ensureTagInSaved(tagName, now){
     const clean = normalizeTagName(tagName);
     if(!clean) return null;
@@ -11582,8 +11488,7 @@
         if(!byKey.has(key)) used.push(t);
       });
     });
-    templates.forEach(tpl => {
-      if(!tpl || tpl.id === TAGS_META_ID) return;
+    getUserTemplates().forEach(tpl => {
       getNoteTags(tpl).forEach(t => {
         const key = t.toLowerCase();
         if(!byKey.has(key)) used.push(t);
@@ -11758,80 +11663,8 @@
     return `<div class="note-card-tags">${chips}${more}</div>`;
   }
 
-  let tagSuggestState = null; // { pop, input, items, activeIdx }
-
-  function closeTagSuggestPop(){
-    if(!tagSuggestState) return false;
-    if(tagSuggestState.pop) tagSuggestState.pop.remove();
-    tagSuggestState = null;
-    return true;
-  }
-
-  function renderTagSuggestPop(noteId, inputEl){
-    const n = notes.find(x => x.id === noteId);
-    if(!n || !inputEl) return;
-    const curLower = new Set(getNoteTags(n).map(t => t.toLowerCase()));
-    const rawQ = normalizeTagName(inputEl.value);
-    const lq = rawQ.toLowerCase();
-    const existing = getAllKnownTags()
-      .filter(t => !curLower.has(t.toLowerCase()))
-      .filter(t => !lq || t.toLowerCase().includes(lq))
-      .slice(0, 7);
-    const items = existing.map(t => ({ label: t, create: false }));
-    if(rawQ && !curLower.has(lq) && !existing.some(t => t.toLowerCase() === lq)){
-      items.unshift({ label: rawQ, create: true });
-    }
-    if(!items.length){
-      closeTagSuggestPop();
-      return;
-    }
-    if(!tagSuggestState){
-      const pop = document.createElement('div');
-      pop.className = 'tag-suggest-pop';
-      pop.addEventListener('mousedown', (e) => e.preventDefault());
-      pop.addEventListener('click', (e) => {
-        const opt = e.target.closest('[data-ts-idx]');
-        if(!opt || !tagSuggestState) return;
-        const chosen = tagSuggestState.items[Number(opt.dataset.tsIdx)];
-        if(chosen){
-          addTagToNote(noteId, chosen.label);
-          closeTagSuggestPop();
-          openInlineTagInput(noteId);
-        }
-      });
-      document.body.appendChild(pop);
-      tagSuggestState = { pop, input: inputEl, items: [], activeIdx: 0 };
-    }
-    tagSuggestState.items = items;
-    if(tagSuggestState.activeIdx >= items.length) tagSuggestState.activeIdx = 0;
-
-    tagSuggestState.pop.innerHTML = items.map((it, idx) =>
-      it.create
-        ? `<button class="tag-suggest-opt${idx === tagSuggestState.activeIdx ? ' is-active' : ''}" type="button" data-ts-idx="${idx}"><span class="tag-suggest-create">+ Créer « #${escapeHtml(it.label)} »</span></button>`
-        : `<button class="tag-suggest-opt${idx === tagSuggestState.activeIdx ? ' is-active' : ''}" type="button" data-ts-idx="${idx}"><span class="tag-suggest-hash">#</span><span>${escapeHtml(it.label)}</span></button>`
-    ).join('');
-
-    const rect = inputEl.getBoundingClientRect();
-    const pw = Math.min(220, window.innerWidth - 24);
-    const left = Math.max(12, Math.min(rect.left, window.innerWidth - pw - 12));
-    const top = Math.min(rect.bottom + 6, (window.visualViewport ? window.visualViewport.height : window.innerHeight) - 120);
-    tagSuggestState.pop.style.left = left + 'px';
-    tagSuggestState.pop.style.top = Math.max(56, top) + 'px';
-  }
-
-  function openInlineTagInput(noteId){
-    const n = notes.find(x => x.id === noteId);
-    if(!n || n.trashed || !noteTagsBarEl) return;
-    renderNoteTagsBar(n, { editing: true });
-    const inp = noteTagsBarEl.querySelector('.note-tag-input');
-    if(!inp) return;
-    inp.focus();
-    renderTagSuggestPop(noteId, inp);
-  }
-
   function renderNoteTagsBar(n){
     if(!noteTagsBarEl) return;
-    closeTagSuggestPop();
     noteTagsBarEl.innerHTML = '';
     const tags = n ? getNoteTags(n) : [];
     const isReadOnly = !!(n && n.trashed);
@@ -11859,10 +11692,18 @@
       lbl.title = `Voir toutes les notes #${tag}`;
       lbl.innerHTML = `<span class="note-tag-chip-hash">#</span>${escapeHtml(tag)}`;
       lbl.addEventListener('click', () => {
-        selectFolder('tag:' + tag);
         if(narrowMq.matches){
           closeEditor();
-          setScreen('notes');
+          if(selectionMode) exitSelectionMode(true);
+          currentFolderId = 'tag:' + tag;
+          searchInput.value = '';
+          syncSearchClearBtn();
+          syncSortForCurrentFolder();
+          renderFolders();
+          renderNoteList();
+          leaveEditorScreen();
+        } else {
+          selectFolder('tag:' + tag);
         }
       });
       chip.appendChild(lbl);
@@ -11884,12 +11725,6 @@
     positionLinkPill();
   }
 
-  document.addEventListener('pointerdown', (e) => {
-    if(tagSuggestState && tagSuggestState.pop && !tagSuggestState.pop.contains(e.target) && !noteTagsBarEl.contains(e.target)){
-      closeTagSuggestPop();
-    }
-  });
-
   function openTagsModal(noteIds, opts){
     opts = opts || {};
     const targetIds = (noteIds || []).filter(Boolean);
@@ -11901,6 +11736,7 @@
     const backdrop = document.createElement('div');
     backdrop.className = 'modal-backdrop float-add-overlay';
     backdrop.id = 'tagsModal';
+    if(opts.fromBatch) backdrop.dataset.fromBatch = '1';
     backdrop.innerHTML = `
       <div class="float-add-sheet" role="dialog" aria-modal="true" aria-label="Étiquettes">
         <div class="float-add-input-row">
@@ -11919,7 +11755,7 @@
 
     function renderPills(){
       const targetNotes = targetIds.map(id => notes.find(x => x.id === id)).filter(x => x && !x.trashed);
-      if(!targetNotes.length){ backdrop.remove(); return; }
+      if(!targetNotes.length){ dismissModal(backdrop); return; }
       const known = getAllKnownTags();
       const filterQ = normalizeTagName(inp.value).toLowerCase();
       const filtered = filterQ ? known.filter(t => t.toLowerCase().includes(filterQ)) : known;
@@ -12008,7 +11844,7 @@
 
     backdrop.addEventListener('click', (e) => {
       if(e.target === backdrop){
-        backdrop.remove();
+        dismissModal(backdrop);
         if(opts.fromBatch) exitSelectionMode();
         return;
       }
@@ -12051,14 +11887,14 @@
       const res = createStandaloneTag(inp.value);
       if(!res.ok){
         if(res.reason === 'exists'){
-          overlay.remove();
+          dismissModal(overlay);
           showToast(`L’étiquette « #${res.tag} » existe déjà`);
         } else {
           inp.focus();
         }
         return;
       }
-      overlay.remove();
+      dismissModal(overlay);
       showToast(`Étiquette « #${res.tag} » créée`);
     }
 
@@ -12068,7 +11904,7 @@
     });
     sendBtn.addEventListener('click', submit);
     overlay.addEventListener('click', (e) => {
-      if(e.target === overlay) overlay.remove();
+      if(e.target === overlay) dismissModal(overlay);
     });
     requestAnimationFrame(() => { if(inp) inp.focus(); });
   }
@@ -12098,8 +11934,7 @@
         else e.activeCount += 1;
       });
     });
-    templates.forEach(tpl => {
-      if(!tpl || tpl.id === TAGS_META_ID) return;
+    getUserTemplates().forEach(tpl => {
       getNoteTags(tpl).forEach(t => {
         const e = map.get(t.toLowerCase());
         if(e) e.tplCount += 1;
@@ -12155,8 +11990,7 @@
       n.syncAt = now;
     });
 
-    templates.forEach(tpl => {
-      if(!tpl || tpl.id === TAGS_META_ID) return;
+    getUserTemplates().forEach(tpl => {
       const cur = getNoteTags(tpl);
       if(!cur.some(t => t.toLowerCase() === oldKey)) return;
       tpl.tags = normalizeTags(cur.map(t => (t.toLowerCase() === oldKey ? newTag : t)));
@@ -12209,18 +12043,18 @@
     if(existingOther){
       const onCancel = () => renderManageTagsList();
       const backdrop = document.createElement('div');
-      backdrop.className = 'modal-backdrop';
+      backdrop.className = 'modal-backdrop confirm-backdrop';
       backdrop.innerHTML = `<div class="modal-box confirm-box"><p></p><div class="modal-actions">
         <button class="modal-btn cancel" type="button">Annuler</button>
         <button class="modal-btn primary" type="button">Fusionner</button>
       </div></div>`;
       backdrop.querySelector('p').textContent = `L’étiquette « #${existingOther} » existe déjà. Fusionner « #${oldClean} » dans « #${existingOther} » sur toutes les notes ?`;
       document.body.appendChild(backdrop);
-      const close = () => { backdrop.remove(); onCancel(); };
+      const close = () => { dismissModal(backdrop); onCancel(); };
       backdrop.addEventListener('click', (e) => { if(e.target === backdrop) close(); });
       backdrop.querySelector('.cancel').addEventListener('click', close);
       backdrop.querySelector('.primary').addEventListener('click', () => {
-        backdrop.remove();
+        dismissModal(backdrop);
         applyGlobalTagRename(oldClean, existingOther, true);
       });
       return;
@@ -12249,8 +12083,7 @@
       n.syncAt = now;
     });
 
-    templates.forEach(tpl => {
-      if(!tpl || tpl.id === TAGS_META_ID) return;
+    getUserTemplates().forEach(tpl => {
       const cur = getNoteTags(tpl);
       if(!cur.some(t => t.toLowerCase() === key)) return;
       prevTplStates.push({ id: tpl.id, tags: cur.slice() });
@@ -12335,13 +12168,12 @@
     }
 
     stats.forEach(st => {
-      const totalNotes = st.activeCount + st.archivedCount;
       const parts = [];
       if(st.activeCount) parts.push(`${st.activeCount} note${st.activeCount > 1 ? 's' : ''}`);
       if(st.archivedCount) parts.push(`${st.archivedCount} archivée${st.archivedCount > 1 ? 's' : ''}`);
       if(st.tplCount) parts.push(`${st.tplCount} modèle${st.tplCount > 1 ? 's' : ''}`);
       const countTitle = parts.join(' · ') || '0 note';
-      const badgeText = totalNotes > 0 ? String(totalNotes) : (st.tplCount ? `${st.tplCount} mod.` : '0');
+      const badgeText = String(st.activeCount);
       const tagKey = st.tag.toLowerCase();
       const isEditing = editingManageTagKey === tagKey;
 
