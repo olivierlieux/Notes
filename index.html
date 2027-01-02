@@ -6428,6 +6428,17 @@
     }
   }
 
+  /* ---------- Ajustements v58 : Option 2 (en-tête note minimaliste mobile) & menu ⋮ sans clignotement ---------- */
+  .nm-card .menu-item{
+    transition:background .16s var(--ease-out), box-shadow .16s var(--ease-out), color .16s var(--ease-out);
+  }
+  @media (max-width: 899px){
+    .editor-header > .dd,
+    .editor-header > #folderSelect{
+      display:none !important;
+    }
+  }
+
 </style>
 </head>
 <body data-screen="folders">
@@ -10819,41 +10830,45 @@
           <button class="nm-tile" type="button" data-act="duplicate">${dupTileSvg}<span>Dupliquer</span></button>
         </div>`;
 
-    backdrop.innerHTML = `
-      <div class="modal-box note-menu-box">
-        <div class="nm-header">
-          <div class="nm-title">${escapeHtml(n.title) || 'Sans titre'}</div>
-          <button class="nm-close" type="button" data-act="close" aria-label="Fermer">${closeSvg}</button>
-        </div>
-        <div class="nm-body">
-          ${tilesHtml}
-          <div class="nm-section">
-            <div class="nm-label">Déplacer vers</div>
-            <div class="nm-card">
-              <div class="menu-list">
-                ${targets.map(t => `<button class="menu-item${t.id === current ? ' is-current' : ''}" type="button" data-folder="${t.id}">${t.color ? `<span class="menu-ico"><span class="menu-dot" style="background:${t.color}"></span></span>` : folderIco}<span class="nm-item-text">${escapeHtml(t.name)}</span>${t.id === current ? tick : ''}</button>`).join('')}
-              </div>
+    let box = backdrop.querySelector('.note-menu-box');
+    if(!box){
+      box = document.createElement('div');
+      box.className = 'modal-box note-menu-box';
+      backdrop.appendChild(box);
+    }
+    box.innerHTML = `
+      <div class="nm-header">
+        <div class="nm-title">${escapeHtml(n.title) || 'Sans titre'}</div>
+        <button class="nm-close" type="button" data-act="close" aria-label="Fermer">${closeSvg}</button>
+      </div>
+      <div class="nm-body">
+        ${tilesHtml}
+        <div class="nm-section">
+          <div class="nm-label">Déplacer vers</div>
+          <div class="nm-card">
+            <div class="menu-list">
+              ${targets.map(t => `<button class="menu-item${t.id === current ? ' is-current' : ''}" type="button" data-folder="${t.id}">${t.color ? `<span class="menu-ico"><span class="menu-dot" style="background:${t.color}"></span></span>` : folderIco}<span class="nm-item-text">${escapeHtml(t.name)}</span>${t.id === current ? tick : ''}</button>`).join('')}
             </div>
           </div>
-          <div class="nm-section">
-            <div class="nm-label">Actions</div>
-            <div class="nm-card">
-              ${reorderMenuHtml}
-              ${uncheckMenuHtml}
-              <button class="menu-item" type="button" data-act="tags">${tagIco}<span class="nm-item-text">Étiquettes${noteTagsCount ? ' (' + noteTagsCount + ')' : ''}</span></button>
-              <button class="menu-item" type="button" data-act="find-in-note">${findIco}<span class="nm-item-text">Rechercher dans la note</span></button>
-              <button class="menu-item" type="button" data-act="save-template">${tplIco}<span class="nm-item-text">Enregistrer comme modèle</span></button>
-              <button class="menu-item" type="button" data-act="versions">${histIco}<span class="nm-item-text">Historique des versions (${verCount})</span></button>
-              ${lockMenuHtml}
-              ${shareMenuHtml}
-              <button class="menu-item" type="button" data-act="copy">${copyIco}<span class="nm-item-text">Copier le texte</span></button>
-              ${printMenuHtml}
-              <button class="menu-item" type="button" data-act="export-md">${mdIco}<span class="nm-item-text">Exporter en Markdown (.md)</span></button>
-            </div>
-          </div>
-          <button class="nm-danger-btn" type="button" data-act="trash">${trashSvg}<span>Mettre à la corbeille</span></button>
-          <div class="nm-stats">${statsHtml}</div>
         </div>
+        <div class="nm-section">
+          <div class="nm-label">Actions</div>
+          <div class="nm-card">
+            ${reorderMenuHtml}
+            ${uncheckMenuHtml}
+            <button class="menu-item" type="button" data-act="tags">${tagIco}<span class="nm-item-text">Étiquettes${noteTagsCount ? ' (' + noteTagsCount + ')' : ''}</span></button>
+            <button class="menu-item" type="button" data-act="find-in-note">${findIco}<span class="nm-item-text">Rechercher dans la note</span></button>
+            <button class="menu-item" type="button" data-act="save-template">${tplIco}<span class="nm-item-text">Enregistrer comme modèle</span></button>
+            <button class="menu-item" type="button" data-act="versions">${histIco}<span class="nm-item-text">Historique des versions (${verCount})</span></button>
+            ${lockMenuHtml}
+            ${shareMenuHtml}
+            <button class="menu-item" type="button" data-act="copy">${copyIco}<span class="nm-item-text">Copier le texte</span></button>
+            ${printMenuHtml}
+            <button class="menu-item" type="button" data-act="export-md">${mdIco}<span class="nm-item-text">Exporter en Markdown (.md)</span></button>
+          </div>
+        </div>
+        <button class="nm-danger-btn" type="button" data-act="trash">${trashSvg}<span>Mettre à la corbeille</span></button>
+        <div class="nm-stats">${statsHtml}</div>
       </div>`;
 
     const nextBody = backdrop.querySelector('.nm-body');
@@ -10887,9 +10902,19 @@
       if(btn.dataset.folder !== undefined){
         const nextFolderId = btn.dataset.folder || null;
         if((curNote.folderId || null) !== nextFolderId){
+          const tickSvg = '<svg class="menu-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+          backdrop.querySelectorAll('.menu-item[data-folder]').forEach(item => {
+            const isTarget = (item.dataset.folder || null) === nextFolderId;
+            item.classList.toggle('is-current', isTarget);
+            const existingCheck = item.querySelector('.menu-check');
+            if(isTarget && !existingCheck){
+              item.insertAdjacentHTML('beforeend', tickSvg);
+            } else if(!isTarget && existingCheck){
+              existingCheck.remove();
+            }
+          });
           updateNote(id, { folderId: nextFolderId }, { keepDate: true, immediate: true });
           if(selectedNoteId === id) renderFolderSelect();
-          renderNoteMenu(backdrop, id);
         }
       } else if(btn.dataset.act === 'pin'){
         const pinned = !curNote.pinned;
@@ -12141,13 +12166,20 @@
               <button class="icon-btn" type="button" data-del-tpl="${t.id}" title="Supprimer ce modèle" aria-label="Supprimer">${trashIco}</button>
             </div>`;
           }).join('');
-      backdrop.innerHTML = `<div class="modal-box sub-modal-box">
-        <div class="nm-header">
-          <div class="nm-title">Modèles de notes</div>
-          <button class="nm-close" type="button" data-close-tpl="1" aria-label="Fermer">${closeSvg}</button>
-        </div>
-        <div class="sub-modal-body">${listHtml}</div>
-      </div>`;
+      let box = backdrop.querySelector('.sub-modal-box');
+      if(!box){
+        box = document.createElement('div');
+        box.className = 'modal-box sub-modal-box';
+        box.innerHTML = `
+          <div class="nm-header">
+            <div class="nm-title">Modèles de notes</div>
+            <button class="nm-close" type="button" data-close-tpl="1" aria-label="Fermer">${closeSvg}</button>
+          </div>
+          <div class="sub-modal-body"></div>`;
+        backdrop.appendChild(box);
+      }
+      const bodyEl = box.querySelector('.sub-modal-body');
+      if(bodyEl) bodyEl.innerHTML = listHtml;
     }
 
     renderBody();
